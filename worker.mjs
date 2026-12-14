@@ -19,6 +19,10 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+// The site's own /api routes (sign-in, payments, contact, events) live in
+// backend/ and answer before the static asset layer.
+import { handleApi } from "./backend/api.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -202,10 +206,39 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    const requestUrl = new URL(request.url);
+    const isApi = requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/");
+    let response;
+    if (isApi) {
+      // The site's own /api routes (sign-in, payments, contact, events)
+      // answer before the asset layer. A handler that throws answers 500
+      // JSON — never an HTML error page on an API address.
+      try {
+        response = await handleApi(request, env, ctx);
+      } catch (error) {
+        console.error(`api-handler-failed: ${error?.message ?? error}`);
+        response = new Response(JSON.stringify({ error: "internal_error" }), {
+          status: 500,
+          headers: { "content-type": "application/json; charset=utf-8" },
+        });
+      }
+      if (!(response instanceof Response)) {
+        response = new Response(JSON.stringify({ error: "internal_error" }), {
+          status: 500,
+          headers: { "content-type": "application/json; charset=utf-8" },
+        });
+      }
+    } else {
+      response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    }
     const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
-    if (cacheControl) headers.set("Cache-Control", cacheControl);
+    if (isApi) {
+      headers.set("Cache-Control", "no-store");
+      if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json; charset=utf-8");
+    } else {
+      const cacheControl = cacheControlFor(requestUrl.pathname, response.status);
+      if (cacheControl) headers.set("Cache-Control", cacheControl);
+    }
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
     // reports any such script/style miss as `blocked due to MIME type ("")

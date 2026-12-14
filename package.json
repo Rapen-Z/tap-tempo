@@ -16,7 +16,10 @@
     "cf-preview": "opennextjs-cloudflare preview"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "@opennextjs/cloudflare": "1.20.16",
+    "@waffo/pancake-ts": "^0.30.0",
     "fflate": "0.8.3",
     "next": "16.4.5",
     "pdfjs-dist": "6.3.289",

@@ -1,0 +1,41 @@
+// Home — the tap tempo tool IS the page. The first screen is ported from the
+// approved comp (.shipsite/plan/approved-drafts/home.html): the h1, the pad
+// with its readout, the folded metronome options, and the lede set below the
+// tool. The delay table follows, fed by the same reading through the page's
+// bpm bus; the tempo library carries the saved tempos and its two paid
+// moments; the approved sections and the closing band finish the page.
+
+import { siteConfig as config } from "../../lib/site-config";
+import home from "../../content/home.json";
+import { uiStringsFor } from "../../lib/ui-strings";
+import type { PageContent } from "../../lib/content";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import TapTempoPad from "./TapTempoPad";
+import DelayCalculator from "./DelayCalculator";
+import TempoLibrary from "./TempoLibrary";
+import PageBody, { InlineText } from "./PageBody";
+
+export default function HomePage() {
+  const t = uiStringsFor(config.language);
+  const content = home as PageContent;
+  return (
+    <>
+      <SiteHeader config={config} path="/" />
+      <main id="main">
+        <section className="ss-hero ss-lines" id="tool">
+          <div className="ss-hero-head">
+            <h1>{content.h1}</h1>
+          </div>
+          <div className="ss-hero-tool">
+            <TapTempoPad t={t} publishBpm showSave />
+          </div>
+          <p className="ss-hero-lede"><InlineText text={content.heroText} /></p>
+        </section>
+        <DelayCalculator t={t} />
+        <TempoLibrary t={t} />
+        <PageBody content={content} t={t} toolAnchor="tool" />
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
