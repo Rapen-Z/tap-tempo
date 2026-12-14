@@ -1,7 +1,8 @@
 // The site's shared chrome. Every page renders <SiteHeader/> at the top and
 // <SiteFooter/> at the bottom; the header carries the skip link, the brand,
 // the nav from lib/site-config.json (aria-current on the active link), the
-// Guides menu for the tool pages, the contact link, the account area, and a
+// Guides menu for the tool pages, the contact link, the account area (it
+// renders nothing until the owner's sign-in keys land), and a
 // phone drawer; the footer lists every published page in config.footerGroups.
 // Words come from lib/ui-strings.ts by key; config values arrive via props
 // (this module never imports lib/site-config itself). The layout geometry
@@ -95,12 +96,12 @@ export function SiteHeader({
             {navLinks(nav, groups, path, contact, contactInConfig)}
           </nav>
           <div className="ss-header-actions">
+            <AccountArea />
             {contactInConfig ? null : (
               <a className="ss-header-contact" href={contact.href}>
                 {contact.label}
               </a>
             )}
-            <AccountArea />
           </div>
           <details className="ss-header-menu">
             <summary aria-label={t.menuOpen}>

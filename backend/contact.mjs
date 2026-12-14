@@ -4,7 +4,7 @@
 // shape never reach the inbox. Five messages per visitor per day, the
 // visitor keyed on QA's x-shipsite-qa-visit header when present.
 
-import { json, visitorKey, randomHex } from "./helpers.mjs";
+import { json, visitorKey, randomHex, wantsHtml } from "./helpers.mjs";
 
 const DAILY_LIMIT = 5;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -33,6 +33,11 @@ async function readPayload(request) {
 
 export async function handleContact(request, env) {
   if (request.method !== "POST") {
+    // A visitor who opens the endpoint by hand lands on the contact page,
+    // never on raw JSON.
+    if (request.method === "GET" && wantsHtml(request)) {
+      return new Response(null, { status: 303, headers: { location: "/contact/", "cache-control": "no-store" } });
+    }
     return json({ error: "method_not_allowed" }, 405, { allow: "POST" });
   }
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);

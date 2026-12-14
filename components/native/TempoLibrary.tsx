@@ -14,6 +14,7 @@ import {
   limit as currentLimit,
   load,
   plan,
+  refreshSellLive,
   refreshPlan,
   remove as removeTempo,
   rename,
@@ -26,6 +27,7 @@ import { OfferCard, type PaywallOffer } from "../Paywall";
 export default function TempoLibrary({ t }: { t: UiStrings }) {
   const [tempos, setTempos] = useState<SavedTempo[]>([]);
   const [passLive, setPassLive] = useState(false);
+  const [sellLive, setSellLive] = useState(false);
   const [showExportCard, setShowExportCard] = useState(false);
   const [live, setLive] = useState("");
 
@@ -33,6 +35,7 @@ export default function TempoLibrary({ t }: { t: UiStrings }) {
     setTempos(load());
     const off = subscribe(() => setTempos(load()));
     void refreshPlan().then((p) => setPassLive(p.purchased));
+    void refreshSellLive().then(setSellLive);
     return off;
   }, []);
 
@@ -114,13 +117,21 @@ export default function TempoLibrary({ t }: { t: UiStrings }) {
           </button>
           {tempos.length === 0 ? <p className="ss-note-dim">{t.libraryEmpty}</p> : null}
           {showExportCard && !passLive ? (
-            <OfferCard
-              moment="export"
-              offer={offer}
-              title={t.exportTitle}
-              bullets={[t.exportBullet1, t.exportBullet2, t.exportBullet3]}
-              workaround={t.exportWorkaround}
-            />
+            sellLive ? (
+              <OfferCard
+                moment="export"
+                offer={offer}
+                title={t.exportTitle}
+                bullets={[t.exportBullet1, t.exportBullet2, t.exportBullet3]}
+                workaround={t.exportWorkaround}
+              />
+            ) : (
+              <div className="ss-limit-note">
+                <p className="ss-note-strong">{t.exportTitle}</p>
+                <p className="ss-note-dim">{t.exportWorkaround}</p>
+                <p className="ss-note-dim">{t.pwSoon}</p>
+              </div>
+            )
           ) : null}
         </div>
       </div>

@@ -122,30 +122,13 @@ export function Closing({
   ctas: readonly Cta[];
   toolAnchor?: string;
 }) {
-  const actions = ctas.map((cta, i) => {
-    const className = cta.primary ? "ss-primary" : "ss-quiet";
-    if (cta.action === "checkout" && cta.product) {
-      return (
-        <a
-          key={i}
-          className={className}
-          href={`/api/pay/checkout?plan=${cta.product}`}
-          data-shipsite-checkout
-          data-product={cta.product}
-          data-shipsite-cta
-          data-shipsite-moment="page"
-          data-shipsite-offer={cta.product}
-        >
-          {cta.label}
-        </a>
-      );
-    }
-    return (
-      <a key={i} className={className} href={cta.href ?? "#" + (toolAnchor ?? "")}>
+  const actions = ctas
+    .filter((cta) => cta.action !== "checkout")
+    .map((cta, i) => (
+      <a key={i} className={cta.primary ? "ss-primary" : "ss-quiet"} href={cta.href ?? "#" + (toolAnchor ?? "")}>
         {cta.label}
       </a>
-    );
-  });
+    ));
   if (actions.length === 0 && !toolAnchor) return null;
   return (
     <section className="ss-closing" aria-label={title}>

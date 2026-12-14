@@ -741,3 +741,12 @@ details.ss-faq-item summary:focus-visible { outline: 2px solid var(--accent); ou
   .ss-dot.on { transform: none; }
   .ss-tap-pad:active { transform: none; }
 }
+
+/* Paid-moment notes (free-first launch): the limit/export moments show a
+   quiet note until checkout is connected; the Pass card's coming-soon line
+   sits under the price. */
+.ss-plan-note { margin: 0.55rem 0 0; font-size: 0.92rem; color: var(--ss-ink-dim, #b9c7be); }
+.ss-plan-soon { font-weight: 600; color: var(--ss-ink, #ecefe6); }
+.ss-limit-note { margin: 0.9rem 0 0; padding: 0.8rem 1rem; border-radius: 12px; background: var(--ss-surface, #193630); display: grid; gap: 0.3rem; }
+.ss-note-strong { margin: 0; font-weight: 600; color: var(--ss-ink, #ecefe6); }
+.ss-note-dim { margin: 0; font-size: 0.92rem; color: var(--ss-ink-dim, #b9c7be); }

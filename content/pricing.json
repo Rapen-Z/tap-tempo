@@ -5,13 +5,6 @@
   "heroText": "Tap Tempo keeps every tool free: the tap tempo pad, the metronome, the delay calculator. Pro Pass is for one thing only — keeping your tempos between visits.",
   "ctas": [
     {
-      "label": "Get Pro Pass — $2.99 once",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro-pass"
-    },
-    {
       "label": "Keep using the free tools",
       "href": "/",
       "primary": false

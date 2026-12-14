@@ -164,14 +164,29 @@ function funnelParams(url) {
   };
 }
 
+// A browser navigation must land on human ground, never on raw JSON: every
+// payment GET that cannot proceed answers a redirect to the pricing page,
+// which states the situation in words. Scripts keep their JSON errors.
+function browserNav(url, reason) {
+  const target = new URL("/pricing/", url.origin);
+  target.searchParams.set("payment", reason);
+  return new Response(null, { status: 303, headers: { location: target.toString(), "cache-control": "no-store" } });
+}
+
 export async function handlePayCheckout(request, env, url) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { allow: "GET" });
   // A crawler following a buy link must never open a checkout.
   if (looksLikeCrawler(request)) return json({ error: "forbidden" }, 403);
-  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  if (!env.DB) {
+    if (wantsHtml(request)) return browserNav(url, "not_connected");
+    return json({ error: "storage_unavailable" }, 503);
+  }
 
   const planId = url.searchParams.get("plan") ?? "pro-pass";
-  if (planId !== PRO_PASS.tier || !env.WAFFO_PRODUCT_PRO_PASS) return json({ error: "invalid_plan" }, 400);
+  if (planId !== PRO_PASS.tier || !env.WAFFO_PRODUCT_PRO_PASS) {
+    if (wantsHtml(request)) return browserNav(url, "not_connected");
+    return json({ error: "invalid_plan" }, 400);
+  }
 
   const session = await sessionOf(env, request);
   // Unsigned visitors are guided to sign-in first, then back to the checkout.
@@ -183,7 +198,10 @@ export async function handlePayCheckout(request, env, url) {
     }
     return json({ error: "sign_in_required" }, 401);
   }
-  if (!keysBound(env)) return json({ error: "payment_not_connected" }, 503);
+  if (!keysBound(env)) {
+    if (wantsHtml(request)) return browserNav(url, "not_connected");
+    return json({ error: "payment_not_connected" }, 503);
+  }
 
   const funnel = funnelParams(url);
   const orderId = "ord_" + randomHex(8);
@@ -247,6 +265,7 @@ export async function handlePayCheckout(request, env, url) {
       ...(paymentKeys(env).mode === "test" ? { test: true } : {}),
       ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}),
     });
+    if (wantsHtml(request)) return browserNav(url, "unavailable");
     return json({ error: "checkout_failed" }, 502);
   }
 }
@@ -256,11 +275,17 @@ export async function handlePayCheckout(request, env, url) {
 // cookie set, and the visitor sent on to the pricing page.
 export async function handlePayReturn(request, env, url) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { allow: "GET" });
-  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  if (!env.DB) {
+    if (wantsHtml(request)) return browserNav(url, "not_connected");
+    return json({ error: "storage_unavailable" }, 503);
+  }
 
   const sessionId = url.searchParams.get("session_id");
   const orderId = url.searchParams.get("order");
-  if (!sessionId && !orderId) return json({ error: "order_not_found" }, 404);
+  if (!sessionId && !orderId) {
+    if (wantsHtml(request)) return browserNav(url, "order_missing");
+    return json({ error: "order_not_found" }, 404);
+  }
   let row;
   try {
     row = await env.DB
@@ -270,7 +295,10 @@ export async function handlePayReturn(request, env, url) {
   } catch {
     return json({ error: "storage_error" }, 500);
   }
-  if (!row) return json({ error: "order_not_found" }, 404);
+  if (!row) {
+    if (wantsHtml(request)) return browserNav(url, "order_missing");
+    return json({ error: "order_not_found" }, 404);
+  }
 
   if (row.status === "pending" && keysBound(env)) {
     // Confirm with the provider once; the webhook remains the source of truth.
@@ -310,9 +338,11 @@ export async function handlePayReturn(request, env, url) {
 
 export async function handlePayPortal(request, env, url) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { allow: "GET" });
-  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  if (!env.DB) {
+    if (wantsHtml(request)) return browserNav(url, "not_connected");
+    return json({ error: "storage_unavailable" }, 503);
+  }
   const session = await sessionOf(env, request);
-  const buyer = session ?? (await passOf(env, null, request)).purchased ? await sessionOf(env, request) : null;
   if (!session) {
     if (wantsHtml(request)) {
       const start = new URL("/api/auth/google/start", url.origin);
@@ -321,7 +351,10 @@ export async function handlePayPortal(request, env, url) {
     }
     return json({ error: "sign_in_required" }, 401);
   }
-  if (!keysBound(env)) return json({ error: "payment_not_connected" }, 503);
+  if (!keysBound(env)) {
+    if (wantsHtml(request)) return browserNav(url, "not_connected");
+    return json({ error: "payment_not_connected" }, 503);
+  }
   const pass = await passOf(env, session, request);
   return json({
     purchased: pass.purchased === true,

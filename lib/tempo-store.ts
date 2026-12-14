@@ -98,6 +98,34 @@ export async function refreshPlan(): Promise<TempoPlan> {
   return planFetch;
 }
 
+let sellLiveCache: boolean | null = null;
+
+/** Whether buy controls may render at all: sign-in ready AND checkout
+ * connected. The site launches free-first (plan owner-accounts: no link into
+ * /api/auth or /api/pay anywhere until the owner connects Google sign-in and
+ * the payment keys), so the paid moments show the not-connected note instead.
+ * The moment /api/auth/config says sign_in_ready and /api/pay/status says
+ * keysBound, the LimitCard and OfferCard checkout buttons appear by
+ * themselves — no code change needed. */
+export async function refreshSellLive(): Promise<boolean> {
+  if (sellLiveCache !== null) return sellLiveCache;
+  try {
+    const cfg = await fetch("/api/auth/config", { headers: { accept: "application/json" } });
+    const signInReady = cfg.ok
+      ? ((await cfg.json()) as { sign_in_ready?: boolean }).sign_in_ready === true
+      : false;
+    if (!signInReady) {
+      sellLiveCache = false;
+      return sellLiveCache;
+    }
+    const res = await fetch("/api/pay/status", { headers: { accept: "application/json" } });
+    sellLiveCache = res.ok ? ((await res.json()) as { keysBound?: boolean }).keysBound === true : false;
+  } catch {
+    sellLiveCache = false;
+  }
+  return sellLiveCache;
+}
+
 export type SaveOutcome = { ok: boolean; limit: number; count: number };
 
 export function add(bpm: number, sig: string, sub: string): SaveOutcome {

@@ -1,8 +1,8 @@
 // /pricing/ — a conventional pricing page: the two plans side by side (Free
 // and Pro Pass at $2.99 once, the contract's only paid tier), the comparison
-// table and FAQ from the approved copy, and the closing band. The Pass
-// card's button is the checkout link itself — it never routes through the
-// pricing page again.
+// table and FAQ from the approved copy, and the closing band. Free-first
+// launch: checkout is not connected yet, so the Pass card states the
+// coming-soon note instead of a buy control.
 
 import { siteConfig as config } from "../../lib/site-config";
 import pricing from "../../content/pricing.json";
@@ -17,8 +17,7 @@ export default function PricingPage() {
   const sections = content.sections ?? [];
   const plans = sections.find((s) => s.id === "plans");
   const rest = sections.filter((s) => s.id !== "plans");
-  const checkout = content.ctas?.find((c) => c.action === "checkout");
-  const free = content.ctas?.find((c) => c.action !== "checkout");
+  const free = content.ctas?.[0];
   const passBody = plans?.items?.[1];
   const freeBody = plans?.items?.[0];
   return (
@@ -43,19 +42,7 @@ export default function PricingPage() {
               <h3>{passBody?.title}</h3>
               <p className="ss-plan-price" data-shipsite-price-view="pro-pass">{t.planOnce}</p>
               {passBody ? <div className="ss-plan-body"><InlineText text={passBody.body} /></div> : null}
-              {checkout ? (
-                <a
-                  className="ss-primary"
-                  href={`/api/pay/checkout?plan=${checkout.product ?? "pro-pass"}`}
-                  data-shipsite-checkout
-                  data-product={checkout.product ?? "pro-pass"}
-                  data-shipsite-cta
-                  data-shipsite-moment="page"
-                  data-shipsite-offer={checkout.product ?? "pro-pass"}
-                >
-                  {checkout.label}
-                </a>
-              ) : null}
+              <p className="ss-plan-note ss-plan-soon">{t.planComingSoon}</p>
               <p className="ss-plan-note">{t.planOnceNote}</p>
               <p className="ss-plan-links">
                 <a className="ss-textlink" href="/refund/">{t.planRefundLink}</a>

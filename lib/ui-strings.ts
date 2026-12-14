@@ -87,6 +87,7 @@ export const en = {
   exportWorkaround: "Your five saved tempos stay in this browser either way.",
   pwButton: "Get Pro Pass — $2.99 once",
   pwTerms: "One-time payment · No subscription",
+  pwSoon: "Pro Pass — and with it the 200-tempo library and CSV export — is coming soon. Your tempos stay saved in this browser meanwhile.",
   planFreeLabel: "Free",
   planPassLabel: "Pro Pass",
   planRefundLink: "Refund policy",
@@ -95,6 +96,7 @@ export const en = {
   planOnce: "$2.99 once",
   planFreePrice: "$0",
   planOnceNote: "One-time payment · No subscription",
+  planComingSoon: "Pro Pass is coming soon — sign-in and checkout are not switched on yet, so nothing is for sale today. Every tool on this site stays free.",
 
   // Contact form
   formEmail: "Your email",

@@ -17,7 +17,7 @@ import type { CSSProperties } from "react";
 import { ClickTrack } from "./click-track";
 import { formatMessage } from "../../lib/ui-strings";
 import type { UiStrings } from "../../lib/ui-strings";
-import { add as addTempo, plan, refreshPlan, type SaveOutcome } from "../../lib/tempo-store";
+import { add as addTempo, plan, refreshSellLive, refreshPlan, type SaveOutcome } from "../../lib/tempo-store";
 import { LimitCard, type PaywallOffer } from "../Paywall";
 
 const MAX_INTERVALS = 16;
@@ -73,11 +73,13 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
   const reducedMotion = useRef(false);
   const [saveFlash, setSaveFlash] = useState(false);
   const [saveBlocked, setSaveBlocked] = useState<SaveOutcome | null>(null);
+  const [sellLive, setSellLive] = useState(false);
 
   useEffect(() => {
     reducedMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     trackRef.current = new ClickTrack();
     void refreshPlan();
+    void refreshSellLive().then(setSellLive);
     return () => {
       void trackRef.current?.stop();
     };
@@ -347,14 +349,22 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
             ) : null}
           </div>
           {saveBlocked ? (
-            <LimitCard
-              offer={offer}
-              title={t.limitTitle}
-              limit={{ free: plan().freeLimit, paid: plan().passLimit, unit: t.limitUnit }}
-              freeLabel={t.planFreeLabel}
-              paidLabel={t.planPassLabel}
-              workaround={t.limitWorkaround}
-            />
+            sellLive ? (
+              <LimitCard
+                offer={offer}
+                title={t.limitTitle}
+                limit={{ free: plan().freeLimit, paid: plan().passLimit, unit: t.limitUnit }}
+                freeLabel={t.planFreeLabel}
+                paidLabel={t.planPassLabel}
+                workaround={t.limitWorkaround}
+              />
+            ) : (
+              <div className="ss-limit-note">
+                <p className="ss-note-strong">{t.limitTitle}</p>
+                <p className="ss-note-dim">{t.limitWorkaround}</p>
+                <p className="ss-note-dim">{t.pwSoon}</p>
+              </div>
+            )
           ) : null}
         </div>
       </div>
