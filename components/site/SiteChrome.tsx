@@ -8,13 +8,14 @@
 // (this module never imports lib/site-config itself). The layout geometry
 // (row, nav, group, menu, drawer) is the kit's; the look is globals.css.
 
+"use client";
+
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { AccountArea } from "../AccountArea";
 import { SiteEvents } from "../SiteEvents";
 
 type NavLink = { label: string; href: string };
-type NavGroup = { label: string; items: readonly NavLink[] };
 type FooterGroup = { title: string; links: readonly NavLink[] };
 
 function brandMark(config: SiteConfig) {
@@ -27,7 +28,7 @@ function brandMark(config: SiteConfig) {
 
 function navLinks(
   nav: readonly NavLink[],
-  groups: readonly NavGroup[],
+  groups: readonly { label: string; items: readonly NavLink[] }[],
   path: string,
   contact: NavLink,
   contactInConfig: boolean
@@ -67,15 +68,20 @@ function navLinks(
 export function SiteHeader({
   config,
   path,
+  currentPath,
   language,
 }: {
   config: SiteConfig;
-  path: string;
+  /** Optional: pages that know their route may pass it; aria-current also works from usePathname alone. */
+  path?: string;
+  currentPath?: string;
   language?: string;
 }) {
+  const pathname = usePathname();
+  const here = currentPath ?? path ?? pathname ?? "/";
   const t = uiStringsFor(language ?? config.language ?? "en");
   const nav = config.nav ?? [];
-  const groups = (config.navGroups ?? []) as readonly NavGroup[];
+  const groups = config.navGroups ?? [];
   const contact: NavLink = { label: t.contactLink, href: "/contact/" };
   const contactInConfig =
     nav.some((l) => l.href === contact.href) ||
@@ -93,10 +99,9 @@ export function SiteHeader({
             <span className="ss-brand-name">{config.brandName}</span>
           </a>
           <nav className="ss-header-nav" aria-label={t.navAriaMain}>
-            {navLinks(nav, groups, path, contact, contactInConfig)}
+            {navLinks(nav, groups, here, contact, contactInConfig)}
           </nav>
           <div className="ss-header-actions">
-            <AccountArea />
             {contactInConfig ? null : (
               <a className="ss-header-contact" href={contact.href}>
                 {contact.label}
@@ -110,8 +115,7 @@ export function SiteHeader({
               </svg>
             </summary>
             <div className="ss-header-drawer">
-              {navLinks(nav, groups, path, contact, contactInConfig)}
-              <AccountArea layout="list" />
+              {navLinks(nav, groups, here, contact, contactInConfig)}
             </div>
           </details>
         </div>
