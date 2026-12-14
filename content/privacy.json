@@ -1,0 +1,58 @@
+{
+  "title": "Privacy Policy — Tap Tempo",
+  "description": "Tap Tempo runs in your browser and does not upload your taps. What this site stores, what Stripe handles for payments, and how to reach us.",
+  "h1": "Privacy Policy",
+  "heroText": "Tap Tempo works without accounts for its core tools, and nothing you tap leaves your device.",
+  "ctas": [
+    {
+      "label": "Contact the owner",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What is collected",
+      "body": "The [tap tempo pad](/), the metronome and the delay calculator run entirely in your browser. Your taps, tempos and results are never sent to a server. The free tools need no account, so they collect nothing about you.",
+      "items": [
+        {
+          "title": "Pro Pass accounts",
+          "body": "Saving tempos across visits requires an account. We store your email address and your saved tempos (up to 200), nothing else."
+        },
+        {
+          "title": "Payments",
+          "body": "Pro Pass payments are handled by Stripe. Your card details go to Stripe, not to us; we see only the payment confirmation and the email used."
+        },
+        {
+          "title": "Contact form",
+          "body": "Messages sent through the contact form are kept so the owner can read and answer them. Include only what you are comfortable sharing."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The site uses only cookies needed to keep you signed in if you buy Pro Pass and to remember interface preferences on your own device. There is no advertising and no third-party tracking. Details are on the [cookies page](/cookies/)."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and contact",
+      "body": "If this policy changes in a way that matters, the change is dated here. Questions about your data go through the contact form, and deletion requests are honoured from the address the data belongs to."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tap Tempo"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Disclaimer — Tap Tempo",
+  "description": "Tap Tempo measures tempo from your taps. Results depend on your tapping, and the site is not affiliated with any music platform or rights holder.",
+  "h1": "Disclaimer",
+  "heroText": "What this site's numbers mean, and what they do not.",
+  "ctas": [
+    {
+      "label": "Measure a tempo yourself",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "accuracy",
+      "title": "Accuracy of results",
+      "body": "Every BPM this site reports comes from your own taps. A rolling median smooths stray taps, but a tempo tapped against a song with a rubato intro, syncopation or a live drummer can land several beats per minute off the notated value. Treat a result as a measurement of what you tapped, not as the official tempo of a song."
+    },
+    {
+      "id": "not-medical",
+      "title": "Not a medical device",
+      "body": "Tapping out a pulse can measure a heartbeat, and some visitors use the pad that way. Tap Tempo is not a medical device, gives no diagnosis, and is no substitute for a pulse reading from proper equipment or a professional."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Tap Tempo is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any music platform, publisher, rights holder or the other tap tempo tools you may find online. Product names belong to their owners and are named here only to describe them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Disclaimer",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tap Tempo"
+    }
+  }
+}

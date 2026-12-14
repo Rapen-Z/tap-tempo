@@ -1,0 +1,172 @@
+{
+  "title": "Tap Tempo Metronome — Set It From Your Taps",
+  "description": "A free tap tempo metronome: tap the beat of a song, hear a click at that exact tempo, choose your time signature and subdivision. Works offline.",
+  "h1": "Tap Tempo Metronome",
+  "heroText": "Tap the beat of any song and this metronome clicks at exactly that tempo, with your choice of time signature and subdivision. It starts from your taps, so you never dial in a number by ear. Fully offline, no sign-up, nothing leaves your device. Prefer to type a tempo first? Use the [tap tempo tool](/) to find it, then come back.",
+  "ctas": [
+    {
+      "label": "Start tapping",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-use",
+      "title": "How to use it",
+      "body": "Three taps set it up; the fourth locks the tempo.",
+      "steps": [
+        {
+          "title": "Tap the beat",
+          "body": "Play the song and tap the pad — or any key, the mouse, or the screen — once per beat. Keyboard, mouse and touch behave identically."
+        },
+        {
+          "title": "Read the tempo",
+          "body": "The live BPM readout is stable by your fourth tap. Stray taps are filtered out by a rolling median of your last 16 intervals."
+        },
+        {
+          "title": "Play the click",
+          "body": "One tap on play starts a synthesised click at the measured tempo, accented on the downbeat. Adjust the time signature and subdivision to fit the piece."
+        },
+        {
+          "title": "Practice against it",
+          "body": "Mute the song, play along with the click, and check yourself against the recording. Reset between songs; save the tempos you return to with [Tap Tempo Premium](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "time-signatures",
+      "title": "Time signatures and subdivisions",
+      "body": "The click follows the meter of what you are playing, not just its speed.",
+      "items": [
+        {
+          "title": "Four meters",
+          "body": "Choose 4/4, 3/4, 2/4 or 6/8. The first beat of each bar is accented, so you always know where you are in the measure."
+        },
+        {
+          "title": "Subdivisions",
+          "body": "Split the beat to practice cleaner note values, from straight quarters down to sixteenths, including triplets."
+        },
+        {
+          "title": "Verifies your count",
+          "body": "Because the metronome is set from your taps, a steady click sitting over the song confirms you have the tempo of a song right. If the click drifts against the recording, re-tap."
+        },
+        {
+          "title": "Runs offline",
+          "body": "The click is synthesised on your device, so it keeps time with no connection and no upload. On a phone, keep the screen awake for long sessions."
+        }
+      ],
+      "table": {
+        "caption": "Meters on the tap tempo metronome",
+        "columns": [
+          "Meter",
+          "Feel",
+          "Typical use"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "4/4",
+              "Accent on 1",
+              "Pop, rock, most practice"
+            ],
+            "status": "working",
+            "recordKey": "meter-4-4",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "3/4",
+              "Accent on 1",
+              "Waltzes, jazz in three"
+            ],
+            "status": "working",
+            "recordKey": "meter-3-4",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "2/4",
+              "Accent on 1",
+              "Marches, polkas"
+            ],
+            "status": "working",
+            "recordKey": "meter-2-4",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "6/8",
+              "Accent on 1",
+              "Shuffles, compound feel"
+            ],
+            "status": "working",
+            "recordKey": "meter-6-8",
+            "observedAt": "2026-12-14"
+          }
+        ],
+        "lastCheckedAt": "2026-12-14"
+      }
+    },
+    {
+      "id": "why-tap-first",
+      "title": "Why start from taps",
+      "body": "A preset metronome makes you guess a number, then hear how wrong the guess was. Setting it from taps reverses that: the click matches the recording from the first bar, which matters most when you learn a song by ear or build a practice routine around its real speed. Counting a tempo you have not measured yet? The [BPM counter](/bpm-counter/) is the same tool set up for reading a song's speed, and the site's [Premium practice features](/pricing/) keep a library of the tempos you come back to."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the metronome work offline?",
+      "answer": "Yes. The click is synthesised in your browser, so it plays with no connection and no upload. Everything you tap stays on your device."
+    },
+    {
+      "question": "Which time signatures can I choose?",
+      "answer": "4/4, 3/4, 2/4 and 6/8, with subdivisions of the beat including triplets. The first beat of each bar is accented so you can hear the bar line."
+    },
+    {
+      "question": "Can I set the tempo without tapping?",
+      "answer": "Yes, type a BPM directly, or find one first with the site's tap tempo tool and it carries over here automatically."
+    },
+    {
+      "question": "Is it free?",
+      "answer": "Counting a tempo and hearing the click are free, with no sign-up and no ads. Pro Pass ($2.99 once) saves a library of up to 200 tempos for regular practice."
+    },
+    {
+      "question": "How is this different from the BPM counter page?",
+      "answer": "The BPM counter is set up to read a song's tempo; this page is set up to play a click at it. Same taps, same accuracy, different next step."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Tap Tempo Metronome",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Tap Tempo",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Metronome",
+            "item": "https://site.example/metronome/"
+          }
+        ]
+      }
+    ]
+  }
+}

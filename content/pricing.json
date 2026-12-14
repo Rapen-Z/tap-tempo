@@ -1,0 +1,157 @@
+{
+  "title": "Tap Tempo Pro Pass Pricing — $2.99, Pay Once",
+  "description": "Tap Tempo Pro Pass costs $2.99 once and saves 200 tempos. Every tool stays free with no ads and no sign-up. Nothing renews.",
+  "h1": "Pro Pass pricing",
+  "heroText": "Tap Tempo keeps every tool free: the tap tempo pad, the metronome, the delay calculator. Pro Pass is for one thing only — keeping your tempos between visits.",
+  "ctas": [
+    {
+      "label": "Get Pro Pass — $2.99 once",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro-pass"
+    },
+    {
+      "label": "Keep using the free tools",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Two ways to use Tap Tempo. Both run entirely in your browser.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The full tap tempo pad, the metronome with time signatures, and the delay calculator from whole note down to 1/64. No sign-up, no ads, nothing to install."
+        },
+        {
+          "title": "Pro Pass",
+          "body": "$2.99, paid once. Saves up to 200 tempos so your measured BPMs are still here next session. There is no subscription and nothing renews."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Free vs Pro Pass",
+      "body": "The only differences between the two plans:",
+      "table": {
+        "caption": "What separates Free and Pro Pass",
+        "columns": [
+          "What changes",
+          "Free",
+          "Pro Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$2.99 once"
+            ],
+            "status": "working",
+            "recordKey": "price-row",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Saved tempos",
+              "None — note them down yourself",
+              "200"
+            ],
+            "status": "working",
+            "recordKey": "saved-tempos-row",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Sign-up needed",
+              "No",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "signup-row",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Renewal",
+              "Nothing to renew",
+              "Nothing to renew"
+            ],
+            "status": "working",
+            "recordKey": "renewal-row",
+            "observedAt": "2026-12-14"
+          }
+        ],
+        "lastCheckedAt": "2026-12-14"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Pro Pass questions",
+      "body": "Billing questions the plan cards and the table do not answer.",
+      "items": [
+        {
+          "title": "Is Pro Pass a subscription?",
+          "body": "No. Pro Pass is $2.99 paid once. There is no monthly bill, no auto-renewal, and no cancel step — after payment the pass just works."
+        },
+        {
+          "title": "How do I get a refund?",
+          "body": "If Pro Pass does not work for you, send a message through the [contact page](/contact/) and we refund the $2.99. Include the email you paid with so the refund goes to the right card."
+        },
+        {
+          "title": "Do I still need Pro Pass to use the bpm counter or the delay calculator?",
+          "body": "No. Both stay free, and so does the metronome. The delay table covers every value from a whole note down to a 1/64, dotted and triplet, with the quarter note row included."
+        },
+        {
+          "title": "Does Pro Pass include bpm-by-genre references or song lookups?",
+          "body": "No. Reading about bpm by genre or the bpm of a song is free on Tap Tempo. Pro Pass adds exactly one thing: saving up to 200 of your own tempos."
+        },
+        {
+          "title": "How does the pass work across devices?",
+          "body": "You sign in with the same account on any browser, and your saved tempos follow you. The free tools need no account at all."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Tap Tempo Pro Pass",
+        "description": "One-time $2.99 pass that saves up to 200 tempos on Tap Tempo. All tools stay free.",
+        "offers": {
+          "@type": "Offer",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Pro Pass a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Pro Pass is $2.99 paid once. There is no monthly bill, no auto-renewal, and no cancel step."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send a message through the contact page and we refund the $2.99. Include the email you paid with."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

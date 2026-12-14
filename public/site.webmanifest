@@ -1,0 +1,16 @@
+{
+  "name": "Tap Tempo",
+  "short_name": "Tap Tempo",
+  "description": "Tap the beat and get an accurate BPM in seconds. Free, ad-free, no sign-up, works on any phone or keyboard, with a built-in metronome to verify the reading.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0f2320",
+  "theme_color": "#0f2320",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

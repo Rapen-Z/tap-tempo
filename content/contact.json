@@ -1,0 +1,57 @@
+{
+  "title": "Contact Tap Tempo — Feedback and Support",
+  "description": "Write to Tap Tempo about a wrong BPM reading, a Pro Pass payment, a missing feature or your data. Messages reach the owner directly.",
+  "h1": "Contact Tap Tempo",
+  "heroText": "Messages sent here go straight to the person who runs this site. No ticket queue, no bot.",
+  "ctas": [
+    {
+      "label": "Go back to the tap tempo pad",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "One message per topic, and I read every one.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say the BPM you tapped, the song you were tapping along to, and the BPM you expected. That is enough for me to reproduce it."
+        },
+        {
+          "title": "Pro Pass and payments",
+          "body": "Payments run through Stripe. Include the email address you paid with, and describe what happened — a failed charge, a missing pass, a refund request."
+        },
+        {
+          "title": "A feature you are missing",
+          "body": "Tell me the job you were trying to finish, not just the control you want. If it fits the tool, it goes on the list."
+        },
+        {
+          "title": "Your data",
+          "body": "Ask to delete your saved tempos or your contact-form messages in the same form, from the address you used."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "The form asks for an email so I can reply; everything else depends on the topic above. The more precisely you describe what you did, the faster the answer usually comes. Most messages get a reply within a few days."
+    },
+    {
+      "id": "not-handled",
+      "title": "What this site cannot help with",
+      "body": "I cannot identify songs or give you the BPM of a specific track from memory — use the [bpm counter](/bpm-counter/) and tap along yourself. I also cannot license music, settle copyright questions, or fix problems inside a DAW or another site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Contact Tap Tempo",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tap Tempo"
+    }
+  }
+}

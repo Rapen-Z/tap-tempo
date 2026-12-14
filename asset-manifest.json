@@ -1,0 +1,20 @@
+{
+  "available": [
+    "/images/entities/largo.svg",
+    "/images/entities/adagio.svg",
+    "/images/entities/andante.svg",
+    "/images/entities/moderato.svg",
+    "/images/entities/allegro.svg",
+    "/images/entities/vivace.svg",
+    "/images/entities/presto.svg",
+    "/images/entities/meter-4-4.svg",
+    "/images/entities/meter-3-4.svg",
+    "/images/entities/meter-2-4.svg",
+    "/images/entities/meter-6-8.svg",
+    "/images/entities/price-row.svg",
+    "/images/entities/saved-tempos-row.svg",
+    "/images/entities/signup-row.svg",
+    "/images/entities/renewal-row.svg"
+  ],
+  "missing": []
+}

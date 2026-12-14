@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-14 · visual_recipe.css 禁用 data: URI 背景图（如 select 自绘箭头）；改用组件规格里的伪元素三角或无箭头方案，url() 只允许本站文件或 SVG url(#id)。 — why: 本站（Tap Tempo）的 recipe 因 data: URI select 箭头被平台静默移除，导致设计稿与实际渲染不一致；check_design 以 advice 提示。 (from run_a3ca2a2c-002-design)

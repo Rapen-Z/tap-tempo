@@ -1,0 +1,49 @@
+{
+  "title": "Terms of Use — Tap Tempo",
+  "description": "The rules for using Tap Tempo: free tools provided as is, the one-time Pro Pass purchase, and fair use of the site.",
+  "h1": "Terms of Use",
+  "heroText": "Short terms, plainly written, for a free set of browser tools.",
+  "ctas": [
+    {
+      "label": "See what Pro Pass costs",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-tools",
+      "title": "Using the tools",
+      "body": "Tap Tempo offers the tap tempo pad, the metronome and the delay calculator free of charge, in your browser, as they are. You may use them for any lawful purpose, including paid musical work, without attribution.",
+      "items": [
+        {
+          "title": "No warranty",
+          "body": "The tools are provided as is. A tempo measured by tapping depends on your tapping, and the site cannot promise a specific accuracy figure. Check results before you rely on them for a performance or a release."
+        },
+        {
+          "title": "Fair use",
+          "body": "Do not attempt to break, overload or automate the site against its design, and do not resell the site itself."
+        }
+      ]
+    },
+    {
+      "id": "pro-pass-terms",
+      "title": "Pro Pass",
+      "body": "Pro Pass is a one-time purchase of $2.99 that lets one account save up to 200 tempos. It never renews and never expires. If it does not work for you, write through the [contact page](/contact/) for a refund."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, the owner is not liable for losses that come from using the tools or from relying on a measured tempo."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Terms of Use",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tap Tempo"
+    }
+  }
+}
