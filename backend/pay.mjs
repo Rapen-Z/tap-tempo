@@ -13,7 +13,7 @@
 //   WAFFO_WEBHOOK_TEST_PUBLIC_KEY / WAFFO_WEBHOOK_PROD_PUBLIC_KEY (optional verify override)
 
 import { WaffoPancake } from "@waffo/pancake-ts";
-import { json, wantsHtml, looksLikeCrawler, sessionOf, passOf, visitorKey, randomHex, sha256B64Url } from "./helpers.mjs";
+import { json, wantsHtml, looksLikeCrawler, sessionOf, passOf, visitorKey, randomHex, sha256B64Url, writeEvent } from "./helpers.mjs";
 
 export const PRO_PASS = { tier: "pro-pass", priceUsd: 2.99, period: "once" };
 
@@ -59,15 +59,6 @@ function waffoClient(env) {
     privateKey: keys.privateKey,
     ...(Object.keys(webhookPublicKey).length ? { webhookPublicKey } : {}),
   });
-}
-
-function writeEvent(env, name, props) {
-  const occurredAt = new Date().toISOString();
-  const row = ["evs_" + randomHex(8), name, "/", JSON.stringify(props ?? {}), occurredAt, null];
-  const promise = env.DB?.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(...row)
-    .run();
-  return promise?.catch(() => {}) ?? Promise.resolve();
 }
 
 // Per-visitor per-minute counter (GET /api/pay/plan: 60/min). QA's
@@ -246,7 +237,7 @@ export async function handlePayCheckout(request, env, url) {
       )
       .run();
 
-    await writeEvent(env, "checkout_started", {
+    await writeEvent(env, { name: "checkout_started", path: "/", props: {
       plan_id: PRO_PASS.tier,
       offer_id: funnel.offer,
       variant: funnel.variant,
@@ -256,15 +247,15 @@ export async function handlePayCheckout(request, env, url) {
       provider: "waffo",
       ...(paymentKeys(env).mode === "test" ? { test: true } : {}),
       ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}),
-    });
+    } });
 
     return new Response(null, { status: 302, headers: { location: checkoutUrl, "cache-control": "no-store" } });
   } catch (error) {
-    await writeEvent(env, "checkout_error", {
+    await writeEvent(env, { name: "checkout_error", path: "/", props: {
       reason: /timeout|network|fetch/i.test(String(error?.message ?? error)) ? "timeout_or_network" : "other",
       ...(paymentKeys(env).mode === "test" ? { test: true } : {}),
       ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}),
-    });
+    } });
     if (wantsHtml(request)) return browserNav(url, "unavailable");
     return json({ error: "checkout_failed" }, 502);
   }
@@ -428,27 +419,27 @@ export async function handlePayWebhook(request, env) {
           .bind(String(data.paymentId ?? data.orderId ?? eventId).slice(0, 120), Date.now(), order.id)
           .run()
           .catch(() => {});
-        await writeEvent(env, "checkout_completed", {
+        await writeEvent(env, { name: "checkout_completed", path: "/", props: {
           plan: order.plan_id,
           amount_usd: amount,
           ...(paymentKeys(env).mode === "test" ? { test: true } : {}),
-        });
-        await writeEvent(env, "purchase", {
+        } });
+        await writeEvent(env, { name: "purchase", path: "/", props: {
           plan: order.plan_id,
           amount_usd: amount,
           ...(funnel.offer || metadata.shipsite_offer ? { offer: funnel.offer ?? metadata.shipsite_offer } : {}),
           ...(funnel.sid || metadata.shipsite_sid ? { sid: funnel.sid ?? metadata.shipsite_sid } : {}),
           ...(funnel.landing || metadata.shipsite_landing ? { landing: funnel.landing ?? metadata.shipsite_landing } : {}),
           ...(paymentKeys(env).mode === "test" ? { test: true } : {}),
-        });
+        } });
       }
       if (refundLike && order.status !== "refunded") {
         await env.DB.prepare("UPDATE pay_orders SET status = 'refunded', updated_at = ? WHERE id = ?").bind(Date.now(), order.id).run().catch(() => {});
-        await writeEvent(env, "refund", {
+        await writeEvent(env, { name: "refund", path: "/", props: {
           plan: order.plan_id,
           amount_usd: Number(data.refundAmountUsd ?? amount),
           ...(paymentKeys(env).mode === "test" ? { test: true } : {}),
-        });
+        } });
       }
     }
   }

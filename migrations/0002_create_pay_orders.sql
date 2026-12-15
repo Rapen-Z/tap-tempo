@@ -16,6 +16,6 @@ CREATE TABLE IF NOT EXISTS pay_orders (
   created_at INTEGER NOT NULL,
   updated_at INTEGER
 );
-CREATE INDEX IF NOT EXISTS idx_pay_orders_user (user_google_sub, status);
-CREATE INDEX IF NOT EXISTS idx_pay_orders_ref (provider_ref);
-CREATE INDEX IF NOT EXISTS idx_pay_orders_session (provider_session_id);
+CREATE INDEX IF NOT EXISTS idx_pay_orders_user ON pay_orders (user_google_sub, status);
+CREATE INDEX IF NOT EXISTS idx_pay_orders_ref ON pay_orders (provider_ref);
+CREATE INDEX IF NOT EXISTS idx_pay_orders_session ON pay_orders (provider_session_id);

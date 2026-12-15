@@ -172,12 +172,15 @@ export async function passOf(env, session, request) {
   }
 }
 
-// One row in shipsite_events. The Worker's payment routes write the four
-// funnel names with "evs_" ids; the page kit's posts use "evt_".
+// The one event helper: every Worker-side event goes through this at the
+// moment it happens (backend/pay.mjs's payment funnel; the page kit's posts
+// take backend/events.mjs's own insert). The Worker's payment routes write
+// the four funnel names with "evs_" + 16 lowercase hex ids; the page kit's
+// posts use "evt_".
 export async function writeEvent(env, { name, path, props, sid }) {
   if (!env.DB) return;
   const row = {
-    id: randomHex(8),
+    id: "evs_" + randomHex(8),
     name: String(name).slice(0, 64),
     path: typeof path === "string" ? path.slice(0, 256) : null,
     props: props && typeof props === "object" ? JSON.stringify(props) : null,

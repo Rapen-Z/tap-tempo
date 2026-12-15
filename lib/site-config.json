@@ -6,775 +6,404 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Tap Tempo — Free Online BPM Tapper, No Ads or Sign-Up",
-    "description": "Tap out the beat to find any song's BPM in seconds. Free tap tempo tool: no ads, no sign-up, nothing leaves your browser. Check the number with a built-in metronome.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Tap Tempo",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "5c15b0236eee6b1ce9636a2ef5f923dc2cdcd1ac53f49c5663395d6a99e6dfc8",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:d25e7316453b07a59a5ee577e97950e479fa632ec93c9800cdc767fe645cdc97",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/bpm-counter/",
-    "contentKey": "bpm-counter",
-    "title": "BPM Counter — Tap to Count Beats Per Minute Online",
-    "description": "Tap along with any song and this bpm counter shows its tempo in seconds. Runs in your browser, free, no sign-up, and nothing leaves your device.",
-    "index": true,
-    "canonical": "/bpm-counter/",
-    "navLabel": "BPM Counter",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/bpm-counter/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "930ab4ef8a104850bb2a76a4a5fa76afe571ee2b53a80414ae2c228bc9bddc6f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:4ae04fd8c95c4abaef2b373b38f1b2be2f702fa960fbaca20ac0f21fccb3638e",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/metronome/",
-    "contentKey": "metronome",
-    "title": "Tap Tempo Metronome — Set It From Your Taps",
-    "description": "A free tap tempo metronome: tap the beat of a song, hear a click at that exact tempo, choose your time signature and subdivision. Works offline.",
-    "index": true,
-    "canonical": "/metronome/",
-    "navLabel": "Metronome",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/metronome/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "659e3346ff1d6816f8502bdf38d3a34fedae344104e36c94354957277d35824b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:4e9ff9d7c0bab1651f8100c644253a79419143be7ee7c60dc38a66b32dec6fd2",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Tap Tempo Pro Pass Pricing — $2.99, Pay Once",
-    "description": "Tap Tempo Pro Pass costs $2.99 once and saves 200 tempos. Every tool stays free with no ads and no sign-up. Nothing renews.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "38d46b541fcb175da7dec4a5a1acca28b10183b7a43356d71d719389b0444d2f",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:a0ffa445013c348b817c80b3637c5f924c7fd0f75c3d0bbe5cb33dafdaaf0243",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Tap Tempo — Feedback and Support",
-    "description": "Write to Tap Tempo about a wrong BPM reading, a Pro Pass payment, a missing feature or your data. Messages reach the owner directly.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f917f7c303bd1a42e8f97472b5d3ec6665ca927344485d6067525ae47ed389e0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:0e9b4d2aa648fca46c8e1f2ae8ee1c4ee642c0a41c45652606af01a74ab5c0dc",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Tap Tempo",
-    "description": "Tap Tempo runs in your browser and does not upload your taps. What this site stores, what Stripe handles for payments, and how to reach us.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "50ef9fb0d58bef8548f3c6881af94084bd9eb83c05dcb639e32a67c9e278a118",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:82f2e6ecd1995933b73c94fa5a4b74dfeae2ed89d91d23fd079897d8220fd9af",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use — Tap Tempo",
-    "description": "The rules for using Tap Tempo: free tools provided as is, the one-time Pro Pass purchase, and fair use of the site.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "674f7feec3c0dc80905b0be59e89daba5ead8da10a6686b82face6f3aaf798bb",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:c44db6b852097d9414e73904f47e418cdb5025e0c930f10836af4ccd2f86b975",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/disclaimer/",
-    "contentKey": "disclaimer",
-    "title": "Disclaimer — Tap Tempo",
-    "description": "Tap Tempo measures tempo from your taps. Results depend on your tapping, and the site is not affiliated with any music platform or rights holder.",
-    "index": false,
-    "canonical": "/disclaimer/",
-    "navLabel": "Disclaimer",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/disclaimer/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "de12b02d7b2cc0859e1fdb0f721df06f75ca9457ca3836c8c586bb84cde5bc2c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a9b24594bbe9846d3c0e80e470cdd6be424b4f72079d05fd0c2b6d45bf3a695d",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies — Tap Tempo",
-    "description": "Tap Tempo uses only essential cookies: keeping a Pro Pass account signed in and remembering preferences on your device. No advertising cookies.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies — Tap Tempo",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "eebc936830518b70dba04b32f269fb5aeb344267e1c97e155696861d3945bf8c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:3d433478a50fef0b6b9b588868d43a603f7120b16bbefc1bdfc966000605dc9f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy — Tap Tempo",
-    "description": "Pro Pass is $2.99 paid once, and a refund is a message away. What to include so the refund reaches your card.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy — Tap Tempo",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5fae680ae0ab561d27d0baac7de8181a55179175d25b0c348cc3283a9e4cffbc",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:361f40d3aea5f4c6aac4ce46f718e0c8a31bb36e26e9ddf8473624ac9cb65186",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-14"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Tap Tempo — Free Online BPM Tapper, No Ads or Sign-Up",
+      "description": "Tap out the beat to find any song's BPM in seconds. Free tap tempo tool: no ads, no sign-up, nothing leaves your browser. Check the number with a built-in metronome.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Tap Tempo",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "5c15b0236eee6b1ce9636a2ef5f923dc2cdcd1ac53f49c5663395d6a99e6dfc8",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:d25e7316453b07a59a5ee577e97950e479fa632ec93c9800cdc767fe645cdc97",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/bpm-counter/",
+      "contentKey": "bpm-counter",
+      "title": "BPM Counter — Tap to Count Beats Per Minute Online",
+      "description": "Tap along with any song and this bpm counter shows its tempo in seconds. Runs in your browser, free, no sign-up, and nothing leaves your device.",
+      "index": true,
+      "canonical": "/bpm-counter/",
+      "navLabel": "BPM Counter",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/bpm-counter/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "930ab4ef8a104850bb2a76a4a5fa76afe571ee2b53a80414ae2c228bc9bddc6f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4ae04fd8c95c4abaef2b373b38f1b2be2f702fa960fbaca20ac0f21fccb3638e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/metronome/",
+      "contentKey": "metronome",
+      "title": "Tap Tempo Metronome — Set It From Your Taps",
+      "description": "A free tap tempo metronome: tap the beat of a song, hear a click at that exact tempo, choose your time signature and subdivision. Works offline.",
+      "index": true,
+      "canonical": "/metronome/",
+      "navLabel": "Metronome",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/metronome/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "659e3346ff1d6816f8502bdf38d3a34fedae344104e36c94354957277d35824b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4e9ff9d7c0bab1651f8100c644253a79419143be7ee7c60dc38a66b32dec6fd2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Tap Tempo Pro Pass Pricing — $2.99, Pay Once",
+      "description": "Tap Tempo Pro Pass costs $2.99 once and saves 200 tempos. Every tool stays free with no ads and no sign-up. Nothing renews.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "38d46b541fcb175da7dec4a5a1acca28b10183b7a43356d71d719389b0444d2f",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:a0ffa445013c348b817c80b3637c5f924c7fd0f75c3d0bbe5cb33dafdaaf0243",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Tap Tempo — Feedback and Support",
+      "description": "Write to Tap Tempo about a wrong BPM reading, a Pro Pass payment, a missing feature or your data. Messages reach the owner directly.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f917f7c303bd1a42e8f97472b5d3ec6665ca927344485d6067525ae47ed389e0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:0e9b4d2aa648fca46c8e1f2ae8ee1c4ee642c0a41c45652606af01a74ab5c0dc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Tap Tempo",
+      "description": "Tap Tempo runs in your browser and does not upload your taps. What this site stores, what Stripe handles for payments, and how to reach us.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "50ef9fb0d58bef8548f3c6881af94084bd9eb83c05dcb639e32a67c9e278a118",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:82f2e6ecd1995933b73c94fa5a4b74dfeae2ed89d91d23fd079897d8220fd9af",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — Tap Tempo",
+      "description": "The rules for using Tap Tempo: free tools provided as is, the one-time Pro Pass purchase, and fair use of the site.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "674f7feec3c0dc80905b0be59e89daba5ead8da10a6686b82face6f3aaf798bb",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c44db6b852097d9414e73904f47e418cdb5025e0c930f10836af4ccd2f86b975",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/disclaimer/",
+      "contentKey": "disclaimer",
+      "title": "Disclaimer — Tap Tempo",
+      "description": "Tap Tempo measures tempo from your taps. Results depend on your tapping, and the site is not affiliated with any music platform or rights holder.",
+      "index": false,
+      "canonical": "/disclaimer/",
+      "navLabel": "Disclaimer",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/disclaimer/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "de12b02d7b2cc0859e1fdb0f721df06f75ca9457ca3836c8c586bb84cde5bc2c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a9b24594bbe9846d3c0e80e470cdd6be424b4f72079d05fd0c2b6d45bf3a695d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies — Tap Tempo",
+      "description": "Tap Tempo uses only essential cookies: keeping a Pro Pass account signed in and remembering preferences on your device. No advertising cookies.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies — Tap Tempo",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "eebc936830518b70dba04b32f269fb5aeb344267e1c97e155696861d3945bf8c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3d433478a50fef0b6b9b588868d43a603f7120b16bbefc1bdfc966000605dc9f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy — Tap Tempo",
+      "description": "Pro Pass is $2.99 paid once, and a refund is a message away. What to include so the refund reaches your card.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy — Tap Tempo",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5fae680ae0ab561d27d0baac7de8181a55179175d25b0c348cc3283a9e4cffbc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:361f40d3aea5f4c6aac4ce46f718e0c8a31bb36e26e9ddf8473624ac9cb65186",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    }
+  ],
   "nav": [
-  {
-    "label": "Tap Tempo",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Tap Tempo",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "BPM Counter",
-        "href": "/bpm-counter/"
-      },
-      {
-        "label": "Metronome",
-        "href": "/metronome/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "BPM Counter",
+          "href": "/bpm-counter/"
+        },
+        {
+          "label": "Metronome",
+          "href": "/metronome/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#0f2320",
-  "surface": "#193630",
-  "text": "#ecefe6",
-  "accent": "#f5b942",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One tool stage per page, then a two-track content band: read",
-  "navigationModel": "",
-  "heroComposition": "h1 alone above the tool; the tool card fills the remaining f",
-  "radiusFamily": "One generous radius (14px) for panels and the pad, its child",
-  "buttonGeometry": "Rounded rectangles, one flat amber fill for the primary, out",
-  "surfaceTreatment": "Panels are one tone step of spruce above the ground, filled,",
-  "backgroundTexture": "None: the ground is flat deep spruce; the only ring motif li",
-  "dataDisplay": "Numbers set tabular; tempo markings as a two-column cheat sh",
-  "iconLanguage": "Simple stroked line icons drawn at one 2px weight, amber on",
-  "sectionSequence": [
-    "tool-stage",
-    "how-it-works",
-    "accuracy",
-    "reading-the-number",
-    "why-this-tapper",
-    "faq",
-    "back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "a ripple ring expanding from the pad on every tap (450ms, th",
-    "the card pulsing at the measured BPM only while the click pl",
-    "numeral updates cross-fade in place, never jump"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#0f2320",
     "surface": "#193630",
     "text": "#ecefe6",
     "accent": "#f5b942",
-    "secondary": "#8fbfa9",
-    "gradient": {
-      "angle": 180,
-      "from": "#2b3524",
-      "to": "#54502a"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One tool stage per page, then a two-track content band: read",
+    "navigationModel": "",
+    "heroComposition": "h1 alone above the tool; the tool card fills the remaining f",
+    "radiusFamily": "One generous radius (14px) for panels and the pad, its child",
+    "buttonGeometry": "Rounded rectangles, one flat amber fill for the primary, out",
+    "surfaceTreatment": "Panels are one tone step of spruce above the ground, filled,",
+    "backgroundTexture": "None: the ground is flat deep spruce; the only ring motif li",
+    "dataDisplay": "Numbers set tabular; tempo markings as a two-column cheat sh",
+    "iconLanguage": "Simple stroked line icons drawn at one 2px weight, amber on",
+    "sectionSequence": [
+      "tool-stage",
+      "how-it-works",
+      "accuracy",
+      "reading-the-number",
+      "why-this-tapper",
+      "faq",
+      "back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "a ripple ring expanding from the pad on every tap (450ms, th",
+      "the card pulsing at the measured BPM only while the click pl",
+      "numeral updates cross-fade in place, never jump"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#0f2320",
+      "surface": "#193630",
+      "text": "#ecefe6",
+      "accent": "#f5b942",
+      "secondary": "#8fbfa9",
+      "gradient": {
+        "angle": 180,
+        "from": "#2b3524",
+        "to": "#54502a"
+      },
+      "font": "'Instrument Sans',system-ui,sans-serif",
+      "headingFont": "'Space Grotesk','Instrument Sans',system-ui,sans-serif"
     },
-    "font": "'Instrument Sans',system-ui,sans-serif",
-    "headingFont": "'Space Grotesk','Instrument Sans',system-ui,sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "A tool-stage hero: the h1 compact at top, the tool card fill",
-    "primary": "One flat amber fill (var(--accent)) with dark ink text, 44px",
-    "secondary": "Transparent fill with a 2px amber border and amber text; hov"
-  },
-  "aestheticDirection": "rehearsal-room brass",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "A tool-stage hero: the h1 compact at top, the tool card fill",
+      "primary": "One flat amber fill (var(--accent)) with dark ink text, 44px",
+      "secondary": "Transparent fill with a 2px amber border and amber text; hov"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.15,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.9,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "One tap is not a tempo.",
-    "lede": "Tap along with any song and get a steady BPM in seconds — free, ad-free, nothing leaves your browser."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "rehearsal-room brass",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.15
       },
-      {
-        "type": "hero",
-        "variant": "tool-stage",
-        "label": "Tap Tempo",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "pulse-stage",
-        "capability": "tap-tempo-pad",
-        "motion": "each tap fires an amber ripple ring from the pad centre; onc"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "stack",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "how-it-works"
-              },
-              {
-                "type": "prose",
-                "source": "accuracy"
-              }
-            ]
-          },
-          {
-            "type": "aside",
-            "span": 4,
-            "sticky": true,
-            "children": [
-              {
-                "type": "dataGrid",
-                "variant": "marking-cheatsheet",
-                "source": "reading-bpm",
-                "label": "Tempo markings",
-                "mobilePresentation": "cards"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "prose",
-            "source": "why-tap-tempo",
-            "span": 7
-          },
-          {
-            "type": "media",
-            "variant": "beat-rings",
-            "source": "why-tap-tempo",
-            "label": "beat rings",
-            "span": 4
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "source": "faq",
-        "span": 8
-      },
-      {
-        "type": "actions",
-        "variant": "closing",
-        "label": "Tap a tempo now"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.15,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.9,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/bpm-counter/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "tool-stage",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "pulse-stage",
-          "capability": "tap-tempo-pad",
-          "motion": "ripple per tap, card pulse while the click plays"
-        },
-        {
-          "type": "prose",
-          "source": "what-is-bpm"
-        },
-        {
-          "type": "cards",
-          "variant": "scenario-cards",
-          "source": "use-cases"
-        },
-        {
-          "type": "actions",
-          "variant": "closing",
-          "label": "Count this song's BPM"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "One tap is not a tempo.",
+      "lede": "Tap along with any song and get a steady BPM in seconds — free, ad-free, nothing leaves your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/metronome/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "tool-stage",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "pulse-stage",
-          "capability": "metronome-verify",
-          "motion": "the pad pulses on every click, brighter on the accented down"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-use"
-        },
-        {
-          "type": "prose",
-          "source": "time-signatures"
-        },
-        {
-          "type": "prose",
-          "source": "why-tap-first"
-        },
-        {
-          "type": "actions",
-          "variant": "closing",
-          "label": "Hear your tempo"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "pricing-head"
-        },
-        {
-          "type": "cards",
-          "variant": "plan-cards",
-          "source": "plans",
-          "emphasis": "lead"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "contact-head"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-write"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-include"
-        },
-        {
-          "type": "prose",
-          "source": "not-handled"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "doc-head"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-collect"
-        },
-        {
-          "type": "prose",
-          "source": "cookies"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "doc-head"
-        },
-        {
-          "type": "prose",
-          "source": "the-tools"
-        },
-        {
-          "type": "prose",
-          "source": "pro-pass-terms"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/disclaimer/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "doc-head"
-        },
-        {
-          "type": "prose",
-          "source": "accuracy"
-        },
-        {
-          "type": "prose",
-          "source": "not-medical"
-        },
-        {
-          "type": "prose",
-          "source": "independence"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "doc-head"
-        },
-        {
-          "type": "prose",
-          "source": "which-cookies"
-        },
-        {
-          "type": "prose",
-          "source": "what-is-not-here"
-        },
-        {
-          "type": "prose",
-          "source": "controlling"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "doc-head"
-        },
-        {
-          "type": "prose",
-          "source": "the-rule"
-        },
-        {
-          "type": "prose",
-          "source": "timing"
-        },
-        {
-          "type": "prose",
-          "source": "free-tools"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -858,608 +487,1002 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/bpm-counter/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "tool-stage",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "pulse-stage",
+            "capability": "tap-tempo-pad",
+            "motion": "ripple per tap, card pulse while the click plays"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-bpm"
+          },
+          {
+            "type": "cards",
+            "variant": "scenario-cards",
+            "source": "use-cases"
+          },
+          {
+            "type": "actions",
+            "variant": "closing",
+            "label": "Count this song's BPM"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/metronome/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "tool-stage",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "pulse-stage",
+            "capability": "metronome-verify",
+            "motion": "the pad pulses on every click, brighter on the accented down"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-use"
+          },
+          {
+            "type": "prose",
+            "source": "time-signatures"
+          },
+          {
+            "type": "prose",
+            "source": "why-tap-first"
+          },
+          {
+            "type": "actions",
+            "variant": "closing",
+            "label": "Hear your tempo"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "pricing-head"
+          },
+          {
+            "type": "cards",
+            "variant": "plan-cards",
+            "source": "plans",
+            "emphasis": "lead"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "contact-head"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-include"
+          },
+          {
+            "type": "prose",
+            "source": "not-handled"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "doc-head"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-collect"
+          },
+          {
+            "type": "prose",
+            "source": "cookies"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "doc-head"
+          },
+          {
+            "type": "prose",
+            "source": "the-tools"
+          },
+          {
+            "type": "prose",
+            "source": "pro-pass-terms"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/disclaimer/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "doc-head"
+          },
+          {
+            "type": "prose",
+            "source": "accuracy"
+          },
+          {
+            "type": "prose",
+            "source": "not-medical"
+          },
+          {
+            "type": "prose",
+            "source": "independence"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "doc-head"
+          },
+          {
+            "type": "prose",
+            "source": "which-cookies"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-not-here"
+          },
+          {
+            "type": "prose",
+            "source": "controlling"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "doc-head"
+          },
+          {
+            "type": "prose",
+            "source": "the-rule"
+          },
+          {
+            "type": "prose",
+            "source": "timing"
+          },
+          {
+            "type": "prose",
+            "source": "free-tools"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "tool-stage",
+            "label": "Tap Tempo",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "pulse-stage",
+            "capability": "tap-tempo-pad",
+            "motion": "each tap fires an amber ripple ring from the pad centre; onc"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "stack",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "accuracy"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "dataGrid",
+                    "variant": "marking-cheatsheet",
+                    "source": "reading-bpm",
+                    "label": "Tempo markings",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "why-tap-tempo",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "variant": "beat-rings",
+                "source": "why-tap-tempo",
+                "label": "beat rings",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq",
+            "span": 8
+          },
+          {
+            "type": "actions",
+            "variant": "closing",
+            "label": "Tap a tempo now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "tap-tempo-pad",
-    "title": "Tap tempo pad",
-    "jtbd": "Tap tempo pad: records tap timestamps with the browser's high-precision clock, filters stray taps with a rolling median of the last 16 intervals, and updates a live BPM readout that is stable by the 4th tap; keyboard, mouse and touch behave",
-    "inputs": [],
-    "output": {
-      "label": "Live BPM readout",
-      "description": "A giant BPM numeral with an Italian tempo-marking chip, a stability line, taps counted and per-beat milliseconds; each tap updates it in place"
-    },
-    "acceptance": [
-      {
-        "id": "two-taps-first-reading",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "press",
-            "key": "Space"
-          },
-          {
-            "do": "wait",
-            "ms": 250
-          },
-          {
-            "do": "press",
-            "key": "Space"
-          },
-          {
-            "do": "wait",
-            "ms": 300
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-bpm]",
-            "contains": "BPM"
-          }
-        ]
+    {
+      "id": "tap-tempo-pad",
+      "title": "Tap tempo pad",
+      "jtbd": "Tap tempo pad: records tap timestamps with the browser's high-precision clock, filters stray taps with a rolling median of the last 16 intervals, and updates a live BPM readout that is stable by the 4th tap; keyboard, mouse and touch behave",
+      "inputs": [],
+      "output": {
+        "label": "Live BPM readout",
+        "description": "A giant BPM numeral with an Italian tempo-marking chip, a stability line, taps counted and per-beat milliseconds; each tap updates it in place"
       },
-      {
-        "id": "reset-returns-empty",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "press",
-            "key": "Space"
+      "acceptance": [
+        {
+          "id": "two-taps-first-reading",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "press",
+              "key": "Space"
+            },
+            {
+              "do": "wait",
+              "ms": 250
+            },
+            {
+              "do": "press",
+              "key": "Space"
+            },
+            {
+              "do": "wait",
+              "ms": 300
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-bpm]",
+              "contains": "BPM"
+            }
+          ]
+        },
+        {
+          "id": "reset-returns-empty",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "press",
+              "key": "Space"
+            },
+            {
+              "do": "wait",
+              "ms": 200
+            },
+            {
+              "do": "press",
+              "key": "Space"
+            },
+            {
+              "do": "wait",
+              "ms": 200
+            },
+            {
+              "do": "click",
+              "target": "Reset taps"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-bpm]",
+              "contains": "0"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Tap timestamps never leave the visitor's device; no network call is made"
+    },
+    {
+      "id": "metronome-verify",
+      "title": "Metronome verify",
+      "jtbd": "Metronome verify: on one tap it plays a Web-Audio-synthesised click at the measured BPM with time signature (4/4, 3/4, 2/4, 6/8) and subdivision, accenting the downbeat, fully offline with no upload.",
+      "inputs": [
+        {
+          "id": "dbpm",
+          "kind": "number",
+          "label": "BPM",
+          "required": true
+        },
+        {
+          "id": "sig",
+          "kind": "select",
+          "label": "Time signature",
+          "options": [
+            {
+              "value": "4/4",
+              "label": "4/4"
+            },
+            {
+              "value": "3/4",
+              "label": "3/4"
+            },
+            {
+              "value": "2/4",
+              "label": "2/4"
+            },
+            {
+              "value": "6/8",
+              "label": "6/8"
+            }
+          ]
+        },
+        {
+          "id": "sub",
+          "kind": "select",
+          "label": "Subdivision",
+          "options": [
+            {
+              "value": "1/1",
+              "label": "1/1"
+            },
+            {
+              "value": "1/2",
+              "label": "1/2"
+            },
+            {
+              "value": "1/3",
+              "label": "1/3"
+            },
+            {
+              "value": "1/4",
+              "label": "1/4"
+            },
+            {
+              "value": "1/6",
+              "label": "1/6"
+            },
+            {
+              "value": "1/8",
+              "label": "1/8"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Click at the measured BPM",
+        "description": "A synthesized click with an accented downbeat; the play control toggles to Stop while it plays"
+      },
+      "acceptance": [
+        {
+          "id": "click-at-120",
+          "given": {
+            "dbpm": "120",
+            "sig": "4/4",
+            "sub": "1/1"
           },
-          {
-            "do": "wait",
-            "ms": 200
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-play]",
+              "attr": "aria-label",
+              "equals": "Stop"
+            }
+          ]
+        },
+        {
+          "id": "stop-toggles-back",
+          "given": {
+            "dbpm": "96",
+            "sig": "3/4",
+            "sub": "1/2"
           },
-          {
-            "do": "press",
-            "key": "Space"
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 300
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-play]",
+              "attr": "aria-label",
+              "equals": "Start"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The click is synthesized with Web Audio in the page; no audio is recorded or uploaded"
+    },
+    {
+      "id": "delay-calculator",
+      "title": "Delay calculator",
+      "jtbd": "Delay calculator: converts a BPM value into a local delay and reverb time table for note values from whole to 1/64 (normal, dotted, triplet, plus Hz), each cell click-to-copy; BPM is typed or carried over from this site's tap tempo tool.",
+      "inputs": [
+        {
+          "id": "dbpm",
+          "kind": "number",
+          "label": "BPM",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Delay and reverb time table",
+        "description": "One table: note values whole to 1/64 in normal, dotted and triplet columns, milliseconds plus Hz, each cell click-to-copy"
+      },
+      "acceptance": [
+        {
+          "id": "table-at-120",
+          "given": {
+            "dbpm": "120"
           },
-          {
-            "do": "wait",
-            "ms": 200
-          },
-          {
-            "do": "click",
-            "target": "Reset taps"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-bpm]",
-            "contains": "0"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "500"
+            },
+            {
+              "kind": "contains",
+              "value": "250"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Pure arithmetic on the typed BPM; nothing is uploaded"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Tap tempo pad: records tap timestamps with the browser's high-precision clock, filters stray taps with a rolling median of the last 16 intervals, and updates a live BPM readout that is stable by the 4th tap; keyboard, mouse and touch behave identically; nothing leaves the device.",
+      "Metronome verify: on one tap it plays a Web-Audio-synthesised click at the measured BPM with time signature (4/4, 3/4, 2/4, 6/8) and subdivision, accenting the downbeat, fully offline with no upload.",
+      "Delay calculator: converts a BPM value into a local delay and reverb time table for note values from whole to 1/64 (normal, dotted, triplet, plus Hz), each cell click-to-copy; BPM is typed or carried over from this site's tap tempo tool."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Tap timestamps never leave the visitor's device; no network call is made"
+    "requiresAuth": true,
+    "requiresBilling": false
   },
-  {
-    "id": "metronome-verify",
-    "title": "Metronome verify",
-    "jtbd": "Metronome verify: on one tap it plays a Web-Audio-synthesised click at the measured BPM with time signature (4/4, 3/4, 2/4, 6/8) and subdivision, accenting the downbeat, fully offline with no upload.",
-    "inputs": [
-      {
-        "id": "dbpm",
-        "kind": "number",
-        "label": "BPM",
-        "required": true
-      },
-      {
-        "id": "sig",
-        "kind": "select",
-        "label": "Time signature",
-        "options": [
-          {
-            "value": "4/4",
-            "label": "4/4"
-          },
-          {
-            "value": "3/4",
-            "label": "3/4"
-          },
-          {
-            "value": "2/4",
-            "label": "2/4"
-          },
-          {
-            "value": "6/8",
-            "label": "6/8"
-          }
-        ]
-      },
-      {
-        "id": "sub",
-        "kind": "select",
-        "label": "Subdivision",
-        "options": [
-          {
-            "value": "1/1",
-            "label": "1/1"
-          },
-          {
-            "value": "1/2",
-            "label": "1/2"
-          },
-          {
-            "value": "1/3",
-            "label": "1/3"
-          },
-          {
-            "value": "1/4",
-            "label": "1/4"
-          },
-          {
-            "value": "1/6",
-            "label": "1/6"
-          },
-          {
-            "value": "1/8",
-            "label": "1/8"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Click at the measured BPM",
-      "description": "A synthesized click with an accented downbeat; the play control toggles to Stop while it plays"
-    },
-    "acceptance": [
-      {
-        "id": "click-at-120",
-        "given": {
-          "dbpm": "120",
-          "sig": "4/4",
-          "sub": "1/1"
-        },
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "wait",
-            "ms": 1200
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-play]",
-            "attr": "aria-label",
-            "equals": "Stop"
-          }
-        ]
-      },
-      {
-        "id": "stop-toggles-back",
-        "given": {
-          "dbpm": "96",
-          "sig": "3/4",
-          "sub": "1/2"
-        },
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait",
-            "ms": 300
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-play]",
-            "attr": "aria-label",
-            "equals": "Start"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The click is synthesized with Web Audio in the page; no audio is recorded or uploaded"
-  },
-  {
-    "id": "delay-calculator",
-    "title": "Delay calculator",
-    "jtbd": "Delay calculator: converts a BPM value into a local delay and reverb time table for note values from whole to 1/64 (normal, dotted, triplet, plus Hz), each cell click-to-copy; BPM is typed or carried over from this site's tap tempo tool.",
-    "inputs": [
-      {
-        "id": "dbpm",
-        "kind": "number",
-        "label": "BPM",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Delay and reverb time table",
-      "description": "One table: note values whole to 1/64 in normal, dotted and triplet columns, milliseconds plus Hz, each cell click-to-copy"
-    },
-    "acceptance": [
-      {
-        "id": "table-at-120",
-        "given": {
-          "dbpm": "120"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "500"
-          },
-          {
-            "kind": "contains",
-            "value": "250"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Pure arithmetic on the typed BPM; nothing is uploaded"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Tap tempo pad: records tap timestamps with the browser's high-precision clock, filters stray taps with a rolling median of the last 16 intervals, and updates a live BPM readout that is stable by the 4th tap; keyboard, mouse and touch behave identically; nothing leaves the device.","Metronome verify: on one tap it plays a Web-Audio-synthesised click at the measured BPM with time signature (4/4, 3/4, 2/4, 6/8) and subdivision, accenting the downbeat, fully offline with no upload.","Delay calculator: converts a BPM value into a local delay and reverb time table for note values from whole to 1/64 (normal, dotted, triplet, plus Hz), each cell click-to-copy; BPM is typed or carried over from this site's tap tempo tool."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "d8421d372155603f2cddee6e131d62a6b90eddb877e63ee7f6039572d5ae1406",
   "assetPlan": [
-  {
-    "path": "/images/entities/largo.svg",
-    "subject": "Largo",
-    "purpose": "",
-    "alt": "Largo",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "largo",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/adagio.svg",
-    "subject": "Adagio",
-    "purpose": "",
-    "alt": "Adagio",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "adagio",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/andante.svg",
-    "subject": "Andante",
-    "purpose": "",
-    "alt": "Andante",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "andante",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/moderato.svg",
-    "subject": "Moderato",
-    "purpose": "",
-    "alt": "Moderato",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "moderato",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/allegro.svg",
-    "subject": "Allegro",
-    "purpose": "",
-    "alt": "Allegro",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "allegro",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vivace.svg",
-    "subject": "Vivace",
-    "purpose": "",
-    "alt": "Vivace",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vivace",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/presto.svg",
-    "subject": "Presto",
-    "purpose": "",
-    "alt": "Presto",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "presto",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/meter-4-4.svg",
-    "subject": "4/4",
-    "purpose": "",
-    "alt": "4/4",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "meter-4-4",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/meter-3-4.svg",
-    "subject": "3/4",
-    "purpose": "",
-    "alt": "3/4",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "meter-3-4",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/meter-2-4.svg",
-    "subject": "2/4",
-    "purpose": "",
-    "alt": "2/4",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "meter-2-4",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/meter-6-8.svg",
-    "subject": "6/8",
-    "purpose": "",
-    "alt": "6/8",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "meter-6-8",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/price-row.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "price-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/saved-tempos-row.svg",
-    "subject": "Saved tempos",
-    "purpose": "",
-    "alt": "Saved tempos",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "saved-tempos-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/signup-row.svg",
-    "subject": "Sign-up needed",
-    "purpose": "",
-    "alt": "Sign-up needed",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "signup-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/renewal-row.svg",
-    "subject": "Renewal",
-    "purpose": "",
-    "alt": "Renewal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "renewal-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/largo.svg",
+      "subject": "Largo",
+      "purpose": "",
+      "alt": "Largo",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "largo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/adagio.svg",
+      "subject": "Adagio",
+      "purpose": "",
+      "alt": "Adagio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "adagio",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/andante.svg",
+      "subject": "Andante",
+      "purpose": "",
+      "alt": "Andante",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "andante",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/moderato.svg",
+      "subject": "Moderato",
+      "purpose": "",
+      "alt": "Moderato",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "moderato",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/allegro.svg",
+      "subject": "Allegro",
+      "purpose": "",
+      "alt": "Allegro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "allegro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vivace.svg",
+      "subject": "Vivace",
+      "purpose": "",
+      "alt": "Vivace",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vivace",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/presto.svg",
+      "subject": "Presto",
+      "purpose": "",
+      "alt": "Presto",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "presto",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/meter-4-4.svg",
+      "subject": "4/4",
+      "purpose": "",
+      "alt": "4/4",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "meter-4-4",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/meter-3-4.svg",
+      "subject": "3/4",
+      "purpose": "",
+      "alt": "3/4",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "meter-3-4",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/meter-2-4.svg",
+      "subject": "2/4",
+      "purpose": "",
+      "alt": "2/4",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "meter-2-4",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/meter-6-8.svg",
+      "subject": "6/8",
+      "purpose": "",
+      "alt": "6/8",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "meter-6-8",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price-row.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "price-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-tempos-row.svg",
+      "subject": "Saved tempos",
+      "purpose": "",
+      "alt": "Saved tempos",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saved-tempos-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/signup-row.svg",
+      "subject": "Sign-up needed",
+      "purpose": "",
+      "alt": "Sign-up needed",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "signup-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/renewal-row.svg",
+      "subject": "Renewal",
+      "purpose": "",
+      "alt": "Renewal",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "renewal-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#0f2320;--surface:#193630;--surface-alt:#143029;--text:#ecefe6;--text-dim:#b8c4ba;--accent:#f5b942;--accent-deep:#d99f2b;--accent-bright:#ffcb5e;--on-accent:#1a1206;--line:#56766a;--radius:9px;--heading-font:'Space Grotesk','Avenir Next',sans-serif;--body-font:'Instrument Sans',system-ui,sans-serif}html{background:var(--background);color:var(--text);font-family:var(--body-font);line-height:1.6} .ss-header{background:var(--surface-alt)} select,input,button{font-family:var(--body-font)}select,input[type=number]{appearance:none;background:var(--background);color:var(--text);border:2px solid var(--line);border-radius:var(--radius);padding:10px 36px 10px 12px;min-height:44px;font-size:15px}select:hover,input:hover{border-color:var(--accent-bright)}select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius);padding:12px 24px;min-height:44px;font-family:var(--heading-font);font-weight:600;font-size:17px}button.ss-primary:hover{background:var(--accent-bright)}button.ss-primary:active{background:var(--accent-deep)}button.ss-primary[aria-disabled=true]{opacity:.45;cursor:not-allowed}button.ss-quiet{background:none;border:none;color:var(--text-dim);text-decoration:underline;min-height:44px}button.ss-quiet:hover{color:var(--text)}button.ss-quiet:active{color:var(--accent-bright)} [data-play][data-playing=true]{background:var(--accent-deep);color:var(--on-accent)} @media (prefers-reduced-motion:reduce){.ss-tap-pad .ss-ripple{animation:none;opacity:0}} .ss-ripple{position:absolute;border:2px solid var(--accent);border-radius:50%;animation:ss-ripple .4s ease-out forwards;pointer-events:none}@keyframes ss-ripple{from{transform:scale(.4);opacity:.9}to{transform:scale(1.6);opacity:0}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "tap-tempo-pad",
-    "metronome-verify",
-    "delay-calculator"
+    "executableCapabilityIds": [
+      "tap-tempo-pad",
+      "metronome-verify",
+      "delay-calculator"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tools",
-    "links": [
-      {
-        "label": "Tap Tempo",
-        "href": "/"
-      },
-      {
-        "label": "BPM Counter",
-        "href": "/bpm-counter/"
-      },
-      {
-        "label": "Metronome",
-        "href": "/metronome/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Disclaimer",
-        "href": "/disclaimer/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "Tap Tempo",
+          "href": "/"
+        },
+        {
+          "label": "BPM Counter",
+          "href": "/bpm-counter/"
+        },
+        {
+          "label": "Metronome",
+          "href": "/metronome/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Disclaimer",
+          "href": "/disclaimer/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Tap Tempo is an independent site run by its owner and is not affiliated with any music platform or rights holder. BPM readings are estimates based on your tapping.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
     ]
   }
-],
-  "footerNote": "Tap Tempo is an independent site run by its owner and is not affiliated with any music platform or rights holder. BPM readings are estimates based on your tapping."
 }
