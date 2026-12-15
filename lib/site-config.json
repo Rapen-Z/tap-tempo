@@ -1523,7 +1523,9 @@
       "live_payment_keys"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-SDDH0FPE7P"
-  }
+  },
+  "googleSiteVerification": "-nQNAuLqIz8Z8USWCpejY_6rUBUkfAwVq5Vz53IoaOQ"
 }
