@@ -10,6 +10,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import PageBody, { InlineText } from "./PageBody";
+import UsageProof from "./UsageProof";
 
 export default function PricingPage() {
   const t = uiStringsFor(config.language);
@@ -45,10 +46,13 @@ export default function PricingPage() {
               <p className="ss-plan-note ss-plan-soon">{t.planComingSoon}</p>
               <p className="ss-plan-note">{t.planOnceNote}</p>
               <p className="ss-plan-links">
+                <a className="ss-textlink" href="/contact/">{t.planRefundNote}</a>
+                <span aria-hidden="true"> · </span>
                 <a className="ss-textlink" href="/refund/">{t.planRefundLink}</a>
               </p>
             </div>
           </div>
+          <UsageProof template={t.usageProof} />
         </section>
         <PageBody content={{ ...content, sections: rest }} t={t} toolAnchor="plans" />
       </main>

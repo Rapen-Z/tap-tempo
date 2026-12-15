@@ -4,7 +4,7 @@
 
 import { handleAuthConfig, handleAuthStart, handleAuthCallback, handleAuthMe, handleAuthLogout } from "./auth.mjs";
 import { handleContact } from "./contact.mjs";
-import { handleEvents } from "./events.mjs";
+import { handleEvents, handleStats } from "./events.mjs";
 import {
   handlePayPlan,
   handlePayStatus,
@@ -45,6 +45,8 @@ export async function handleApi(request, env, ctx) {
       return handleContact(request, env);
     case "/api/_site/events":
       return handleEvents(request, env);
+    case "/api/_site/stats":
+      return handleStats(request, env);
     default:
       return json({ error: "not_found" }, 404);
   }

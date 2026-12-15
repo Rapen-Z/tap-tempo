@@ -86,16 +86,19 @@ export const en = {
   exportBullet3: "Export the library and setlists as CSV",
   exportWorkaround: "Your five saved tempos stay in this browser either way.",
   pwButton: "Get Pro Pass — $2.99 once",
-  pwTerms: "One-time payment · No subscription",
+  pwTerms: "One-time $2.99 payment · No subscription — nothing to cancel.",
+  pwRefundNote: "Refund on request — just ask via the contact page.",
   pwSoon: "Pro Pass — and with it the 200-tempo library and CSV export — is coming soon. Your tempos stay saved in this browser meanwhile.",
   planFreeLabel: "Free",
   planPassLabel: "Pro Pass",
   planRefundLink: "Refund policy",
+  planRefundNote: "Refund on request via the contact page",
 
   // Pricing page
   planOnce: "$2.99 once",
   planFreePrice: "$0",
-  planOnceNote: "One-time payment · No subscription",
+  planOnceNote: "One-time $2.99 payment · No subscription — nothing to cancel.",
+  usageProof: "Real use: {count} tap readings completed here in the last 7 days.",
   planComingSoon: "Pro Pass is coming soon — sign-in and checkout are not switched on yet, so nothing is for sale today. Every tool on this site stays free.",
 
   // Contact form

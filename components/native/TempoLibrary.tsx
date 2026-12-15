@@ -41,7 +41,17 @@ export default function TempoLibrary({ t }: { t: UiStrings }) {
 
   const cap = passLive ? plan().passLimit : currentLimit();
   const offer: PaywallOffer = useMemo(
-    () => ({ id: "pro-pass", tierId: "pro-pass", button: t.pwButton, terms: t.pwTerms, href: "/api/pay/checkout?plan=pro-pass" }),
+    () => ({
+      id: "pro-pass",
+      tierId: "pro-pass",
+      button: t.pwButton,
+      terms: (
+        <>
+          {t.pwTerms} {t.pwRefundNote} <a className="ss-textlink" href="/refund/">{t.planRefundLink}</a>
+        </>
+      ),
+      href: "/api/pay/checkout?plan=pro-pass",
+    }),
     [t],
   );
 

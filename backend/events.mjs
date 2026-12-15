@@ -61,3 +61,23 @@ export async function handleEvents(request, env) {
     return json({ error: "storage_error" }, 500);
   }
 }
+
+// GET /api/_site/stats — the truthful usage proof for the pricing page: the
+// real count of completed tap readings in the last 7 days, aggregated from
+// the site's own event store. Nothing else is reported: no users, no reviews,
+// no invented numbers. When storage is missing the count is null, and the
+// page omits the line entirely rather than guessing.
+export async function handleStats(request, env) {
+  if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { allow: "GET" });
+  if (!env.DB) return json({ ok: true, stored: false, readings7d: null });
+  try {
+    const cutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const row = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'tap_reading' AND occurred_at >= ?")
+      .bind(cutoff)
+      .first();
+    return json({ ok: true, stored: true, readings7d: row?.n ?? 0 });
+  } catch {
+    return json({ ok: true, stored: false, readings7d: null });
+  }
+}

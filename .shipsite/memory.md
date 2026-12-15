@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-15 · Owner 希望收款渠道用 Creem（creem.io）；当前平台收款只接了已验证的 Waffo，需说明限制。 — owner's words: "收款用creem把" — examples, not rules: 收款用creem把 — why: Owner 指定网站收款走 Creem。 (from dijiang:turn_0e287626f66049e1bc0c)
 
 ## Never do
 _(none yet)_

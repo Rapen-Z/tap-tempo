@@ -25,12 +25,11 @@ SHIPSITE_ENVIRONMENT = "production"
 [[d1_databases]]
 binding = "DB"
 database_name = "tap-tempo-events"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "1220a63d-243e-4bf8-b252-7139e40da6dc"
 
-# The site's event log. The account is at its D1 database limit, so the id is
-# the platform's placeholder: the deploy agent finds (or creates) the real
-# "tap-tempo-events" database in the owner's account and substitutes its id at
-# deploy. Never remove this binding and never invent another id.
+# The site's event log: the real "tap-tempo-events" database (the owner
+# resolved the D1 quota on 2026-12-15: "d1数据库可以了"). Never remove this
+# binding and never invent another id.
 
 [env.preview]
 name = "tap-tempo-preview"
@@ -61,7 +60,7 @@ WAFFO_PRODUCT_PRO_PASS = "PROD_3DZp11XD63LEBW4uMU3WfZ"
 [[env.preview.d1_databases]]
 binding = "DB"
 database_name = "tap-tempo-events"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "1220a63d-243e-4bf8-b252-7139e40da6dc"
 
 [env.production]
 name = "tap-tempo"
@@ -88,4 +87,4 @@ WAFFO_STORE_ID = "STO_3XFtfNtBmU6ucMEzh7p6FE"
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "tap-tempo-events"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "1220a63d-243e-4bf8-b252-7139e40da6dc"

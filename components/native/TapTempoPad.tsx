@@ -22,6 +22,7 @@ import { ClickTrack } from "./click-track";
 import { formatMessage } from "../../lib/ui-strings";
 import type { UiStrings } from "../../lib/ui-strings";
 import { add as addTempo, plan, refreshSellLive, refreshPlan, type SaveOutcome } from "../../lib/tempo-store";
+import { track } from "../../lib/shipsite-events";
 import { LimitCard, type PaywallOffer } from "../Paywall";
 
 const MAX_INTERVALS = 16;
@@ -175,12 +176,18 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
   // Carry the settled reading out (to a delay table, the page's hand-off)
   // and into the click's BPM field.
   const readingRef = useRef(0);
+  const countedRef = useRef(false);
   useEffect(() => {
     const value = hasReading ? shownBpm : null;
     if (value !== readingRef.current) {
       readingRef.current = value ?? 0;
       if (publishBpm) window.dispatchEvent(new CustomEvent<number | null>("taptempo:bpm", { detail: value }));
       if (value !== null) setDbpm(String(value));
+      if (value !== null && !countedRef.current) {
+        // One truthful usage-proof event per settled reading; Reset clears it.
+        countedRef.current = true;
+        track("tap_reading", { bpm: value });
+      }
     }
   }, [hasReading, shownBpm, publishBpm]);
 
@@ -219,6 +226,7 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
 
   const reset = useCallback(() => {
     tapsRef.current = [];
+    countedRef.current = false;
     setVersion((v) => v + 1);
     setSaveFlash(false);
     setSaveBlocked(null);
@@ -254,7 +262,17 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
   const canPlay = playing || (clickBpm !== null || hasReading);
   const playLabel = playing ? t.playAriaStop : t.playAriaStart;
   const offer: PaywallOffer = useMemo(
-    () => ({ id: "pro-pass", tierId: "pro-pass", button: t.pwButton, terms: t.pwTerms, href: "/api/pay/checkout?plan=pro-pass" }),
+    () => ({
+      id: "pro-pass",
+      tierId: "pro-pass",
+      button: t.pwButton,
+      terms: (
+        <>
+          {t.pwTerms} {t.pwRefundNote} <a className="ss-textlink" href="/refund/">{t.planRefundLink}</a>
+        </>
+      ),
+      href: "/api/pay/checkout?plan=pro-pass",
+    }),
     [t],
   );
 
