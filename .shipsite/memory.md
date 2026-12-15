@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-15 · SQLite CREATE INDEX in migrations/ must include ON <table> — 0002's three index lines lacked it and every `wrangler d1 migrations apply` failed at offset 47 ("near \"(\": syntax error") until fixed 2026-12-15. — why: The chain stops at the first failing migration, so a broken early file silently blocked later migrations (0006 shipsite_events included); all 7 now apply cleanly. (from run_bbb81f1b-c6e)
 - 2026-12-14 · visual_recipe.css 禁用 data: URI 背景图（如 select 自绘箭头）；改用组件规格里的伪元素三角或无箭头方案，url() 只允许本站文件或 SVG url(#id)。 — why: 本站（Tap Tempo）的 recipe 因 data: URI select 箭头被平台静默移除，导致设计稿与实际渲染不一致；check_design 以 advice 提示。 (from run_a3ca2a2c-002-design)

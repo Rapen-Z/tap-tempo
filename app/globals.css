@@ -41,8 +41,15 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.55;
+  transition: background 260ms ease;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* One tap on the pad warms the whole page toward the accent for a beat. */
+body.tap-flash {
+  background: color-mix(in srgb, var(--accent) 18%, var(--background));
+  transition: none;
 }
 
 h1, h2, h3, h4 {
@@ -337,6 +344,11 @@ ol.ss-steps, ul.ss-points { display: contents; }
   background: color-mix(in srgb, var(--accent) 16%, var(--surface-alt));
 }
 .ss-tap-pad:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* One tap hits the pad itself: surface lifts to the soft accent, border to bright. */
+.ss-tap-pad.pad-hit {
+  background: var(--accent-soft);
+  border-color: var(--accent-bright);
+}
 .ss-tap-word { pointer-events: none; }
 .ss-tap-key {
   font-family: var(--font-body);
@@ -734,7 +746,7 @@ details.ss-faq-item summary:focus-visible { outline: 2px solid var(--accent); ou
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ss-ripple { animation-duration: 0.01ms; animation-iteration-count: 1; }
-  .ss-dot, .ss-caret, .ss-skip, .ss-primary, .ss-chip, .ss-cell, .ss-tap-pad,
+  .ss-dot, .ss-caret, .ss-skip, .ss-primary, .ss-chip, .ss-cell, .ss-tap-pad, body,
   details.ss-faq-item summary::after, details.ss-tool-more > summary::before {
     transition: none;
   }

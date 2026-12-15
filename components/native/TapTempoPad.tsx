@@ -69,6 +69,8 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
   const [ripples, setRipples] = useState<Ripple[]>([]);
   const rippleId = useRef(0);
   const padRef = useRef<HTMLButtonElement | null>(null);
+  const flashTimerRef = useRef<number | null>(null);
+  const padTimerRef = useRef<number | null>(null);
   const trackRef = useRef<ClickTrack | null>(null);
   const reducedMotion = useRef(false);
   const [saveFlash, setSaveFlash] = useState(false);
@@ -82,6 +84,10 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
     void refreshSellLive().then(setSellLive);
     return () => {
       void trackRef.current?.stop();
+      if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+      if (padTimerRef.current !== null) window.clearTimeout(padTimerRef.current);
+      document.body.classList.remove("tap-flash");
+      padRef.current?.classList.remove("pad-hit");
     };
   }, []);
 
@@ -93,6 +99,27 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
     if (arr.length > KEEP_TAPS) arr.shift();
     setVersion((v) => v + 1);
     setSaveFlash(false);
+    // Visible feedback per tap (owner request): one full-page accent tint
+    // pulse and a brief pad hit, debounced through ref timers so a fast run
+    // of taps keeps one timer. Skipped for prefers-reduced-motion.
+    if (!reducedMotion.current) {
+      const body = document.body;
+      body.classList.add("tap-flash");
+      if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+      flashTimerRef.current = window.setTimeout(() => {
+        body.classList.remove("tap-flash");
+        flashTimerRef.current = null;
+      }, 180);
+    }
+    const pad = padRef.current;
+    if (pad) {
+      pad.classList.add("pad-hit");
+      if (padTimerRef.current !== null) window.clearTimeout(padTimerRef.current);
+      padTimerRef.current = window.setTimeout(() => {
+        pad.classList.remove("pad-hit");
+        padTimerRef.current = null;
+      }, 150);
+    }
     if (!reducedMotion.current) {
       const id = ++rippleId.current;
       const x = 50 + (Math.random() * 24 - 12);
