@@ -72,6 +72,9 @@ export default function TempoLibrary({ t }: { t: UiStrings }) {
     a.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 4000);
     setLive(t.exportCsv);
+    // The file went out: the site reports the export itself (the kit sees the
+    // press through data-shipsite-export on the button; one report wins).
+    track("export", { format: "csv" });
     track("first_paid_use", { feature: "export" });
   };
 
@@ -119,6 +122,7 @@ export default function TempoLibrary({ t }: { t: UiStrings }) {
             type="button"
             className="ss-quiet"
             data-export-csv
+            data-shipsite-export="csv"
             onClick={onExport}
             disabled={tempos.length === 0}
             aria-disabled={tempos.length === 0 ? "true" : undefined}

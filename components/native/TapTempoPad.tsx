@@ -101,6 +101,13 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
     const now = performance.now();
     const arr = tapsRef.current;
     if (arr.length > 0 && now - arr[arr.length - 1] < 60) return;
+    if (arr.length === 0) {
+      // The task begins with the visitor's first tap of a run (Reset clears it
+      // for the next one). The pad is instant — it never sits in a working
+      // state — so the site reports the task steps itself; the kit only sees
+      // them on a working transition.
+      track("task_start");
+    }
     arr.push(now);
     if (arr.length > KEEP_TAPS) arr.shift();
     setVersion((v) => v + 1);
@@ -187,6 +194,8 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
         // One truthful usage-proof event per settled reading; Reset clears it.
         countedRef.current = true;
         track("tap_reading", { bpm: value });
+        // The run's answer exists: the task is done (same once-per-run guard).
+        track("task_complete", { bpm: value });
       }
     }
   }, [hasReading, shownBpm, publishBpm]);
