@@ -71,8 +71,7 @@
               "Pop, rock, most practice"
             ],
             "status": "working",
-            "recordKey": "meter-4-4",
-            "observedAt": "2026-12-14"
+            "recordKey": "meter-4-4"
           },
           {
             "cells": [
@@ -81,8 +80,7 @@
               "Waltzes, jazz in three"
             ],
             "status": "working",
-            "recordKey": "meter-3-4",
-            "observedAt": "2026-12-14"
+            "recordKey": "meter-3-4"
           },
           {
             "cells": [
@@ -91,8 +89,7 @@
               "Marches, polkas"
             ],
             "status": "working",
-            "recordKey": "meter-2-4",
-            "observedAt": "2026-12-14"
+            "recordKey": "meter-2-4"
           },
           {
             "cells": [
@@ -101,11 +98,9 @@
               "Shuffles, compound feel"
             ],
             "status": "working",
-            "recordKey": "meter-6-8",
-            "observedAt": "2026-12-14"
+            "recordKey": "meter-6-8"
           }
-        ],
-        "lastCheckedAt": "2026-12-14"
+        ]
       }
     },
     {

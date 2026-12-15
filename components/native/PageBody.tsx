@@ -91,22 +91,20 @@ function TableBlock({ table, t }: { table: NonNullable<Section["table"]>; t: UiS
           </tbody>
         </table>
       </div>
-      {table.lastCheckedAt || source ? (
+      {/* A "checked" date is evidence about outside data: with no sourceUrl
+          to link there is nothing it certifies, so the date is not shown. */}
+      {source ? (
         <figcaption className="ss-table-note">
           {table.lastCheckedAt ? (
             <>
               {formatMessage(t.tableChecked, { date: table.lastCheckedAt })}{" "}
               <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
-            </>
-          ) : null}
-          {source ? (
-            <>
               {" · "}
-              <a href={source} target="_blank" rel="noopener noreferrer">
-                {t.tableSource}
-              </a>
             </>
           ) : null}
+          <a href={source} target="_blank" rel="noopener noreferrer">
+            {t.tableSource}
+          </a>
         </figcaption>
       ) : null}
     </figure>
@@ -190,7 +188,7 @@ export default function PageBody({ content, t, toolAnchor }: { content: PageCont
           </section>
         );
       })}
-      <Closing title={t.closingTitle} ctas={content.ctas ?? []} toolAnchor={toolAnchor} />
+      <Closing title={t.closingTitle} ctas={content.closingCtas ?? content.ctas ?? []} toolAnchor={toolAnchor} />
     </>
   );
 }
