@@ -305,6 +305,17 @@
       "navLabel": "Find a song's BPM",
       "lastModified": "2026-12-15",
       "canonical": "/how-to-find-the-bpm-of-a-song/"
+    },
+    {
+      "path": "/bpm-reference/",
+      "contentKey": "bpm-reference",
+      "role": "guide",
+      "title": "BPM by Genre: Typical Ranges and How to Check Yours",
+      "description": "Typical BPM ranges for house, techno, hip-hop, trap, rock, jazz, funk and pop — then tap your own track with our free counter to check its actual speed.",
+      "index": true,
+      "navLabel": "BPM by Genre",
+      "lastModified": "2026-12-15",
+      "canonical": "/bpm-reference/"
     }
   ],
   "nav": [
@@ -332,6 +343,10 @@
         {
           "label": "Find a song's BPM",
           "href": "/how-to-find-the-bpm-of-a-song/"
+        },
+        {
+          "label": "BPM by Genre",
+          "href": "/bpm-reference/"
         }
       ]
     }
@@ -1453,6 +1468,10 @@
         {
           "label": "Find a song's BPM",
           "href": "/how-to-find-the-bpm-of-a-song/"
+        },
+        {
+          "label": "BPM by Genre",
+          "href": "/bpm-reference/"
         }
       ]
     },

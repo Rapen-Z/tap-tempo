@@ -1,0 +1,119 @@
+{
+  "title": "BPM by Genre: Typical Ranges and How to Check Yours",
+  "description": "Typical BPM ranges for house, techno, hip-hop, trap, rock, jazz, funk and pop — then tap your own track with our free counter to check its actual speed.",
+  "h1": "BPM by Genre: Typical Ranges (and How to Check Yours)",
+  "heroText": "You want to know where a track's tempo should sit — or whether the one you're cueing up fits the set you're building. The chart below gives you the typical BPM for every major genre family in seconds, the sections after it explain what those speeds mean when you mix or program them, and the end of the page shows you how to measure your own track and compare it against the range. Ranges are conventions, not laws: they tell you where a genre usually lives, and the fastest way to settle any argument is to tap the track and find out.",
+  "ctas": [
+    {
+      "label": "Tap your track's BPM",
+      "href": "/bpm-counter/",
+      "primary": true
+    },
+    {
+      "label": "Learn the tapping method",
+      "href": "/how-to-find-the-bpm-of-a-song/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "genre-bpm-chart",
+      "title": "Typical BPM ranges by genre",
+      "body": "Here is the quick answer. Every family this page covers is in the chart, so if you just need the number, take it and go — the sections below only explain what these speeds mean in practice and what to do when a track sits between two ranges.",
+      "items": [
+        {
+          "title": "House",
+          "body": "120–128 BPM — the steady four-on-the-floor pulse most dance music is built around."
+        },
+        {
+          "title": "Techno",
+          "body": "130–140 BPM — house's faster, harder-driving sibling."
+        },
+        {
+          "title": "Hip-hop",
+          "body": "70–100 BPM — the head-nod zone, often counted at double the feel."
+        },
+        {
+          "title": "Trap",
+          "body": "130–150 BPM — but it frequently reads as half that, around 70, depending on how you count."
+        },
+        {
+          "title": "R&B and soul",
+          "body": "60–100 BPM — from slow-jam ballads to mid-tempo grooves."
+        },
+        {
+          "title": "Funk",
+          "body": "90–110 BPM — tight, syncopated grooves that lock around the 100 mark."
+        },
+        {
+          "title": "Rock",
+          "body": "100–140 BPM — mid-tempo to driving, the widest-used range in popular music."
+        },
+        {
+          "title": "Punk",
+          "body": "150–200 BPM — fast, straight, and counted easily at half speed."
+        },
+        {
+          "title": "Metal",
+          "body": "120–180 BPM — from mid-paced grooves to blast-beat territory."
+        },
+        {
+          "title": "Jazz",
+          "body": "Roughly 60 to 200+ BPM — ballads crawl, bebop flies; this family barely fits a range at all."
+        },
+        {
+          "title": "Pop",
+          "body": "100–120 BPM — the narrow band most mainstream hits cluster in."
+        },
+        {
+          "title": "Dubstep",
+          "body": "140 BPM on paper, but it feels like 70 — a classic half-time style."
+        }
+      ]
+    },
+    {
+      "id": "house-techno-dance",
+      "title": "House, techno and dance: the four-on-the-floor zone",
+      "body": "So, how many BPM is house? House sits around 120–128, and that number is the gravitational center of club music for a reason: at that speed a beat lands roughly every half-second, which is exactly the pace a dancing crowd sustains for an hour. Techno runs faster, trading a little of house's bounce for relentless drive. For a DJ, these ranges matter because beatmatching works best within a small spread — nudging a 124-BPM house track up to 128 to blend into the next one is a couple of percent on the pitch fader and nobody notices; stretching it to 140 changes the character of the record. When you program or mix dance music, staying near the family's range keeps your transitions smooth and the floor moving."
+    },
+    {
+      "id": "hip-hop-trap-rnb",
+      "title": "Hip-hop, trap and R&B: slower, with a double-time twist",
+      "body": "The bpm range by genre runs noticeably slower here than in dance music, and for the same physical reason: these styles ride a laid-back, head-nod pulse rather than a dancefloor sprint. The complication is double-time feels. A trap beat might be notated at 140 while the hi-hats sprint at twice that, or counted at 70 while the snares land on the offbeats of a slower feel — both readings describe the same track. The tell is the snare: in most hip-hop and trap, the snare lands on beats 2 and 4 of whatever count you choose, and the count where that snare pattern feels natural is the one your DAW, your drummer and your DJ all expect. R&B spans ballads to grooves across the whole slow end of the chart, so treat its range as a spread rather than a target."
+    },
+    {
+      "id": "rock-punk-metal",
+      "title": "Rock, punk and metal: from mid-tempo to flat-out",
+      "body": "The average bpm by genre climbs steadily through this family. Mid-tempo rock sits comfortably in the middle of the band's range, driving rock pushes toward its top, punk takes over where rock's range ends, and metal spans from groovy mid-pace up to speeds where the guitar riffs become a blur. Half-time counting is the working musician's friend here: a punk song at 180 is physically hard to tap at full speed, and drummers conventionally count it at 90 and think in eighth notes instead. Both numbers are correct — pick whichever lets you play or mix accurately. The practical test is the same as with trap: count at the speed where the backbeat (the snare on 2 and 4) sits comfortably under your hand."
+    },
+    {
+      "id": "jazz-funk-soul",
+      "title": "Jazz, funk and soul: where 'typical' bends",
+      "body": "These styles vary more than any other family, and that's not a gap in the chart — it's the point. A jazz set moves from a rubato ballad with no steady count at all to a bebop burner at speeds that outrun everything else on this page, often within the same tune; standard practice is to write the tempo on the chart per tune, not per genre. Funk and soul sit in the pocket around the low hundreds, but their identity is in the syncopation and the groove, not the number: two funk tunes at the same BPM can feel completely different. So when you ask what's typical here, the honest answer is 'it depends on the tune' — which makes measuring the actual track, rather than trusting the label, more useful in this family than anywhere else."
+    },
+    {
+      "id": "pop-mainstream",
+      "title": "Pop and mainstream: the narrow band hits cluster in",
+      "body": "Pop's range is the narrowest on the chart, and that clustering is deliberate. Producers aim for it because the speeds in that band hit a sweet spot: fast enough to energize a radio listener or a gym playlist, slow enough to sing over, and comfortable for both dancing and driving. If you're building a mainstream playlist, staying inside this band keeps energy consistent from track to track in a way no other genre range does. If your own pop-leaning production lands well outside the band, that's not automatically a mistake — plenty of hits bend the convention — but it's a choice worth making consciously rather than by accident."
+    },
+    {
+      "id": "straddling-ranges",
+      "title": "Genres that straddle two ranges: which reading is real?",
+      "body": "The chart's clean boundaries blur at the edges, and three cases come up constantly. A house track at 115 sits below the house range — it's probably a deep, downtempo or disco-flavored cut borrowing house's drum pattern, and its reading of 115 is the real one. Trap is the famous split personality: the same track reads as 140 or 70, and both are legitimate counts of the same music. Dubstep-style half-time is the extreme case — a syncopated, skanking feel over what is structurally 140. How do you decide which reading is the real one? Ask what you'll do with the number. A DJ mixing in and out of the track wants the reading that matches the surrounding set's count; a producer opening a session or a drummer learning the beat wants the one where the snare-on-2-and-4 pattern sits naturally; a programmer labeling a playlist should pick the convention their listeners' other tracks use. When two readings argue, the one that fits the context wins — and once you've chosen, stay consistent across the set or the session."
+    },
+    {
+      "id": "measure-your-track",
+      "title": "Tap your track and compare it",
+      "body": "The chart tells you where a genre usually lives; your track tells you where it actually is, and only the second one matters for your set, your session or your playlist. Play the track, open the free [BPM counter](/bpm-counter/), and tap once with every beat you feel — after a handful of steady taps the readout settles on the number, right in your browser, with nothing to install and no sign-up. If you're new to tapping, the [step-by-step method](/how-to-find-the-bpm-of-a-song/) walks you through it with a worked example, including how to handle the half-time and double-time cases from the section above. Once you have the number, confirm it against the [metronome](/metronome/): set the clicks to your reading and play along — if the track and the metronome lock together, you've got it. Then hold your reading against the chart and you'll know not just how fast your track is, but where it fits."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why do BPM charts on other sites show slightly different ranges?",
+      "answer": "Because the ranges are conventions, not measurements — different editors draw the boundaries where their scenes draw them. A chart that puts rock's ceiling at 135 and another at 140 are describing the same music. Treat any range, including this one, as a guide, and let a tapped reading of the actual track settle anything the boundary leaves ambiguous."
+    },
+    {
+      "question": "Does a track's BPM tell you its genre?",
+      "answer": "No. Tempo is one trait among many — a 120 BPM track could be house, funk-rock or synth-pop, and jazz ignores ranges entirely. Genre comes from instrumentation, drum patterns, harmony and production; BPM only tells you where the family usually sits and whether a given track fits comfortably inside it."
+    }
+  ]
+}

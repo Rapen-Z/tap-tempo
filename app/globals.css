@@ -46,9 +46,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* One tap on the pad warms the whole page toward the accent for a beat. */
+/* One tap warms the whole page toward the tap's own color for a beat; the
+   pad sets --tap-flash-color per tap, so each tap shows a different tint. */
 body.tap-flash {
-  background: color-mix(in srgb, var(--accent) 18%, var(--background));
+  background: color-mix(in srgb, var(--tap-flash-color, var(--accent)) 18%, var(--background));
   transition: none;
 }
 
@@ -344,10 +345,10 @@ ol.ss-steps, ul.ss-points { display: contents; }
   background: color-mix(in srgb, var(--accent) 16%, var(--surface-alt));
 }
 .ss-tap-pad:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-/* One tap hits the pad itself: surface lifts to the soft accent, border to bright. */
+/* One tap hits the pad itself: surface lifts to the tap's color, border to it. */
 .ss-tap-pad.pad-hit {
-  background: var(--accent-soft);
-  border-color: var(--accent-bright);
+  background: color-mix(in srgb, var(--tap-flash-color, var(--accent)) 20%, var(--surface-alt));
+  border-color: var(--tap-flash-color, var(--accent-bright));
 }
 .ss-tap-word { pointer-events: none; }
 .ss-tap-key {
@@ -367,7 +368,7 @@ ol.ss-steps, ul.ss-points { display: contents; }
   inline-size: 3.2rem;
   block-size: 3.2rem;
   border-radius: 999px;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--tap-flash-color, var(--accent));
   pointer-events: none;
   animation: ss-ripple 0.55s ease-out forwards;
 }

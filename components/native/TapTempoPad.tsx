@@ -1,5 +1,9 @@
 "use client";
 
+// Per-tap flash colors (owner request: every tap shows a different one);
+// they rotate through hues that sit with the green ground and amber accent.
+const TAP_COLORS = ["#f5b942", "#5fd4a8", "#62b6e8", "#f08a7a", "#b48ae0"];
+
 // The tap tempo pad — the site's main instrument, on /, /bpm-counter/ and
 // /metronome/. Taps land here (pointer, Space); a rolling median of the last
 // 16 intervals turns them into a BPM that settles by the fourth tap; the play
@@ -68,6 +72,7 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
   const [copyState, setCopyState] = useState<"idle" | "ok" | "fail">("idle");
   const [ripples, setRipples] = useState<Ripple[]>([]);
   const rippleId = useRef(0);
+  const tapColorRef = useRef(0);
   const padRef = useRef<HTMLButtonElement | null>(null);
   const flashTimerRef = useRef<number | null>(null);
   const padTimerRef = useRef<number | null>(null);
@@ -104,6 +109,10 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
     // of taps keeps one timer. Skipped for prefers-reduced-motion.
     if (!reducedMotion.current) {
       const body = document.body;
+      // Each tap takes the next color in the cycle (owner request: 每点一次变
+      // 不同颜色), so the page tint, pad hit and ripple read tap by tap.
+      body.style.setProperty("--tap-flash-color", TAP_COLORS[tapColorRef.current]);
+      tapColorRef.current = (tapColorRef.current + 1) % TAP_COLORS.length;
       body.classList.add("tap-flash");
       if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
       flashTimerRef.current = window.setTimeout(() => {
