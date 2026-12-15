@@ -55,8 +55,8 @@ export type TapTempoPadProps = {
   t: UiStrings;
   /** The capability id the page's tool spec names: "tap-tempo-pad", or "metronome-verify" on /metronome/. */
   capability?: string;
-  /** "details" folds the meter fields into options; "open" shows them as the tool's own inputs. */
-  fieldsMode?: "details" | "open";
+  /** "details" folds the meter fields into options; "open" shows them as the tool's own inputs; "split" shows the meter and tempo as the tool's own inputs and folds the subdivision behind options. */
+  fieldsMode?: "details" | "open" | "split";
   /** Publishes each settled reading on the page's "taptempo:bpm" bus so a delay table on the same page follows it. */
   publishBpm?: boolean;
   /** Offers "Save tempo" once a reading exists (the home page, where the library lives). */
@@ -285,57 +285,75 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
     [t],
   );
 
+  const sigField = (
+    <label className="ss-field">
+      <span className="ss-field-label">{t.sigLabel}</span>
+      <select
+        id="pad-sig"
+        data-tool-input="sig"
+        value={sig}
+        onChange={(e) => setSig(e.target.value)}
+      >
+        {SIGS.map((s) => (
+          <option key={s} value={s}>
+            {s}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const subField = (
+    <label className="ss-field">
+      <span className="ss-field-label">{t.subLabel}</span>
+      <select
+        id="pad-sub"
+        data-tool-input="sub"
+        value={sub}
+        onChange={(e) => setSub(e.target.value)}
+      >
+        {SUBS.map((s) => (
+          <option key={s} value={s}>
+            {s}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const bpmField = (
+    <label className="ss-field ss-field-bpm">
+      <span className="ss-field-label">{t.dbpmLabel}</span>
+      <input
+        id="pad-bpm"
+        data-tool-input="dbpm"
+        type="number"
+        inputMode="numeric"
+        min={20}
+        max={300}
+        step={1}
+        value={dbpm}
+        onChange={(e) => setDbpm(e.target.value)}
+      />
+      <small className="ss-field-help">{t.dbpmHelp}</small>
+      {dbpm.trim() !== "" && clickBpm === null ? <p className="ss-note-error">{t.metroInvalid}</p> : null}
+    </label>
+  );
+  const useTappedButton = (
+    <button type="button" className="ss-quiet" data-use-tapped onClick={useTapped}>
+      {t.useTapped}
+    </button>
+  );
   const fields = (
     <div className="ss-fields">
-      <label className="ss-field">
-        <span className="ss-field-label">{t.sigLabel}</span>
-        <select
-          id="pad-sig"
-          data-tool-input="sig"
-          value={sig}
-          onChange={(e) => setSig(e.target.value)}
-        >
-          {SIGS.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="ss-field">
-        <span className="ss-field-label">{t.subLabel}</span>
-        <select
-          id="pad-sub"
-          data-tool-input="sub"
-          value={sub}
-          onChange={(e) => setSub(e.target.value)}
-        >
-          {SUBS.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="ss-field ss-field-bpm">
-        <span className="ss-field-label">{t.dbpmLabel}</span>
-        <input
-          id="pad-bpm"
-          data-tool-input="dbpm"
-          type="number"
-          inputMode="numeric"
-          min={20}
-          max={300}
-          step={1}
-          value={dbpm}
-          onChange={(e) => setDbpm(e.target.value)}
-        />
-        <small className="ss-field-help">{t.dbpmHelp}</small>
-        {dbpm.trim() !== "" && clickBpm === null ? <p className="ss-note-error">{t.metroInvalid}</p> : null}
-      </label>
-      <button type="button" className="ss-quiet" data-use-tapped onClick={useTapped}>
-        {t.useTapped}
-      </button>
+      {sigField}
+      {subField}
+      {bpmField}
+      {useTappedButton}
+    </div>
+  );
+  const mainFields = (
+    <div className="ss-fields">
+      {sigField}
+      {bpmField}
     </div>
   );
 
@@ -436,6 +454,17 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
           <summary>{t.metronomeOptions}</summary>
           {fields}
         </details>
+      ) : fieldsMode === "split" ? (
+        <>
+          {mainFields}
+          <details className="ss-tool-more">
+            <summary>{t.metronomeOptions}</summary>
+            <div className="ss-fields">
+              {subField}
+              {useTappedButton}
+            </div>
+          </details>
+        </>
       ) : (
         <div className="ss-tool-more ss-tool-more-open">{fields}</div>
       )}

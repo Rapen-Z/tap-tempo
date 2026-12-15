@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Count the BPM",
-      "href": "/",
+      "href": "#tool",
       "primary": true
     }
   ],

@@ -20,7 +20,7 @@ export default function MetronomePage() {
       <main id="main">
         <section className="ss-hero ss-hero-sub ss-container" id="tool">
           <h1>{content.h1}</h1>
-          <TapTempoPad t={t} capability="metronome-verify" fieldsMode="open" publishBpm />
+          <TapTempoPad t={t} capability="metronome-verify" fieldsMode="split" publishBpm />
           <p className="ss-hint">{t.metroHint}</p>
           <p className="ss-hero-lede"><InlineText text={content.heroText} /></p>
         </section>
