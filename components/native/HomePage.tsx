@@ -29,7 +29,9 @@ export default function HomePage() {
           <div className="ss-hero-tool">
             <TapTempoPad t={t} publishBpm showSave />
           </div>
-          <p className="ss-hero-lede"><InlineText text={content.heroText} /></p>
+          <div className="ss-hero-intro">
+            <p className="ss-hero-lede"><InlineText text={content.heroText} /></p>
+          </div>
         </section>
         <DelayCalculator t={t} />
         <TempoLibrary t={t} />
