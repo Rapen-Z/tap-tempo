@@ -12,175 +12,90 @@
   ],
   "sections": [
     {
-      "id": "what-is-bpm",
-      "title": "What is BPM?",
-      "body": "Beats per minute, or BPM, is the number of steady beats a piece of music plays in one minute. It is the tempo of a song, written as one number: a ballad at 70 BPM, a house track at 124 BPM, a thrash song at 180 BPM. The unit sits on the quarter note by convention, so \"120 BPM\" means 120 quarter-note beats a minute; songs in other meters still quote their tempo this way, and [Wikipedia's tempo article](https://en.wikipedia.org/wiki/Tempo) collects the common ranges. Musicians also name tempos in words. The classical tempo markings, from slow to fast, run Largo, Adagio, Andante, Moderato, Allegro, Vivace and Presto, and each covers a band of BPM: Adagio sits roughly at 66–76, Andante at 76–108, Allegro at 120–156. A [bpm finder](/) turns those feel-based words into the exact number a drum machine, a DJ deck or a practice metronome needs.",
+      "id": "why-fourth-tap",
+      "title": "Why the number settles by your fourth tap",
+      "body": "A song bpm counter has only one thing to work from: the moments you tap. Your first tap just starts the clock — there is no interval to measure yet. The second and third taps produce the first intervals, but the counter cannot yet tell a steady beat from a coincidence, so it treats them as provisional and keeps the readout moving. By the fourth tap in even time it has enough consecutive intervals to commit: the number locks, and from there it only nudges as later taps confirm what you already laid down. That is why to count bpm properly you tap once per beat for at least four beats before trusting what you see.",
       "items": [
         {
-          "title": "The number comes from your taps",
-          "body": "The tool records the time between each tap and works out the average tap interval. Four taps are enough to lock onto a steady beat."
+          "title": "The first taps are groundwork",
+          "body": "Tap one starts the timing; taps two and three supply the first intervals and let this beats-per-minute counter see whether you are hitting an even pulse."
         },
         {
-          "title": "Stray taps get filtered",
-          "body": "A rolling median of the last 16 intervals drops accidental or off-beat taps, so one bad tap does not move the readout."
-        },
-        {
-          "title": "Double time and half time",
-          "body": "A readout of 130 BPM can also be read as 65 BPM with double-time feel. Tap the way you hear the beat; both readings are true. Not sure which reading fits a recording? The guide on [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/) walks through settling half time against double time step by step."
-        },
-        {
-          "title": "Every genre has a home range",
-          "body": "BPM by genre: hip-hop sits near 80–95, house near 120–128, drum and bass near 170–175. Matching a range helps you spot a wrong count fast. The [full genre-by-genre ranges](/bpm-reference/) sit on one page, ready to compare your own count against."
+          "title": "After the fourth tap it only nudges",
+          "body": "Once the beat is established, each new tap makes a small correction instead of a jump. If the number is still wandering, you are tapping off the pulse — restart and follow the kick or the snare."
         }
-      ],
-      "table": {
-        "caption": "Classical tempo markings and their BPM bands",
-        "columns": [
-          "Marking",
-          "Meaning",
-          "Rough BPM"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Largo",
-              "Very slow, broad",
-              "40–60"
-            ],
-            "status": "working",
-            "recordKey": "largo",
-            "evidenceRefs": [
-              "ev_086"
-            ],
-            "observedAt": "2026-12-14",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
-          },
-          {
-            "cells": [
-              "Adagio",
-              "Slow, at ease",
-              "66–76"
-            ],
-            "status": "working",
-            "recordKey": "adagio",
-            "evidenceRefs": [
-              "ev_086"
-            ],
-            "observedAt": "2026-12-14",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
-          },
-          {
-            "cells": [
-              "Andante",
-              "Walking pace",
-              "76–108"
-            ],
-            "status": "working",
-            "recordKey": "andante",
-            "evidenceRefs": [
-              "ev_086"
-            ],
-            "observedAt": "2026-12-14",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
-          },
-          {
-            "cells": [
-              "Moderato",
-              "Moderate",
-              "108–120"
-            ],
-            "status": "working",
-            "recordKey": "moderato",
-            "evidenceRefs": [
-              "ev_086"
-            ],
-            "observedAt": "2026-12-14",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
-          },
-          {
-            "cells": [
-              "Allegro",
-              "Fast, cheerful",
-              "120–156"
-            ],
-            "status": "working",
-            "recordKey": "allegro",
-            "evidenceRefs": [
-              "ev_086"
-            ],
-            "observedAt": "2026-12-14",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
-          },
-          {
-            "cells": [
-              "Vivace",
-              "Lively",
-              "156–176"
-            ],
-            "status": "working",
-            "recordKey": "vivace",
-            "evidenceRefs": [
-              "ev_086"
-            ],
-            "observedAt": "2026-12-14",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
-          },
-          {
-            "cells": [
-              "Presto",
-              "Very fast",
-              "168–200"
-            ],
-            "status": "working",
-            "recordKey": "presto",
-            "evidenceRefs": [
-              "ev_086"
-            ],
-            "observedAt": "2026-12-14",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
-          }
-        ],
-        "lastCheckedAt": "2026-12-14"
-      }
+      ]
     },
     {
-      "id": "use-cases",
-      "title": "Who taps a tempo, and why",
-      "body": "Anyone who needs the tempo of a song as a number taps it. The job takes seconds and beats guessing.",
+      "id": "median-filter",
+      "title": "How the median filter drops mis-taps",
+      "body": "Every tap you make becomes an interval — the time since your previous tap. A clumsy double-tap or a beat you missed produces one wildly long or short interval among the good ones. If the counter took a plain average, that one bad interval would drag the result off by several BPM. Instead it takes the median: it sorts the most recent 16 intervals and reads the middle one. An outlier always lands at one end of that sorted list, so a stray tap never becomes the answer — the readout simply keeps reporting the tempo of your even taps.",
       "items": [
         {
-          "title": "DJs and producers",
-          "body": "Beatmatch two tracks, set a sampler loop or program a delay: everything downstream of the mix starts from the right BPM. Producers carry the number into the site's delay time calculator, which turns a BPM into delay and reverb times for every note value."
+          "title": "An average would smear a mistake across the result",
+          "body": "One accidental extra tap out of sixteen would shift a mean noticeably; the median leaves the good intervals in charge of the number."
         },
         {
-          "title": "Drummers and students",
-          "body": "Lock your practice to the recording's real tempo, not the sheet-music guess, then take the number to the [online metronome](/metronome/) and play along."
-        },
-        {
-          "title": "Dancers and instructors",
-          "body": "Check that a class playlist sits in a usable range before the lesson starts, and sort routines by speed instead of listening."
-        },
-        {
-          "title": "Runners and coaches",
-          "body": "Match a running cadence of about 170–180 steps a minute to songs near that BPM, or build a warm-up set that climbs."
-        },
-        {
-          "title": "Fitness and video editors",
-          "body": "Cut on the beat or sync a workout timer to a track by reading its tempo once and writing it down."
+          "title": "The window is recent on purpose",
+          "body": "Because the median looks only at your latest intervals, slowing down on purpose — for a tempo change in the track — is picked up within a few beats, while one-off slips never register."
         }
-      ],
-      "steps": [
+      ]
+    },
+    {
+      "id": "double-half",
+      "title": "Double time and half time: both readings are true",
+      "body": "A bpm counter reports what you tapped, nothing more. Tap the beats you feel and a track reads 130; tap every second beat — the half-time feel — and the same track reads 65. Neither number is wrong: they describe the same recording counted at different levels. To settle which reading to use, tap the beat you would nod your head to, then check it against the genre's usual range below. Ballads and boom-bap usually want the slower reading; dance and punk usually want the faster one.",
+      "items": [
         {
-          "title": "Play the song and tap",
-          "body": "Start the track anywhere with a steady beat, then tap the button, a key or the screen with each beat. Keyboard, mouse and touch all count the same."
+          "title": "Pick the reading that matches the band",
+          "body": "If your reading sits outside the genre's home range, try double or half of it. The chart in [BPM by Genre](/bpm-reference/) shows where most tracks in each style land."
         },
         {
-          "title": "Watch the number settle",
-          "body": "The BPM readout updates live and is stable by the fourth tap. If it wobbles, you are tapping off the beat — restart and follow the kick or the snare."
+          "title": "When the song itself changes level",
+          "body": "Half-time grooves — much trap and dubstep — feel slow while playing fast. Count the way you hear it, and note the other reading in case a different part of the track asks for it. The guide on [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/) walks through settling half time against double time step by step."
+        }
+      ]
+    },
+    {
+      "id": "hear-it-back",
+      "title": "After you have the number: hear it back on a metronome",
+      "body": "A number on screen proves little until you hear it. Set a metronome to your reading and play the recording against the click: when the two sit together for a few bars, your count is right; when the click drifts ahead or behind, re-tap. The [tap tempo metronome](/metronome/) on this site is built for exactly that check — it picks up the tempo you just measured, accents the first beat of every bar, and lets you pick a time signature to match the track.",
+      "items": [
+        {
+          "title": "Send the number straight over",
+          "body": "The metronome runs on the same tapping engine, so the tempo you measured here is the tempo it clicks at — no retyping, no second measurement."
         },
         {
-          "title": "Use the number",
-          "body": "Reset between songs, or send the tempo straight into the metronome to play against it. Tempos you want to keep can be saved with [Tap Tempo Premium](/pricing/)."
+          "title": "A mismatch is information, not failure",
+          "body": "If the click fights the recording at your reading, you probably tapped double or half the true beat. Try the other reading before you doubt your ears."
+        }
+      ]
+    },
+    {
+      "id": "tempo-bands",
+      "title": "Common tempo bands: where your count lands",
+      "body": "A reading means most when you can compare it. Most mainstream pop clusters tightly between 100 and 120 BPM, house sits at 120–128, and punk runs from 150 up — so a reading of 90 against a house record is a signal you caught the half-time feel, not that the record is slow. Compare your number with the bands below, then open [BPM by Genre](/bpm-reference/) for the full chart, including the styles that deliberately straddle two ranges.",
+      "table": {
+        "caption": "Common tempo bands by genre",
+        "columns": ["Genre", "Typical BPM", "How it counts"],
+        "rows": [
+          { "cells": ["Hip-hop", "70–100", "Head-nod pace; often read at double time"] },
+          { "cells": ["Pop", "100–120", "The narrow band most hits cluster in"] },
+          { "cells": ["Rock", "100–140", "Mid-tempo to driving"] },
+          { "cells": ["House", "120–128", "Steady four-on-the-floor"] },
+          { "cells": ["Techno", "130–140", "Faster, harder-driving dance"] },
+          { "cells": ["Trap", "130–150", "Fast on paper, often felt around 70"] },
+          { "cells": ["Punk", "150–200", "Fast and straight; counted easily at half speed"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "Tempo words on sheet music",
+          "body": "Classical scores name tempos in words instead of numbers: Largo, Adagio, Andante, Moderato, Allegro, Vivace, Presto, each covering a band — Adagio sits roughly at 66–76, Andante at 76–108, Allegro at 120–156. [Wikipedia's tempo article](https://en.wikipedia.org/wiki/Tempo) collects the full list."
+        },
+        {
+          "title": "Readings that straddle two bands",
+          "body": "Dubstep and trap are counted at half their written speed by feel. When your number could be either of two bands, the feel decides — the straddling-ranges section of [BPM by Genre](/bpm-reference/) shows the common cases."
         }
       ]
     }
@@ -188,11 +103,11 @@
   "faq": [
     {
       "question": "How accurate is a tapped BPM?",
-      "answer": "Accurate to a fraction of a BPM on a steady beat. The counter takes the average interval between your last taps and filters stray taps with a rolling median of the last 16 intervals, so an accidental tap does not shift the result. Tap consistently for four beats and the number is trustworthy."
+      "answer": "Accurate to a fraction of a BPM once your taps are even. The counter reads the middle of your recent intervals, so an accidental tap cannot shift the result — the median filter described above does that job. Tap four steady beats and the number is trustworthy."
     },
     {
       "question": "Can I use it without installing anything?",
-      "answer": "Yes. The counter runs in your browser on desktop and phone, keyboard, mouse and touch all work, and nothing you tap is uploaded anywhere. No account is needed for the basic count."
+      "answer": "Yes. This is a bpm counter online that runs in your browser on desktop and phone; keyboard, mouse and touch all work, and nothing you tap is uploaded anywhere. No account and no sign-in are needed."
     },
     {
       "question": "How do I find the tempo of a song with no clear beat?",
@@ -200,11 +115,11 @@
     },
     {
       "question": "Where do saved tempos go?",
-      "answer": "The free counter shows the current tempo only. Saving a library of up to 200 tempos is part of Pro Pass, a one-time purchase of $2.99."
+      "answer": "This bpm counter shows the tempo of the song you are tapping right now. To keep tempos, use the [tap tempo tool](/): its library stores up to 200 in this browser only, with no account — and clearing the site's data erases them."
     },
     {
       "question": "Is this bpm counter really free?",
-      "answer": "Yes, with no ads and no sign-up. Tap Tempo Premium exists for practice features such as saved tempos; counting a tempo costs nothing and always runs on your device."
+      "answer": "Yes, and it stays that way: counting a song costs nothing because every calculation runs on your own device. There are no ads and no sign-up."
     }
   ],
   "schema": {

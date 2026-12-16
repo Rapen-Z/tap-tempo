@@ -20,7 +20,7 @@ export default function BpmCounterPage() {
       <main id="main">
         <section className="ss-hero ss-hero-sub ss-container" id="tool">
           <h1>{content.h1}</h1>
-          <TapTempoPad t={t} publishBpm />
+          <TapTempoPad t={t} publishBpm fieldsLabel="More counter settings" />
           <p className="ss-hero-lede"><InlineText text={content.heroText} /></p>
         </section>
         <PageBody content={content} t={t} toolAnchor="tool" />

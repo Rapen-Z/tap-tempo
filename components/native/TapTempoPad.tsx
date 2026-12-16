@@ -9,7 +9,8 @@ const TAP_COLORS = ["#f5b942", "#5fd4a8", "#62b6e8", "#f08a7a", "#b48ae0"];
 // 16 intervals turns them into a BPM that settles by the fourth tap; the play
 // control plays a synthesised click at the measured tempo. On /metronome/ the
 // same component runs as metronome-verify with its fields open and marked
-// (data-tool-input); on the other pages they fold into "Metronome options".
+// (data-tool-input); on the other pages they fold under the page's own label
+// (fieldsLabel), so no subpage carries the homepage's "Metronome options".
 //
 // Markup follows the approved comp: the pad, the readout (data-bpm, the
 // stability marking, Play + Reset), and the folded options below. A "Save
@@ -61,9 +62,11 @@ export type TapTempoPadProps = {
   publishBpm?: boolean;
   /** Offers "Save tempo" once a reading exists (the home page, where the library lives). */
   showSave?: boolean;
+  /** Label on the folded options — the page's own wording, not the homepage's "Metronome options". */
+  fieldsLabel?: string;
 };
 
-export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMode = "details", publishBpm = false, showSave = false }: TapTempoPadProps) {
+export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMode = "details", publishBpm = false, showSave = false, fieldsLabel }: TapTempoPadProps) {
   const tapsRef = useRef<number[]>([]);
   const [version, setVersion] = useState(0);
   const [sig, setSig] = useState<string>("4/4");
@@ -451,14 +454,14 @@ export default function TapTempoPad({ t, capability = "tap-tempo-pad", fieldsMod
       </div>
       {fieldsMode === "details" ? (
         <details className="ss-tool-more">
-          <summary>{t.metronomeOptions}</summary>
+          <summary>{fieldsLabel ?? t.metronomeOptions}</summary>
           {fields}
         </details>
       ) : fieldsMode === "split" ? (
         <>
           {mainFields}
           <details className="ss-tool-more">
-            <summary>{t.metronomeOptions}</summary>
+            <summary>{fieldsLabel ?? t.metronomeOptions}</summary>
             <div className="ss-fields">
               {subField}
               {useTappedButton}
