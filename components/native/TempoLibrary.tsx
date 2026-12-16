@@ -84,6 +84,7 @@ export default function TempoLibrary({ t }: { t: UiStrings }) {
         <div className="ss-prose">
           <h2>{t.libraryTitle}</h2>
           <p data-library-count>{formatMessage(t.libraryCount, { count: tempos.length, limit: cap })}</p>
+          <p className="ss-note-dim">{t.libraryStorageNote}</p>
           {tempos.length === 0 ? (
             <p className="ss-note-dim">{t.libraryEmpty}</p>
           ) : (
