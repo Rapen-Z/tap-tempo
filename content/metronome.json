@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "tap-to-set-tempo",
+      "id": "how-to-use",
       "title": "Tap to set the tempo: no dialing numbers by ear",
       "body": "Every other metronome asks you for a number first. A tap tempo metronome asks for your beat instead: play a few bars of the song, tap the pad — or any key, the mouse or your phone's screen — once per beat, and this online metronome locks onto your count by the fourth tap. The click starts playing at your tempo the moment it is steady, accented on the downbeat, so a metronome set by tapping replaces guessing with listening. Change your mind halfway through? Keep tapping: the reading follows your latest taps and the click follows the reading.",
       "items": [
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "id": "meter-and-subdivision",
+      "id": "time-signatures",
       "title": "How to choose the meter and subdivision",
       "body": "Speed is half the setting; the shape of the bar is the other half. The click follows the meter of what you play: pick a time signature and every first beat is accented, so you always hear where you are in the measure. Subdivisions split each beat — straight eighths, sixteenths or triplets — for cleaner note values, or stay off for a plain pulse. Not sure where to start? Four-four covers most pop, rock and practice routines.",
       "items": [
@@ -80,7 +80,7 @@
       }
     },
     {
-      "id": "check-against-recording",
+      "id": "why-tap-first",
       "title": "Check your count against the recording",
       "body": "Because this metronome is set from your taps, it doubles as an honesty check on your counting. Play the recording and the click together: if they sit on top of each other for several bars, your count is right. If the click drifts ahead or falls behind, re-tap along with the song — or try the same reading at double or half speed, which [the BPM counter page](/bpm-counter/) explains — and hear which one the recording agrees with.",
       "items": [
