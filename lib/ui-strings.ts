@@ -74,6 +74,9 @@ export const en = {
   libraryTitle: "Your tempo library",
   libraryCount: "{count} of {limit} saved",
   libraryEmpty: "Nothing saved yet. Tap a tempo above and press “Save tempo”.",
+  lastUpdated: "Last updated",
+  libraryExportColumns:
+    "The CSV export keeps each tempo's name, BPM, time signature, subdivision and the date you saved it.",
   libraryStorageNote: "Saved tempos live in this browser only — clearing the site's data wipes them. Sign in with the Pro Pass to keep them permanently.",
   libraryNameAria: "Name for {bpm} BPM",
   removeTempoAria: "Remove {name}",

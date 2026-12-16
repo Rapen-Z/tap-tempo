@@ -111,7 +111,7 @@ export default function DelayCalculator({ t, bpm }: DelayCalculatorProps) {
 
   return (
     <section
-      className="ss-section ss-lines"
+      className="ss-section ss-container"
       id="delay-times"
       data-capability="delay-calculator"
       data-operation="delay-calculator"
