@@ -22,7 +22,7 @@
         },
         {
           "title": "Pro Pass",
-          "body": "$2.99, paid once. Saves up to 200 tempos so your measured BPMs are still here next session. There is no subscription and nothing renews."
+          "body": "Paid once. Saves up to 200 tempos so your measured BPMs are still here next session. There is no subscription and nothing renews."
         }
       ]
     },
@@ -89,11 +89,11 @@
       "items": [
         {
           "title": "Is Pro Pass a subscription?",
-          "body": "No. Pro Pass is $2.99 paid once. There is no monthly bill, no auto-renewal, and no cancel step — after payment the pass just works."
+          "body": "No. You pay once, and the pass never renews. There is no monthly bill, no auto-renewal, and no cancel step — after payment the pass just works."
         },
         {
           "title": "How do I get a refund?",
-          "body": "If Pro Pass does not work for you, send a message through the [contact page](/contact/) and we refund the $2.99. Include the email you paid with so the refund goes to the right card."
+          "body": "If Pro Pass does not work for you, send a message through the [contact page](/contact/) and we refund it in full. Include the email you paid with so the refund goes to the right card."
         },
         {
           "title": "Do I still need Pro Pass to use the bpm counter or the delay calculator?",
@@ -132,7 +132,7 @@
             "name": "Is Pro Pass a subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Pro Pass is $2.99 paid once. There is no monthly bill, no auto-renewal, and no cancel step."
+              "text": "No. You pay once, and the pass never renews. There is no monthly bill, no auto-renewal, and no cancel step."
             }
           },
           {
@@ -140,7 +140,7 @@
             "name": "How do I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Send a message through the contact page and we refund the $2.99. Include the email you paid with."
+              "text": "Send a message through the contact page and we refund it in full. Include the email you paid with."
             }
           }
         ]
