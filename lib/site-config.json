@@ -47,8 +47,8 @@
     {
       "path": "/bpm-counter/",
       "contentKey": "bpm-counter",
-      "title": "BPM Counter — Tap to Count Beats Per Minute Online",
-      "description": "Tap along with any song and this bpm counter shows its tempo in seconds. Runs in your browser, free, no sign-up, and nothing leaves your device.",
+      "title": "BPM Counter — Count Beats Per Minute by Tapping",
+      "description": "Count a song's BPM by tapping: why the fourth tap stabilises, how the median filter drops mis-taps, half/double tempo, and trying the result on a metronome.",
       "index": true,
       "canonical": "/bpm-counter/",
       "navLabel": "BPM Counter",
@@ -75,8 +75,8 @@
     {
       "path": "/metronome/",
       "contentKey": "metronome",
-      "title": "Tap Tempo Metronome — Set It From Your Taps",
-      "description": "A free tap tempo metronome: tap the beat of a song, hear a click at that exact tempo, choose your time signature and subdivision. Works offline.",
+      "title": "Tap Tempo Metronome — Set the Tempo by Tapping",
+      "description": "An online metronome you set by tapping: choose time signature and subdivisions, check your count against a recording, and practise with a locally synthesised click.",
       "index": true,
       "canonical": "/metronome/",
       "navLabel": "Metronome",

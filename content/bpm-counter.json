@@ -1,6 +1,6 @@
 {
-  "title": "BPM Counter — Tap to Count Beats Per Minute Online",
-  "description": "Tap along with any song and this bpm counter shows its tempo in seconds. Runs in your browser, free, no sign-up, and nothing leaves your device.",
+  "title": "BPM Counter — Count Beats Per Minute by Tapping",
+  "description": "Count a song's BPM by tapping: why the fourth tap stabilises, how the median filter drops mis-taps, half/double tempo, and trying the result on a metronome.",
   "h1": "BPM Counter",
   "heroText": "Tap along with a song's beat and this bpm counter gives you its beats per minute in a few seconds. Tap with any key, the mouse or your finger. Everything is calculated on your own device: no sign-up, no upload, no ads in the way. The readout is stable by your fourth tap. [Find the BPM of a song now](/) or try the [tap tempo metronome](/metronome/) once you have the number.",
   "ctas": [
