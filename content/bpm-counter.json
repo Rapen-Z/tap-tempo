@@ -5,7 +5,7 @@
   "heroText": "Tap along with a song's beat and this bpm counter gives you its beats per minute in a few seconds. Tap with any key, the mouse or your finger. Everything is calculated on your own device: no sign-up, no upload, no ads in the way. The readout is stable by your fourth tap. [Find the BPM of a song now](/) or try the [tap tempo metronome](/metronome/) once you have the number.",
   "ctas": [
     {
-      "label": "Count the BPM",
+      "label": "Tap here or press Space",
       "href": "#tool",
       "primary": true
     }
