@@ -22,7 +22,7 @@
         },
         {
           "title": "Pro Pass",
-          "body": "Paid once. Saves up to 200 tempos so your measured BPMs are still here next session. There is no subscription and nothing renews."
+          "body": "Paid once. Saves up to 200 tempos and exports them as CSV, so your measured BPMs are still here next session. There is no subscription and nothing renews."
         }
       ]
     },
@@ -51,8 +51,8 @@
           {
             "cells": [
               "Saved tempos",
-              "None — note them down yourself",
-              "200"
+              "5, in this browser",
+              "200, on your account"
             ],
             "status": "working",
             "recordKey": "saved-tempos-row",
@@ -62,10 +62,20 @@
             "cells": [
               "Sign-up needed",
               "No",
-              "No"
+              "Yes — Google sign-in at checkout"
             ],
             "status": "working",
             "recordKey": "signup-row",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "CSV export",
+              "No",
+              "Yes, of the whole library"
+            ],
+            "status": "working",
+            "recordKey": "csv-export-row",
             "observedAt": "2026-12-14"
           },
           {
@@ -93,7 +103,7 @@
         },
         {
           "title": "How do I get a refund?",
-          "body": "If Pro Pass does not work for you, send a message through the [contact page](/contact/) and we refund it in full. Include the email you paid with so the refund goes to the right card."
+          "body": "Within 14 days of paying, ask through the [contact page](/contact/) before you have used the 200-tempo library, and we refund in full. A pass you have already used is not refunded, except where the law requires it. Include the email you paid with so the refund goes to the right card. Details are on the [refund page](/refund/)."
         },
         {
           "title": "Do I still need Pro Pass to use the bpm counter or the delay calculator?",
@@ -101,7 +111,7 @@
         },
         {
           "title": "Does Pro Pass include bpm-by-genre references or song lookups?",
-          "body": "No. Reading about bpm by genre or the bpm of a song is free on Tap Tempo. Pro Pass adds exactly one thing: saving up to 200 of your own tempos."
+          "body": "No. Reading about bpm by genre or the bpm of a song is free on Tap Tempo. Pro Pass adds two things: saving up to 200 of your own tempos, and exporting them as CSV."
         },
         {
           "title": "How does the pass work across devices?",
