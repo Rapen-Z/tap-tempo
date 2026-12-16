@@ -79,7 +79,7 @@ export default function TempoLibrary({ t }: { t: UiStrings }) {
   };
 
   return (
-    <section className="ss-section ss-lines" id="library" aria-label={t.libraryTitle}>
+    <section className="ss-section ss-container" id="library" aria-label={t.libraryTitle}>
       <div className="ss-cols">
         <div className="ss-prose">
           <h2>{t.libraryTitle}</h2>
@@ -130,7 +130,7 @@ export default function TempoLibrary({ t }: { t: UiStrings }) {
           >
             {t.exportCsv}
           </button>
-          {tempos.length === 0 ? <p className="ss-note-dim">{t.libraryEmpty}</p> : null}
+          {tempos.length === 0 ? <p className="ss-note-dim">{t.libraryExportColumns}</p> : null}
           {showExportCard && !passLive ? (
             sellLive ? (
               <OfferCard

@@ -22,7 +22,7 @@ export default function HomePage() {
     <>
       <SiteHeader config={config} path="/" />
       <main id="main">
-        <section className="ss-hero ss-lines" id="tool">
+        <section className="ss-hero ss-container" id="tool">
           <div className="ss-hero-head">
             <h1>{content.h1}</h1>
           </div>
@@ -31,6 +31,12 @@ export default function HomePage() {
           </div>
           <div className="ss-hero-intro">
             <p className="ss-hero-lede"><InlineText text={content.heroText} /></p>
+            {content.dateModified ? (
+              <p className="ss-note-dim">
+                {t.lastUpdated}{" "}
+                <time dateTime={content.dateModified}>{content.dateModified}</time>
+              </p>
+            ) : null}
           </div>
         </section>
         <DelayCalculator t={t} />

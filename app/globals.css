@@ -611,7 +611,7 @@ details.ss-tool-more[open] .ss-fields { padding-top: 0.55rem; }
   font-size: 0.875rem;
   padding: 0.5rem 0.55rem;
 }
-.ss-table thead th { border-bottom: 1px solid var(--line); vertical-align: bottom; }
+.ss-table thead th { border-bottom: 1px solid var(--line); vertical-align: bottom; white-space: nowrap; }
 .ss-table tbody th {
   font-family: var(--font-heading);
   font-size: 0.9375rem;
