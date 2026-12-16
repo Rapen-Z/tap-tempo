@@ -98,7 +98,7 @@ export const en = {
   // Pricing page
   planOnce: "$2.99 once",
   planFreePrice: "$0",
-  planOnceNote: "One-time $2.99 payment · No subscription — nothing to cancel.",
+  planOnceNote: "Paid once · No subscription — nothing to cancel.",
   usageProof: "Real use: {count} tap readings completed here in the last 7 days.",
   planComingSoon: "Pro Pass is coming soon — sign-in and checkout are not switched on yet, so nothing is for sale today. Every tool on this site stays free.",
 
