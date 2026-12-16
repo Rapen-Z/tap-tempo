@@ -35,6 +35,44 @@
       ]
     },
     {
+      "id": "accuracy",
+      "title": "How the number stays honest",
+      "body": "A tap tempo is only as good as its filter. This one records each tap with the browser's high-precision clock and keeps a rolling median of the last 16 intervals, so one early or late tap moves the readout barely at all.",
+      "items": [
+        {
+          "title": "Stray taps are filtered, not averaged in",
+          "body": "An average alone drags the number toward every mistake you make. The median of your recent intervals drops outliers instead, which is why the readout holds steady through a fumbled tap."
+        },
+        {
+          "title": "You can see stability, not just a number",
+          "body": "A live readout shows how settled your tapping is, so you know whether the figure on screen is a measurement or a guess."
+        },
+        {
+          "title": "What it cannot fix",
+          "body": "If your taps drift off the beat — doubling or halving the pulse without noticing — no filter can save the result. Tap whole beats, and if the number is exactly half or double what the song feels like, you have found the pulse at double time or half time; either number is correct, just pick the one you want to work in."
+        }
+      ]
+    },
+    {
+      "id": "reading-bpm",
+      "title": "Reading the number",
+      "body": "BPM stands for beats per minute: how many steady beats the song counts out in one minute. A ballad near 70 and a drum-and-bass record near 174 are both 60-second songs — the number simply says how fast the underlying pulse runs.",
+      "items": [
+        {
+          "title": "Why DJs quote it",
+          "body": "Beatmatching two records means aligning their pulses, so the BPM figure is the first thing a DJ checks before a transition. A small gap can be ridden out; a large one means the tempo itself has to move."
+        },
+        {
+          "title": "Double time and half time",
+          "body": "A song at 92 BPM can be felt at 184 or at 46, and drummers and producers switch between these feels constantly. Tap the beat you actually hear — the tool reports the pulse you tapped, and the [metronome](/metronome/) will play it back so you can hear which feel matches the record."
+        },
+        {
+          "title": "Tap tempo online vs in your software",
+          "body": "Your DAW has a tap tempo button too, but reaching it means opening a project. A tap tempo online tool answers the question in the moment — hear a song, tap it out, move on — which is why this page is the whole product."
+        }
+      ]
+    },
+    {
       "id": "why-tap-tempo",
       "title": "Why this one",
       "body": "Most tempo tools you land on are wrapped in ads or ask something of you first. This page was built the other way around: the tool is the page.",
