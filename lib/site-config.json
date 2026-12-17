@@ -320,10 +320,6 @@
   ],
   "nav": [
     {
-      "label": "Tap Tempo",
-      "href": "/"
-    },
-    {
       "label": "Pricing",
       "href": "/pricing/"
     }

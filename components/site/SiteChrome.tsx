@@ -31,7 +31,9 @@ function navLinks(
   groups: readonly { label: string; items: readonly NavLink[] }[],
   path: string,
   contact: NavLink,
-  contactInConfig: boolean
+  contactInConfig: boolean,
+  /** The phone drawer always offers Contact; the desktop row renders it once, in the actions area. */
+  inDrawer = false
 ) {
   const cur = (href: string) => (path === href ? "page" : undefined);
   return (
@@ -56,7 +58,7 @@ function navLinks(
           </div>
         </details>
       ))}
-      {contactInConfig ? null : (
+      {contactInConfig || !inDrawer ? null : (
         <a href={contact.href} aria-current={cur(contact.href)}>
           {contact.label}
         </a>
@@ -115,7 +117,7 @@ export function SiteHeader({
               </svg>
             </summary>
             <div className="ss-header-drawer">
-              {navLinks(nav, groups, here, contact, contactInConfig)}
+              {navLinks(nav, groups, here, contact, contactInConfig, true)}
             </div>
           </details>
         </div>

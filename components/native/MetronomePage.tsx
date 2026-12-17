@@ -23,6 +23,12 @@ export default function MetronomePage() {
           <TapTempoPad t={t} capability="metronome-verify" fieldsMode="split" publishBpm fieldsLabel="More click settings" />
           <p className="ss-hint">{t.metroHint}</p>
           <p className="ss-hero-lede"><InlineText text={content.heroText} /></p>
+          {content.dateModified ? (
+            <p className="ss-note-dim">
+              {t.lastUpdated}{" "}
+              <time dateTime={content.dateModified}>{content.dateModified}</time>
+            </p>
+          ) : null}
         </section>
         <PageBody content={content} t={t} toolAnchor="tool" />
       </main>

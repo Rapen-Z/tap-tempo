@@ -2,6 +2,7 @@
   "title": "Tap Tempo Metronome — Set the Tempo by Tapping",
   "description": "An online metronome you set by tapping: choose time signature and subdivisions, check your count against a recording, and practise with a locally synthesised click.",
   "h1": "Tap Tempo Metronome",
+  "dateModified": "2026-12-17",
   "heroText": "The page is the tool: this tap tempo metronome plays the click you practise against, at the tempo your taps set — no dialing numbers by ear. Tap the beat, pick a meter and start; the click is synthesised on your device, with no sign-up and nothing uploaded. Prefer to type a tempo first? Use the [tap tempo tool](/) to find it, then come back.",
   "ctas": [
     {
