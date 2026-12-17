@@ -488,13 +488,6 @@
               "type": "prose",
               "source": "why-tap-tempo",
               "span": 7
-            },
-            {
-              "type": "media",
-              "variant": "beat-rings",
-              "source": "why-tap-tempo",
-              "label": "beat rings",
-              "span": 4
             }
           ]
         },
@@ -859,13 +852,6 @@
                 "type": "prose",
                 "source": "why-tap-tempo",
                 "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "beat-rings",
-                "source": "why-tap-tempo",
-                "label": "beat rings",
-                "span": 4
               }
             ]
           },

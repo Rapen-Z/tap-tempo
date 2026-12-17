@@ -259,12 +259,12 @@ details.ss-header-menu[open] .ss-header-drawer { display: flex; }
 .ss-hero { padding-block: 1.9rem 1.2rem; }
 .ss-hero-head h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); letter-spacing: -0.02em; margin-bottom: 1rem; }
 .ss-hero-intro { margin-top: 1.4rem; }
-.ss-hero-intro p { margin: 0; color: var(--text-dim); max-inline-size: 72ch; }
+.ss-hero-intro p { margin: 0; color: var(--text-dim); max-inline-size: 54ch; }
 
 .ss-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
 @media (min-width: 56rem) {
   .ss-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 4rem; }
-  .ss-cols > .ss-prose:only-child { grid-column: 1 / -1; max-inline-size: 74ch; }
+  .ss-cols > .ss-prose:only-child { grid-column: 1 / -1; max-inline-size: 54ch; }
 }
 
 /* ---------- Sections, prose, steps, points ---------- */
@@ -275,7 +275,8 @@ details.ss-header-menu[open] .ss-header-drawer { display: flex; }
 .ss-section h2 { font-size: clamp(1.45rem, 2.6vw, 1.8rem); margin-bottom: 0.85rem; }
 .ss-section h3 { font-size: 1.0625rem; margin: 0 0 0.35rem; }
 
-.ss-prose { color: var(--text-dim); max-inline-size: 68ch; }
+.ss-prose, .ss-section-lede, .ss-hero-sub :where(p) { color: var(--text-dim); max-inline-size: 54ch; }
+.ss-hero-sub :where(p) { margin: 0; }
 .ss-prose p { margin: 0 0 0.8rem; }
 .ss-prose > :last-child { margin-bottom: 0; }
 .ss-prose a { text-underline-offset: 3px; }
@@ -290,7 +291,7 @@ details.ss-header-menu[open] .ss-header-drawer { display: flex; }
   padding: 1rem 1.15rem;
 }
 .ss-item h3 { margin-bottom: 0.3rem; }
-.ss-item p { color: var(--text-dim); font-size: 0.9688rem; }
+.ss-item p { color: var(--text-dim); font-size: 0.9688rem; max-inline-size: 54ch; }
 
 ol.ss-steps, ul.ss-points { display: contents; }
 
