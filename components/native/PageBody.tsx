@@ -154,7 +154,18 @@ function faqItems(section: Section, content: PageContent): readonly FaqEntry[] {
   return items.map((item) => ({ question: item.title, answer: item.body }));
 }
 
-export default function PageBody({ content, t, toolAnchor }: { content: PageContent; t: UiStrings; toolAnchor?: string }) {
+export default function PageBody({
+  content,
+  t,
+  toolAnchor,
+  sectionAnchors,
+}: {
+  content: PageContent;
+  t: UiStrings;
+  toolAnchor?: string;
+  /** Extra in-page anchor ids rendered at the top of the matching section. */
+  sectionAnchors?: Readonly<Record<string, readonly string[]>>;
+}) {
   return (
     <>
       {content.sections.map((section) => {
@@ -170,6 +181,9 @@ export default function PageBody({ content, t, toolAnchor }: { content: PageCont
         }
         return (
           <section className="ss-section ss-container" id={section.id} key={section.id}>
+            {(sectionAnchors?.[section.id] ?? []).map((anchor) => (
+              <span key={anchor} id={anchor} aria-hidden="true" />
+            ))}
             <h2>{section.title}</h2>
             {section.body ? (
               <div className="ss-prose">

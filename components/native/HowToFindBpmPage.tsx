@@ -14,6 +14,14 @@ import PageBody, { InlineText } from "./PageBody";
 export default function HowToFindBpmPage() {
   const t = uiStringsFor(config.language);
   const content = guide as PageContent;
+  // The guide outline references these in-page anchors; each alias sits on
+  // the section that actually covers that material, so deep links land on
+  // the right reading without renaming the approved section ids.
+  const sectionAnchors: Readonly<Record<string, readonly string[]>> = {
+    "tapping-technique": ["counting-method", "why-tappers-jump"],
+    "cross-checks": ["worked-example", "cross-check"],
+    handoff: ["try-it-now"],
+  };
   return (
     <>
       <SiteHeader config={config} path="/how-to-find-the-bpm-of-a-song/" />
@@ -22,7 +30,7 @@ export default function HowToFindBpmPage() {
           <h1>{content.h1}</h1>
           <p className="ss-hero-lede"><InlineText text={content.heroText} /></p>
         </section>
-        <PageBody content={content} t={t} />
+        <PageBody content={content} t={t} sectionAnchors={sectionAnchors} />
       </main>
       <SiteFooter config={config} />
     </>

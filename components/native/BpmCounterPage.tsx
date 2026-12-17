@@ -22,6 +22,12 @@ export default function BpmCounterPage() {
           <h1>{content.h1}</h1>
           <TapTempoPad t={t} publishBpm fieldsLabel="More counter settings" />
           <p className="ss-hero-lede"><InlineText text={content.heroText} /></p>
+          {content.dateModified ? (
+            <p className="ss-note-dim">
+              {t.lastUpdated}{" "}
+              <time dateTime={content.dateModified}>{content.dateModified}</time>
+            </p>
+          ) : null}
         </section>
         <PageBody content={content} t={t} toolAnchor="tool" />
       </main>
