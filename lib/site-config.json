@@ -1526,7 +1526,13 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-SDDH0FPE7P"
+    "ga4": "G-SDDH0FPE7P",
+    "clarity": "zubkfxgld6",
+    "gtm": "GTM-W43P3DJ5",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "taptempo.me"
+    }
   },
   "googleSiteVerification": "-nQNAuLqIz8Z8USWCpejY_6rUBUkfAwVq5Vz53IoaOQ"
 }
