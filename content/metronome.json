@@ -80,6 +80,11 @@
       }
     },
     {
+      "id": "why-tap-first",
+      "title": "Why start from taps",
+      "body": "A preset metronome makes you guess a number, then hear how wrong the guess was. Setting it from taps reverses that: the click matches the recording from the first bar, which matters most when you learn a song by ear or build a practice routine around its real speed. Counting a tempo you have not measured yet? The [BPM counter](/bpm-counter/) is the same tool set up for reading a song's speed, and the home page's on-device library keeps the tempos you come back to."
+    },
+    {
       "id": "fine-tune",
       "title": "How to fine-tune the tempo while you practise",
       "body": "A practice tempo is rarely a set-and-forget number. To nudge the click without re-tapping, type a new BPM into the click's field — it takes whole numbers from 20 to 300 — and the click follows at once. For a bigger move, tap the tempo again and the click steps straight to it. The routine most players settle on comes out of the long history of [metronome practice](https://en.wikipedia.org/wiki/Metronome): start a few BPM under the recording, play the passage clean, and raise the click in small steps until the song's own tempo feels relaxed. And if the click drifts ahead of or behind the recording after a few bars, your taps averaged a slightly different beat than the song's grid — tap four or five beats in the middle of the track, where the pulse is clearest, and listen again.",
