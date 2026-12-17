@@ -2,7 +2,7 @@
   "title": "How to Find the BPM of a Song (Tap or Count It)",
   "description": "A reliable way to find the BPM of any song: tap 10 steady beats or count 15 seconds ×4, with a free tap tool and how to settle half vs double time.",
   "h1": "How to Find the BPM of a Song",
-  "heroText": "You have a song and you want its BPM without guessing. The answer is simple: tap 10 steady beats along with the music, or count the beats in 15 seconds and multiply by 4. This page walks you through both methods with a worked example, then shows you how to settle half time versus double time and why tapped readings sometimes jump around.",
+  "heroText": "You have a song and you want its BPM without guessing. This guide shows how to find the BPM of a song by hand — tapping, counting and confirming — with a worked example, a way to settle half time versus double time, and an explanation of why tapped readings sometimes jump around. Nothing here needs an upload or an account: every tool it mentions runs in your browser.",
   "ctas": [
     {
       "label": "Tap the BPM now",
@@ -16,44 +16,181 @@
   ],
   "sections": [
     {
-      "id": "try-it-now",
-      "title": "Try it while you read",
-      "body": "You don't need to finish this page to get your number. Open the [tap tempo tapper](/) and tap along with the beat, or use the [BPM counter](/bpm-counter/) to tap while it counts the beats for you. Either way you get the BPM on the spot. Both tools are free, need no sign-up, and run entirely in your browser — nothing is uploaded and nothing gets in the way. If you'd rather understand the method first, keep reading: the worked example below takes under a minute."
-    },
-    {
-      "id": "worked-example",
-      "title": "A worked example: finding 96 BPM",
-      "body": "Here is how both methods land on the same answer for a track that sits at 96 BPM. Try it with your own song after.",
+      "id": "manual-vs-software",
+      "title": "Tapping by hand vs. automatic BPM detection",
+      "body": "When you set out to learn how to find the BPM of a song, you quickly meet two very different roads. Automatic detection software loads the audio, finds the onsets — the moments where energy spikes — and estimates a beat grid that fits them. It is fast, it works across a whole library in one pass, and it never gets tired. But it knows nothing about which pulse a human would call the beat: on a track with heavy swing, a half-time chorus or a busy hi-hat pattern, the algorithm can return a number that fits its grid perfectly and still feels wrong the moment you practise against it. Tapping by hand is slower and depends on you, but it measures the pulse you actually hear — the one you will clap, mix and play to. It also works where software cannot go at all: on a live recording someone hands you as a phone video, on a tune stuck in your head, or on any file you would rather not upload anywhere. The rest of this guide is the manual road, done properly.",
       "items": [
         {
-          "title": "Method 1: tap 10 steady beats",
-          "body": "Play the track and tap once with every beat you feel — usually the kick or the pulse you'd nod to. After 10 steady taps the tapper's readout settles near 96 BPM. The tool averages the intervals between your taps, so steadiness matters more than speed."
+          "title": "What automatic detection is good at",
+          "body": "Tagging a whole library in one pass, finding obvious downbeat positions, and giving a first guess you can verify. For batch work — sorting hundreds of files into warm-up and peak-hour buckets — it is the only practical choice."
         },
         {
-          "title": "Method 2: count 15 seconds and multiply by 4",
-          "body": "Run the track, count every beat you feel for exactly 15 seconds, then multiply by 4. This song gives you 24 beats in 15 seconds, and 24 × 4 = 96 BPM. Both methods agree — that's your confirmation the number is right."
+          "title": "What tapping is good at",
+          "body": "One song, right now, at the pulse you would actually perform to. You judge where the main beat sits; the tool measures how fast you tap it. No upload, no waiting, no account."
+        },
+        {
+          "title": "When they disagree, check who is on the wrong level",
+          "body": "If software says 128 and your taps say 96, one of you counted a different level — usually the algorithm locked onto a subdivision or a doubled feel. Your ears plus the cross-checks below settle which number to keep."
+        }
+      ],
+      "table": {
+        "caption": "Two roads to the same number",
+        "columns": [
+          "",
+          "Tapping by hand",
+          "Automatic detection"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What it measures",
+              "The pulse you hear",
+              "An onset grid in the file"
+            ]
+          },
+          {
+            "cells": [
+              "Time per song",
+              "A few seconds of tapping",
+              "Seconds per file, after setup"
+            ]
+          },
+          {
+            "cells": [
+              "Tempo changes",
+              "You choose the section",
+              "Often averages them away"
+            ]
+          },
+          {
+            "cells": [
+              "Needs an audio file",
+              "No — a hum or a video works",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Where the audio goes",
+              "Nowhere — taps stay on your device",
+              "Uploaded, or software installed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tapping-technique",
+      "title": "The right way to tap: source, steadiness and how many taps",
+      "body": "How to find the BPM of a song by tapping starts with choosing the right pulse to follow. Tap the beat you would nod your head to — normally the one the kick drum or the snare plays — never a hi-hat subdivision or a syncopated melody line. Tap from one finger or one key; the spacebar beats a mouse click for a whole song because your hand stays in one place. Keep the taps even in strength and spacing: the tool reads the intervals between your taps, and it is steadiness, not speed, that it measures. Four even taps are the minimum before a reading means anything — the first tap only starts the clock — and ten steady taps give a number you can write on a chart. If the readout keeps swinging, the cause is almost always in your taps, not in the song: you have drifted onto the offbeat, stopped mid-phrase and restarted, or lost the beat in a quiet passage. Do not try to correct a wobble with more wobbles — reset and take the count again from a strong beat. Four clean taps beat forty taps with three slips in the middle, because the recent intervals carry the reading.",
+      "steps": [
+        {
+          "title": "Start from a steady section",
+          "body": "Play the track from a verse or chorus, not the intro."
+        },
+        {
+          "title": "Find the main pulse",
+          "body": "Follow the beat the kick or the snare lands on."
+        },
+        {
+          "title": "Tap once per beat",
+          "body": "Use one finger, on the spacebar or the tap pad."
+        },
+        {
+          "title": "Keep tapping past four beats",
+          "body": "Read the number once it stops jumping."
+        },
+        {
+          "title": "Reset if it never settles",
+          "body": "Start again on a strong beat."
+        },
+        {
+          "title": "Losing the beat is normal",
+          "body": "Quiet bars and syncopated breaks shake anyone off the pulse. The fix is not to tap your way back in — it is to reset and restart on the next downbeat, so no broken interval pollutes the reading."
+        },
+        {
+          "title": "Two listeners can land a level apart",
+          "body": "One person hears 96, another taps 192, and both heard the song right — they counted at different levels. The half-or-double section below settles which number to use."
         }
       ]
     },
     {
-      "id": "counting-method",
-      "title": "The counting method in detail",
-      "body": "Play the song and count every beat you feel for exactly 15 seconds, then multiply by 4 to get beats per minute. Keep the window honest: start counting on a beat, stop on a beat, and count only main beats, not subdivisions. A longer counting window smooths out small miscounts — a single lost beat matters four times less when you count 15 seconds than when you count 15 — so if a song is fast or busy, stretch the window to 30 seconds and multiply by 2 instead. If counting aloud while listening is awkward, the [BPM counter](/bpm-counter/) does the same arithmetic for you: tap once per beat and it keeps the count and the timing."
+      "id": "cross-checks",
+      "title": "Confirming the result: two cross-checks",
+      "body": "A tapped number is a strong first answer; the two cross-checks below turn it into one you can trust enough to keep. The first is the counting method: run the track and count every main beat you feel for exactly 15 seconds, then multiply by 4 — 24 beats counted means 96 BPM, and the tap method should agree. Keep the window honest: start counting on a beat, stop on a beat, and count main beats only. If the track is fast or busy and you worry about losing a beat, use a longer window instead — the more beats a window holds, the less one slip matters. Counting is worth doing because it shares nothing with the tap method: your [reaction time](https://en.wikipedia.org/wiki/Mental_chronometry), your tapping hand and the tool's filtering all drop out, so agreement between the two is real agreement. The second cross-check is the metronome: set the [tap tempo metronome](/metronome/) to your reading and play or nod along — if the clicks and the song lock together for a whole chorus, the number is right. A reading that survives both checks is finished; take it to your practice, your mix or your set.",
+      "items": [
+        {
+          "title": "Worked example: both roads to 96",
+          "body": "Tap ten steady beats along the verse and the readout settles near 96. Then count the beats across a quarter-minute of the chorus: 24 of them, so 24 × 4 = 96. Set the metronome to 96 and the click sits on the snare. Three agreements, one number — that is your confirmation."
+        },
+        {
+          "title": "If the checks disagree",
+          "body": "Re-tap from a stronger section first: most disagreements are a reading taken off a wobbly passage. If counting keeps saying double what your taps say, jump to the half-or-double section below — that is a level confusion, not a mistake."
+        },
+        {
+          "title": "Compare the number against the style",
+          "body": "A ballad, a house record and a drum & bass track read at very different speeds, so an out-of-place reading is worth a second look. The [BPM ranges by genre](/bpm-reference/) page tells you where your number should sit before you build anything on it."
+        }
+      ]
+    },
+    {
+      "id": "live-and-remixes",
+      "title": "Live versions, remixes and tempo changes",
+      "body": "A studio track holds one tempo from the first bar to the last, which is why the methods above work cleanly on it. Everything else needs a decision first. Live recordings drift: a drummer keeping time by hand lands a little early in the excitement and a little late in the fatigue, so the first chorus may read 97 and the last chorus 94. Neither reading is wrong — pick the section you will actually play or mix against and take your reading there. Remixes and edits change the number outright: an extended 12-inch mix, a sped-up hyper edit or a slowed-and-reverb cut can sit far from the original release, and the long history of the [remix](https://en.wikipedia.org/wiki/Remix) shows the same song arriving at several speeds is ordinary practice — so always measure the exact file you will use, never the song title. And many songs change gear internally: a half-time bridge, a double-time final chorus, a rubato intro. For those, how to find the BPM of a song means measuring one section at a time — take a reading per section, write each down, and let the score or the set plan carry both numbers.",
+      "table": {
+        "caption": "When the song will not hold one number",
+        "columns": [
+          "Situation",
+          "What happens",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Live recording",
+              "Tempo drifts a BPM or two across the set",
+              "Read the section you will use"
+            ]
+          },
+          {
+            "cells": [
+              "Remix or sped-up edit",
+              "Different tempo from the original release",
+              "Measure the file you will play"
+            ]
+          },
+          {
+            "cells": [
+              "Half-time bridge or double-time chorus",
+              "Two honest numbers in one track",
+              "One reading per section; keep both"
+            ]
+          },
+          {
+            "cells": [
+              "Rubato or free-time passage",
+              "No steady beat to measure",
+              "Skip it; read from the first steady phrase"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "half-or-double",
       "title": "Half or double time? Which number is right",
-      "body": "Many songs read as both 96 and 192 BPM — or 48 — depending on which pulses you follow, and that ambiguity is the most common confusion when you find the BPM of a song. To settle it, check which count matches the beat you'd clap or nod to, and which one lands on the snare or the strongest pulse. That count is usually the number you want for practicing, mixing or beatmatching. If you're torn, remember both numbers are 'correct': 96 and 192 describe the same music at different levels of detail. Pick the one that fits what you'll do with it — a metronome you practice against, a DJ deck you sync, a tempo marking you write on a chart — and stay consistent."
+      "body": "Many songs read as both 96 and 192 BPM — or 48 — depending on which pulses you follow, and that ambiguity is the most common confusion left after you learn how to find the BPM of a song. To settle it, check which count matches the beat you'd clap or nod to, and which one lands on the snare or the strongest pulse. That count is usually the number you want for practising, mixing or beatmatching. If you're torn, remember both numbers are 'correct': 96 and 192 describe the same music at different levels of detail. Pick the one that fits what you'll do with it — a metronome you practise against, a DJ deck you sync, a tempo marking you write on a chart — and stay consistent."
     },
     {
-      "id": "why-tappers-jump",
-      "title": "Why some tappers jump around",
-      "body": "If your tapped BPM swings wildly, the song isn't changing speed — your taps are. Three things cause it: tapping on offbeats or subdivisions instead of the main beat, starting and stopping mid-phrase, or losing the pulse in quiet passages. The fix is to tap only the beats you actually hear and to ignore stray taps rather than trying to correct them. The site's tap tool filters unstable taps and shows a steadier reading as long as most of your taps land on the beat, so a few slips won't wreck the number."
-    },
-    {
-      "id": "cross-check",
-      "title": "Settle it: tap, count, confirm",
-      "body": "So when someone asks 'what BPM is this song', here is the whole answer in three moves. Tap 10 steady beats with the [tapper](/) to get the number fast, cross-check with the 15-second count to be sure, then confirm against the [metronome](/metronome/): set it to your reading and play or nod along — if the song and the clicks lock together, the number feels right and you can take it to your practice, your mix or your set with confidence. Not sure whether your number is typical for the style? Compare it against the [BPM ranges by genre](/bpm-reference/) before you commit to it."
+      "id": "handoff",
+      "title": "Handoff: the tap tempo tools on this site",
+      "body": "That is the whole method — and every step of it is faster with the tools already on this site. The tap tempo tool on the [homepage](/) is the shortest path: tap ten steady beats and the reading is on screen, with a metronome built in to confirm the number against the record. If you would rather watch the count happen, the [BPM counter](/bpm-counter/) does the same arithmetic with a median filter that drops stray taps for you, and its pages explain why the reading settles by the fourth tap. Take the confirmed number to the [metronome](/metronome/) to practise against, and to the [genre reference](/bpm-reference/) to see where it sits. Every one of them runs in your browser, on your own device, with nothing to install, nothing uploaded and no sign-up — which is how a tempo question gets answered in seconds.",
+      "items": [
+        {
+          "title": "Which tool for which job",
+          "body": "Tap tempo on the homepage for the fastest reading and a library of the tempos you return to; the BPM counter for a count you can watch and filtered mis-taps; the metronome to hear the number back; the genre reference to place it. All four are free."
+        }
+      ]
     }
   ],
   "faq": [
@@ -62,12 +199,67 @@
       "answer": "No. Start wherever the beat is steady — usually the verse or chorus, not an intro or a breakdown. Tap or count for your window, and that reading describes the track's tempo."
     },
     {
+      "question": "Which is more accurate: tapping or counting beats?",
+      "answer": "Done steadily, both land within a BPM or two of the track's true grid. Counting is independent of your reaction time but easy to miscount on busy tracks; tapping is faster and filters mis-taps for you but depends on an even hand. The best habit is to tap for the number and count once to confirm — the cross-check section above shows both."
+    },
+    {
+      "question": "How many taps are enough before I trust the number?",
+      "answer": "Four even taps are the minimum — the first tap only starts the clock — and ten steady taps give a reading you can rely on. If the readout is still jumping at ten, the taps are drifting off the pulse; reset and restart on a strong beat rather than averaging a wobble."
+    },
+    {
       "question": "Can I find the BPM of a song stuck in my head?",
-      "answer": "Yes. Tap the pulse you hear internally on the tapper the same way you'd tap along to a recording — the tool measures your taps, not the audio, so a tune you can only hum works fine."
+      "answer": "Yes. Tap the pulse you hear internally on the tapper the same way you'd tap along to a recording — the tool measures your taps, not the audio, so a tune you can only hum works fine. As covered above, no audio file is needed at any step of how to find the BPM of a song by tapping."
     },
     {
       "question": "What if the song has no steady beat?",
       "answer": "For rubato or free-tempo passages there is no single BPM to find. Tap one phrase that has an internal pulse and read the result for that phrase only; don't average across sections that move at different speeds."
+    },
+    {
+      "question": "Does the genre tell me the BPM before I measure?",
+      "answer": "It gives you a range, not a number. House usually sits near 120–128 and drum & bass near 160–180, so the ranges are useful as a sanity check on your reading — enough to catch a half-speed or double-speed miscount, never enough to skip measuring the actual file."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "How to Find the BPM of a Song",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Tap the beat",
+            "text": "Play the track from a steady section and tap once per main beat until the reading settles."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Cross-check by counting",
+            "text": "Count the main beats in a fixed window and confirm the two methods agree."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Confirm on a metronome",
+            "text": "Set a metronome to the reading and check the clicks lock with the song."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Tap Tempo",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "How to Find the BPM of a Song",
+            "item": "https://site.example/how-to-find-the-bpm-of-a-song/"
+          }
+        ]
+      }
+    ]
+  }
 }
