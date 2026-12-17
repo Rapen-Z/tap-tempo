@@ -2,7 +2,7 @@
   "title": "Tap Tempo Metronome — Set the Tempo by Tapping",
   "description": "An online metronome you set by tapping: choose time signature and subdivisions, check your count against a recording, and practise with a locally synthesised click.",
   "h1": "Tap Tempo Metronome",
-  "heroText": "Tap the beat of any song and this metronome clicks at exactly that tempo, with your choice of time signature and subdivision. It starts from your taps, so you never dial in a number by ear. Fully offline, no sign-up, nothing leaves your device. Prefer to type a tempo first? Use the [tap tempo tool](/) to find it, then come back.",
+  "heroText": "The page is the tool: this tap tempo metronome plays the click you practise against, at the tempo your taps set — no dialing numbers by ear. Tap the beat, pick a meter and start; the click is synthesised on your device, with no sign-up and nothing uploaded. Prefer to type a tempo first? Use the [tap tempo tool](/) to find it, then come back.",
   "ctas": [
     {
       "label": "Play the click",
@@ -13,23 +13,23 @@
   "sections": [
     {
       "id": "how-to-use",
-      "title": "Tap to set the tempo: no dialing numbers by ear",
-      "body": "Every other metronome asks you for a number first. A tap tempo metronome asks for your beat instead: play a few bars of the song, tap the pad — or any key, the mouse or your phone's screen — once per beat, and this online metronome locks onto your count by the fourth tap. The click starts playing at your tempo the moment it is steady, accented on the downbeat, so a metronome set by tapping replaces guessing with listening. Change your mind halfway through? Keep tapping: the reading follows your latest taps and the click follows the reading.",
+      "title": "Tap to set the tempo first, then practise against the click",
+      "body": "Every other metronome asks you for a number first. This tap tempo metronome asks for your beat instead: play a few bars of the song, tap the pad — or any key, the mouse or your phone's screen — once per beat, and the click starts at your tempo as soon as the count is steady, accented on the downbeat. That is the whole sequence: tap first to set the speed, then open the click and practise against it while the song is still in your ears. Change your mind halfway through? Keep tapping: the reading follows your latest taps and the click follows the reading.",
       "items": [
         {
           "title": "The number comes from you",
-          "body": "The tempo is read off your taps, so one rushed or late tap never knocks the click off the beat — no dialing, no trial and error, no second-guessing whether 96 was close enough."
+          "body": "The tempo is read off your taps, not guessed at a dial — you never have to decide whether 96 was close enough before the click will play."
         },
         {
           "title": "The click answers immediately",
-          "body": "As soon as your count settles, the click plays at exactly that speed. You hear whether it fits the song while the song is still in your ears, not after typing a number into a preset."
+          "body": "As soon as your count settles, the click plays at exactly that speed, so you hear whether it fits the song in the same breath you tapped it."
         }
       ]
     },
     {
       "id": "time-signatures",
-      "title": "How to choose the meter and subdivision",
-      "body": "Speed is half the setting; the shape of the bar is the other half. The click follows the meter of what you play: pick a time signature and every first beat is accented, so you always hear where you are in the measure. Subdivisions split each beat — straight eighths, sixteenths or triplets — for cleaner note values, or stay off for a plain pulse. Not sure where to start? Four-four covers most pop, rock and practice routines.",
+      "title": "Setting the time signature and the accents",
+      "body": "Speed is half the setting; the shape of the bar is the other half. The click follows the meter of what you play: pick a time signature and every first beat is accented, so you always hear where you are in the measure. Subdivisions split each beat — straight eighths, sixteenths or triplets — for cleaner note values, or stay off for a plain pulse. Meter shapes like these have carried written music for centuries; the [time signatures on Wikipedia](https://en.wikipedia.org/wiki/Time_signature) map every form the click here can play. Not sure where to start? Four-four covers most pop, rock and practice routines.",
       "items": [
         {
           "title": "Match the meter to the piece",
@@ -80,47 +80,28 @@
       }
     },
     {
-      "id": "why-tap-first",
-      "title": "Check your count against the recording",
-      "body": "Because this metronome is set from your taps, it doubles as an honesty check on your counting. Play the recording and the click together: if they sit on top of each other for several bars, your count is right. If the click drifts ahead or falls behind, re-tap along with the song — or try the same reading at double or half speed, which [the BPM counter page](/bpm-counter/) explains — and hear which one the recording agrees with.",
-      "items": [
-        {
-          "title": "Drift means re-tap, not failure",
-          "body": "A click that pulls away after eight bars usually means your taps averaged a slightly different beat than the song's grid. Tap four or five beats in the middle of the track, where the pulse is clearest, and listen again."
-        },
-        {
-          "title": "Count where the pulse is strongest",
-          "body": "Tap along with the drums or bass rather than the melody. Melodies sit across the beat; the rhythm section defines it."
-        }
-      ]
-    },
-    {
-      "id": "offline-click",
-      "title": "Works offline: the click is synthesised on your device",
-      "body": "The click is not a sample streamed from a server — this tap tempo metronome synthesises every tick locally with your browser's own audio engine. Once the page has loaded, it keeps working offline entirely: airplane mode, a dead zone, a practice room in a basement. Nothing you tap is uploaded, there is no account, and the tempo never leaves your device.",
-      "items": [
-        {
-          "title": "Steady time, no connection",
-          "body": "Because each tick is generated on the spot, the click stays sample-accurate with no network in the loop and no buffer to stutter."
-        },
-        {
-          "title": "Long sessions on a phone",
-          "body": "Browsers may sleep the screen and mute audio during long practice; keep the screen awake — or plug in — for uninterrupted sessions."
-        }
-      ]
-    },
-    {
-      "id": "back-to-practice",
-      "title": "Got the tempo? Take it back to practice",
-      "body": "Once the number is set, this page is the practice tool. Scroll back up to [the metronome](#tool), set the meter and subdivision to fit the passage, and play against the tap tempo click track. A routine that has worked since the first mechanical metronomes: start the click a few BPM under the recording and step it up until the song's tempo feels relaxed — the same idea behind centuries of [metronome practice on Wikipedia](https://en.wikipedia.org/wiki/Metronome). Not sure how your tempo compares with other music? The [BPM by genre](/bpm-reference/) reference shows where it sits. Need to measure another song? The [BPM counter](/bpm-counter/) is one tap away.",
+      "id": "fine-tune",
+      "title": "How to fine-tune the tempo while you practise",
+      "body": "A practice tempo is rarely a set-and-forget number. To nudge the click without re-tapping, type a new BPM into the click's field — it takes whole numbers from 20 to 300 — and the click follows at once. For a bigger move, tap the tempo again and the click steps straight to it. The routine most players settle on comes out of the long history of [metronome practice](https://en.wikipedia.org/wiki/Metronome): start a few BPM under the recording, play the passage clean, and raise the click in small steps until the song's own tempo feels relaxed. And if the click drifts ahead of or behind the recording after a few bars, your taps averaged a slightly different beat than the song's grid — tap four or five beats in the middle of the track, where the pulse is clearest, and listen again.",
       "items": [
         {
           "title": "Slow first, then up",
           "body": "Practise the hard passage 10–20 BPM under the measured tempo and raise the click in small steps. Accuracy at a slower click transfers upward faster than stumbles at full speed."
         },
         {
-          "title": "Keep the tempos you return to",
-          "body": "Tempos you save land in your browser's own library on the home page — no account needed, and clearing the site's data erases it."
+          "title": "Small edits, whole numbers",
+          "body": "Two BPM is audible over a full chorus. Step the field 92 → 94 → 96 rather than re-tapping each time; save the tapping for a song you have not measured yet."
+        }
+      ]
+    },
+    {
+      "id": "bpm-reference-handoff",
+      "title": "Where your tempo sits: the BPM by genre reference",
+      "body": "A tempo reading is easier to trust once you know where it usually sits. The [BPM by genre](/bpm-reference/) reference lists the typical ranges for each style — house near 120–128, drum & bass near 160–180 and so on — so you can check that the number you tapped is the level you counted at rather than its half or double. Keep it open beside your practice: tap the song here, glance at the range for its style there, and you have an independent sanity check before you build a routine on the tempo. Need to measure the next song? The [BPM counter](/bpm-counter/) reads it, and this page takes the tempo straight from its taps.",
+      "items": [
+        {
+          "title": "Ranges are habits, not rules",
+          "body": "Genres drift, and producers bend the ranges on purpose. Use the reference to catch a half-speed or double-speed miscount, not to police a reading that sits just outside a band."
         }
       ]
     }
