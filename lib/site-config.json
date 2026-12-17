@@ -1516,6 +1516,7 @@
   ],
   "footerNote": "Tap Tempo is an independent site run by its owner and is not affiliated with any music platform or rights holder. BPM readings are estimates based on your tapping.",
   "attribution": false,
+  "contactEmail": "hello@taptempo.me",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
