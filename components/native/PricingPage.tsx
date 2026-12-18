@@ -1,8 +1,7 @@
 // /pricing/ — a conventional pricing page: the two plans side by side (Free
 // and Pro Pass at $2.99 once, the contract's only paid tier), the comparison
-// table and FAQ from the approved copy, and the closing band. Free-first
-// launch: checkout is not connected yet, so the Pass card states the
-// coming-soon note instead of a buy control.
+// table and FAQ from the approved copy, and the closing band. The Pass card
+// carries the one checkout link that buys it (/api/pay/checkout?plan=pro-pass).
 
 import { siteConfig as config } from "../../lib/site-config";
 import pricing from "../../content/pricing.json";
@@ -43,7 +42,7 @@ export default function PricingPage() {
               <h3>{passBody?.title}</h3>
               <p className="ss-plan-price" data-shipsite-price-view="pro-pass">{t.planOnce}</p>
               {passBody ? <div className="ss-plan-body"><InlineText text={passBody.body} /></div> : null}
-              <p className="ss-plan-note ss-plan-soon">{t.planComingSoon}</p>
+              <a className="ss-plan-buy" href="/api/pay/checkout?plan=pro-pass" data-shipsite-checkout="true" data-product="pro-pass" rel="nofollow">{t.planBuy}</a>
               <p className="ss-plan-note">{t.planOnceNote}</p>
               <p className="ss-plan-links">
                 <a className="ss-textlink" href="/contact/">{t.planRefundNote}</a>

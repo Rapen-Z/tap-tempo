@@ -52,9 +52,8 @@ NEXT_PUBLIC_SITE_URL = "https://prj-d620e88b-242-tap-tempo.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_d620e88b-242"
 WAFFO_STORE_ID = "STO_3XFtfNtBmU6ucMEzh7p6FE"
-# Pro Pass test product (preview charges it in test mode); the live product
-# is published and recorded under [env.production.vars] once the owner adds
-# the live PAYMENT_* keys.
+# Pro Pass test product (preview charges it in test mode); the same shared
+# store product is recorded under [env.production.vars] for live mode.
 WAFFO_PRODUCT_PRO_PASS = "PROD_3DZp11XD63LEBW4uMU3WfZ"
 
 [[env.preview.d1_databases]]
@@ -83,6 +82,10 @@ NEXT_PUBLIC_SITE_URL = "https://prj-d620e88b-242-tap-tempo.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_d620e88b-242"
 WAFFO_STORE_ID = "STO_3XFtfNtBmU6ucMEzh7p6FE"
+# The store is shared between test and live: the same Pro Pass product
+# ($2.99, one-time) serves both, charged in live mode with the owner's
+# live PAYMENT_* keys on production.
+WAFFO_PRODUCT_PRO_PASS = "PROD_3DZp11XD63LEBW4uMU3WfZ"
 
 [[env.production.d1_databases]]
 binding = "DB"

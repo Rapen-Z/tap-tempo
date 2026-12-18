@@ -1133,9 +1133,9 @@
       "Delay calculator: converts a BPM value into a local delay and reverb time table for note values from whole to 1/64 (normal, dotted, triplet, plus Hz), each cell click-to-copy; BPM is typed or carried over from this site's tap tempo tool."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1429,7 +1429,7 @@
     "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
     "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
   ],
-  "ogImage": null,
+  "ogImage": "/brand/share-card.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
@@ -1499,14 +1499,6 @@
   "footerNote": "Tap Tempo is an independent site run by its owner and is not affiliated with any music platform or rights holder. BPM readings are estimates based on your tapping.",
   "attribution": false,
   "contactEmail": "hello@taptempo.me",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-SDDH0FPE7P",
     "clarity": "zubkfxgld6",
