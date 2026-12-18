@@ -178,6 +178,17 @@ function publicFileOf(src) {
   return join("public", ...path.split("/"));
 }
 
+/** True when a file is already a raster of the exact share-card size. */
+async function isExactShareCard(file) {
+  if (!sharp) return false;
+  try {
+    const meta = await sharp(file).metadata();
+    return meta.width === SHARE_CARD.width && meta.height === SHARE_CARD.height;
+  } catch {
+    return false;
+  }
+}
+
 async function cutShareCard(src, background, previous) {
   const file = publicFileOf(src);
   if (!file) return null;
@@ -233,6 +244,16 @@ if (sharp) {
   for (const src of [config?.ogImage, config?.brandLogo]) {
     if (typeof src !== "string" || !src) continue;
     try {
+      // A declared share image that is already the exact card — a committed
+      // 1200x630 raster (the site renders public/brand/share-card.png from
+      // its SVG source in prebuild) — is the card: record it as-is, never
+      // re-cut a copy of it and never fall through to the logo.
+      const exact = publicFileOf(src);
+      if (exact && SHARE_RASTER.test(src) && (await isExactShareCard(exact))) {
+        shareCards[src] = { src: src.split(/[?#]/, 1)[0], width: SHARE_CARD.width, height: SHARE_CARD.height };
+        console.log(`optimize-images: share card ${src} is already ${SHARE_CARD.width}x${SHARE_CARD.height}, used as-is`);
+        break;
+      }
       const cut = await cutShareCard(src, background, previous);
       if (!cut) continue;
       shareCards[src] = cut.card;

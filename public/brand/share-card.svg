@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Tap Tempo — Free online BPM tapper, no ads, no sign-up">
+  <!-- The site's share card (og:image), rasterized to public/brand/share-card.png
+       by scripts/render-share-card.mjs at build time. Brand look: the tap pad's
+       amber ripple rings on the site's dark background. The font-face body is
+       injected at render time (Space Grotesk, base64) so the text rasterizes
+       identically on any machine; system fonts are the fallback. -->
+  <defs>
+    <style>/*FONT-FACE*/
+      text { font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif; }
+    </style>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5b942" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f5b942" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0f2320"/>
+
+  <!-- ripple: one tap spreading across the pad -->
+  <circle cx="900" cy="315" r="250" fill="url(#glow)"/>
+  <g fill="none" stroke="#f5b942">
+    <circle cx="900" cy="315" r="238" stroke-opacity="0.10" stroke-width="3"/>
+    <circle cx="900" cy="315" r="186" stroke-opacity="0.17" stroke-width="3"/>
+    <circle cx="900" cy="315" r="136" stroke-opacity="0.26" stroke-width="4"/>
+    <circle cx="900" cy="315" r="90" stroke-opacity="0.42" stroke-width="5"/>
+    <circle cx="900" cy="315" r="48" stroke-opacity="0.62" stroke-width="6"/>
+    <circle cx="900" cy="315" r="15" fill="#f5b942" stroke="none"/>
+  </g>
+
+  <!-- wordmark and tagline -->
+  <g text-anchor="start">
+    <text x="112" y="298" font-size="108" font-weight="700" fill="#f7f4ec" letter-spacing="-2.5">Tap Tempo</text>
+    <rect x="114" y="330" width="96" height="5" rx="2.5" fill="#f5b942"/>
+    <text x="112" y="398" font-size="40" font-weight="600" fill="#f5b942">Free online BPM tapper</text>
+    <text x="112" y="452" font-size="32" font-weight="400" fill="#9fb3aa">no ads, no sign-up</text>
+  </g>
+</svg>
