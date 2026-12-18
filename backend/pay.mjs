@@ -13,7 +13,7 @@
 //   WAFFO_WEBHOOK_TEST_PUBLIC_KEY / WAFFO_WEBHOOK_PROD_PUBLIC_KEY (optional verify override)
 
 import { WaffoPancake } from "@waffo/pancake-ts";
-import { json, wantsHtml, looksLikeCrawler, sessionOf, passOf, visitorKey, randomHex, sha256B64Url } from "./helpers.mjs";
+import { json, wantsHtml, looksLikeCrawler, sessionOf, passOf, visitorKey, randomHex, sha256B64Url, buyerCookie, PLAN_PRICES } from "./helpers.mjs";
 
 export const PRO_PASS = { tier: "pro-pass", priceUsd: 2.99, period: "once" };
 
@@ -173,6 +173,120 @@ function browserNav(url, reason) {
   return new Response(null, { status: 303, headers: { location: target.toString(), "cache-control": "no-store" } });
 }
 
+// The checkout's pure mapping: the request's plan to the approved product,
+// price and period. Every rejection keeps its own name (unknown_plan,
+// missing_price, wrong_interval) so the offline harness
+// (scripts/offline-checkout.test.mjs) can assert the exact mapping and each
+// rejection without a provider call or a network.
+// `plans` is injectable so the offline harness can run the fixture's
+// contract (offline-checkout.json's empty plans list) through the same code.
+export function checkoutIntent(env, url, plans = PLAN_PRICES) {
+  const planId = url.searchParams.get("plan") ?? "pro-pass";
+  if (planId !== PRO_PASS.tier) return { error: "unknown_plan" };
+  if (!env.WAFFO_PRODUCT_PRO_PASS) return { error: "missing_price" };
+  const contract = plans[PRO_PASS.tier];
+  if (!contract || contract.period !== PRO_PASS.period || Number(contract.price_usd) !== PRO_PASS.priceUsd) return { error: "wrong_interval" };
+  return {
+    planId: PRO_PASS.tier,
+    productId: String(env.WAFFO_PRODUCT_PRO_PASS),
+    priceUsd: PRO_PASS.priceUsd,
+    currency: contract.currency ?? "USD",
+    period: contract.period,
+  };
+}
+
+// Everything the checkout does to the provider and to the order table, in
+// one function an injected client can drive offline. Signing in is never a
+// condition to buy: a signed-in visitor buys under their Google identity,
+// anyone else as a guest, with the order bound to the shipsite_buyer
+// cookie's token so the purchase follows this browser.
+export async function startCheckout(request, env, url, client) {
+  const intent = checkoutIntent(env, url);
+  if (intent.error) return intent;
+  if (!keysBound(env)) return { error: "payment_not_connected" };
+
+  const session = await sessionOf(env, request);
+  const funnel = funnelParams(url);
+  const orderId = "ord_" + randomHex(8);
+  const returnTarget = new URL("/api/pay/return", url.origin);
+  returnTarget.searchParams.set("order", orderId);
+  const metadata = {
+    shipsite_plan: intent.planId,
+    shipsite_offer: funnel.offer ?? "",
+    shipsite_variant: funnel.variant ?? "",
+    shipsite_moment: funnel.moment ?? "",
+    shipsite_ref: funnel.ref ?? "",
+    shipsite_sid: funnel.sid ?? "",
+    ...(funnel.landing ? { shipsite_landing: funnel.landing } : {}),
+  };
+
+  let accountSub;
+  let accountEmail = null;
+  let cookieLine = null;
+  let result;
+  if (session) {
+    result = await client.checkout.authenticated.create({
+      productId: intent.productId,
+      currency: intent.currency,
+      buyerIdentity: session.sub,
+      ...(session.email ? { buyerEmail: session.email } : {}),
+      orderMerchantExternalId: orderId,
+      successUrl: returnTarget.toString(),
+      metadata,
+    });
+    accountSub = session.sub;
+    accountEmail = session.email ?? null;
+  } else {
+    const buyerToken = "buy_" + randomHex(12);
+    result = await client.checkout.anonymous.create({
+      productId: intent.productId,
+      currency: intent.currency,
+      orderMerchantExternalId: orderId,
+      successUrl: returnTarget.toString(),
+      metadata,
+    });
+    accountSub = "buyer:" + buyerToken;
+    cookieLine = buyerCookie(buyerToken);
+  }
+
+  const checkoutUrl = String(result?.checkoutUrl ?? "");
+  if (!/^https:\/\//.test(checkoutUrl)) throw new Error("no_checkout_url");
+  const sessionMatch = checkoutUrl.match(/\/checkout\/([A-Za-z0-9_-]+)/);
+  const providerSessionId = sessionMatch ? sessionMatch[1] : null;
+
+  await env.DB
+    .prepare(
+      "INSERT INTO pay_orders (id, user_google_sub, user_email, plan_id, amount_usd, status, provider_session_id, provider_ref, funnel, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)"
+    )
+    .bind(
+      orderId,
+      accountSub,
+      accountEmail,
+      intent.planId,
+      intent.priceUsd,
+      providerSessionId,
+      providerSessionId ?? "",
+      JSON.stringify(funnel),
+      Date.now(),
+      Date.now()
+    )
+    .run();
+
+  await writeEvent(env, "checkout_started", {
+    plan_id: intent.planId,
+    offer_id: funnel.offer,
+    variant: funnel.variant,
+    moment: funnel.moment,
+    ref: funnel.ref,
+    order_id: providerSessionId ? await sha256B64Url(providerSessionId) : orderId,
+    provider: "waffo",
+    ...(paymentKeys(env).mode === "test" ? { test: true } : {}),
+    ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}),
+  });
+
+  return { ok: true, checkoutUrl, orderId, cookieLine };
+}
+
 export async function handlePayCheckout(request, env, url) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { allow: "GET" });
   // A crawler following a buy link must never open a checkout.
@@ -182,83 +296,15 @@ export async function handlePayCheckout(request, env, url) {
     return json({ error: "storage_unavailable" }, 503);
   }
 
-  const planId = url.searchParams.get("plan") ?? "pro-pass";
-  if (planId !== PRO_PASS.tier || !env.WAFFO_PRODUCT_PRO_PASS) {
-    if (wantsHtml(request)) return browserNav(url, "not_connected");
-    return json({ error: "invalid_plan" }, 400);
-  }
-
-  const session = await sessionOf(env, request);
-  // Unsigned visitors are guided to sign-in first, then back to the checkout.
-  if (!session) {
-    if (wantsHtml(request)) {
-      const start = new URL("/api/auth/google/start", url.origin);
-      start.searchParams.set("returnTo", url.pathname + url.search);
-      return new Response(null, { status: 302, headers: { location: start.toString(), "cache-control": "no-store" } });
-    }
-    return json({ error: "sign_in_required" }, 401);
-  }
-  if (!keysBound(env)) {
-    if (wantsHtml(request)) return browserNav(url, "not_connected");
-    return json({ error: "payment_not_connected" }, 503);
-  }
-
-  const funnel = funnelParams(url);
-  const orderId = "ord_" + randomHex(8);
-  const client = waffoClient(env);
   try {
-    const result = await client.checkout.authenticated.create({
-      productId: String(env.WAFFO_PRODUCT_PRO_PASS),
-      currency: "USD",
-      buyerIdentity: session.sub,
-      ...(session.email ? { buyerEmail: session.email } : {}),
-      orderMerchantExternalId: orderId,
-      metadata: {
-        shipsite_plan: PRO_PASS.tier,
-        shipsite_offer: funnel.offer ?? "",
-        shipsite_variant: funnel.variant ?? "",
-        shipsite_moment: funnel.moment ?? "",
-        shipsite_ref: funnel.ref ?? "",
-        shipsite_sid: funnel.sid ?? "",
-        ...(funnel.landing ? { shipsite_landing: funnel.landing } : {}),
-      },
-    });
-    const checkoutUrl = String(result?.checkoutUrl ?? "");
-    if (!/^https:\/\//.test(checkoutUrl)) throw new Error("no_checkout_url");
-    const sessionMatch = checkoutUrl.match(/\/checkout\/([A-Za-z0-9_-]+)/);
-    const providerSessionId = sessionMatch ? sessionMatch[1] : null;
-
-    await env.DB
-      .prepare(
-        "INSERT INTO pay_orders (id, user_google_sub, user_email, plan_id, amount_usd, status, provider_session_id, provider_ref, funnel, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)"
-      )
-      .bind(
-        orderId,
-        session.sub,
-        session.email ?? null,
-        PRO_PASS.tier,
-        PRO_PASS.priceUsd,
-        providerSessionId,
-        providerSessionId ?? "",
-        JSON.stringify(funnel),
-        Date.now(),
-        Date.now()
-      )
-      .run();
-
-    await writeEvent(env, "checkout_started", {
-      plan_id: PRO_PASS.tier,
-      offer_id: funnel.offer,
-      variant: funnel.variant,
-      moment: funnel.moment,
-      ref: funnel.ref,
-      order_id: providerSessionId ? await sha256B64Url(providerSessionId) : orderId,
-      provider: "waffo",
-      ...(paymentKeys(env).mode === "test" ? { test: true } : {}),
-      ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}),
-    });
-
-    return new Response(null, { status: 302, headers: { location: checkoutUrl, "cache-control": "no-store" } });
+    const outcome = await startCheckout(request, env, url, waffoClient(env));
+    if (outcome.error) {
+      if (wantsHtml(request)) return browserNav(url, "not_connected");
+      return json({ error: outcome.error }, outcome.error === "payment_not_connected" ? 503 : 400);
+    }
+    const headers = { location: outcome.checkoutUrl, "cache-control": "no-store" };
+    if (outcome.cookieLine) headers["set-cookie"] = outcome.cookieLine;
+    return new Response(null, { status: 302, headers });
   } catch (error) {
     await writeEvent(env, "checkout_error", {
       reason: /timeout|network|fetch/i.test(String(error?.message ?? error)) ? "timeout_or_network" : "other",
@@ -289,7 +335,7 @@ export async function handlePayReturn(request, env, url) {
   let row;
   try {
     row = await env.DB
-      .prepare("SELECT id, plan_id, status, amount_usd, provider_session_id, provider_ref, user_email FROM pay_orders WHERE provider_session_id = ? OR id = ? ORDER BY created_at DESC LIMIT 1")
+      .prepare("SELECT id, plan_id, status, amount_usd, provider_session_id, provider_ref, user_email, user_google_sub FROM pay_orders WHERE provider_session_id = ? OR id = ? ORDER BY created_at DESC LIMIT 1")
       .bind(String(sessionId ?? ""), String(orderId ?? ""))
       .first();
   } catch {
@@ -304,10 +350,10 @@ export async function handlePayReturn(request, env, url) {
     // Confirm with the provider once; the webhook remains the source of truth.
     try {
       const client = waffoClient(env);
-      const payload = await client.graphql.request(
-        `query($ref: String!) { payments(filter: { orderMerchantExternalId: { eq: $ref } }) { id orderId status orderMerchantExternalId } }`,
-        { ref: row.id }
-      );
+      const payload = await client.graphql.query({
+        query: `query($ref: String!) { payments(filter: { orderMerchantExternalId: { eq: $ref } }) { id orderId status orderMerchantExternalId } }`,
+        variables: { ref: row.id },
+      });
       const payments = payload?.data?.payments ?? payload?.payments ?? [];
       const paid = payments.some((payment) => /paid|succeed|complet/i.test(String(payment?.status ?? "")));
       if (paid) {
@@ -319,7 +365,13 @@ export async function handlePayReturn(request, env, url) {
 
   const headers = new Headers({ "cache-control": "no-store" });
   if (row.status === "paid") {
-    const buyerToken = "buy_" + randomHex(12);
+    // A guest order is bound to its own buyer token: reuse it, so the pass
+    // stays with the browser that paid (a fresh token here would strand the
+    // purchase). Orders paid under a Google identity get a fresh token so
+    // the pass also shows on this device without signing in.
+    const bound = String(row.user_google_sub ?? "");
+    const guestToken = /^buyer:(buy_[A-Za-z0-9_-]{6,64})$/.test(bound) ? bound.slice(6) : null;
+    const buyerToken = guestToken ?? "buy_" + randomHex(12);
     headers.set("set-cookie", `shipsite_buyer=${buyerToken}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000`);
     await env.DB.prepare("UPDATE pay_orders SET provider_ref = COALESCE(NULLIF(provider_ref, '') || ' ', '') || ? WHERE id = ?")
       .bind(buyerToken, row.id)
@@ -360,6 +412,43 @@ export async function handlePayPortal(request, env, url) {
     purchased: pass.purchased === true,
     purchase_date: pass.purchaseDate ? new Date(Number(pass.purchaseDate)).toISOString() : null,
     subscription: false,
+  });
+}
+
+// Restore: the pass follows the person, not the device. A guest order is
+// bound to the buying browser's shipsite_buyer token; when the buyer signs
+// in — here or on another device — their Google session's verified email is
+// matched server-side against the paid orders, and the matching order is
+// bound to the account. Nothing is granted from a payment return URL and
+// nothing unpaid ever grants.
+export async function restoreForSession(env, session) {
+  if (!env.DB || !session || !session.sub) return { restored: false };
+  const email = String(session.email ?? "").trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { restored: false };
+  try {
+    const row = await env.DB
+      .prepare(
+        "SELECT id, plan_id FROM pay_orders WHERE status = 'paid' AND user_email IS NOT NULL AND LOWER(user_email) = ? AND (user_google_sub IS NULL OR user_google_sub != ?) ORDER BY created_at DESC LIMIT 1"
+      )
+      .bind(email, session.sub)
+      .first();
+    if (!row) return { restored: false };
+    await env.DB.prepare("UPDATE pay_orders SET user_google_sub = ?, updated_at = ? WHERE id = ?").bind(session.sub, Date.now(), row.id).run();
+    return { restored: true, planId: row.plan_id, orderId: row.id };
+  } catch {
+    return { restored: false };
+  }
+}
+
+export async function handlePayRestore(request, env, url) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405, { allow: "POST" });
+  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  const session = await sessionOf(env, request);
+  if (!session) return json({ error: "sign_in_required" }, 401);
+  const result = await restoreForSession(env, session);
+  return json({
+    restored: result.restored === true,
+    ...(result.restored ? { plan: result.planId, order_id: result.orderId } : {}),
   });
 }
 
@@ -424,8 +513,11 @@ export async function handlePayWebhook(request, env) {
       })();
       const amount = Number(data.amountUsd ?? data.amount_usd ?? data.totalUsd ?? order.amount_usd ?? PRO_PASS.priceUsd);
       if (paidLike && order.status !== "paid") {
-        await env.DB.prepare("UPDATE pay_orders SET status = 'paid', provider_ref = COALESCE(NULLIF(provider_ref, '') || ' ', '') || ?, updated_at = ? WHERE id = ?")
-          .bind(String(data.paymentId ?? data.orderId ?? eventId).slice(0, 120), Date.now(), order.id)
+        // The provider-verified buyer email is stored with the order so a
+        // later sign-in can match the purchase to the person (restore).
+        const webhookEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(data.buyerEmail ?? "")) ? String(data.buyerEmail).trim() : null;
+        await env.DB.prepare("UPDATE pay_orders SET status = 'paid', provider_ref = COALESCE(NULLIF(provider_ref, '') || ' ', '') || ?, user_email = COALESCE(NULLIF(user_email, ''), NULLIF(?, '')), updated_at = ? WHERE id = ?")
+          .bind(String(data.paymentId ?? data.orderId ?? eventId).slice(0, 120), webhookEmail, Date.now(), order.id)
           .run()
           .catch(() => {});
         await writeEvent(env, "checkout_completed", {

@@ -11,6 +11,7 @@ import {
   handlePayCheckout,
   handlePayReturn,
   handlePayPortal,
+  handlePayRestore,
   handlePayWebhook,
 } from "./pay.mjs";
 import { json } from "./helpers.mjs";
@@ -39,6 +40,8 @@ export async function handleApi(request, env, ctx) {
       return handlePayReturn(request, env, url);
     case "/api/pay/portal":
       return handlePayPortal(request, env, url);
+    case "/api/pay/restore":
+      return handlePayRestore(request, env, url);
     case "/api/pay/webhook":
       return handlePayWebhook(request, env);
     case "/api/_site/contact":

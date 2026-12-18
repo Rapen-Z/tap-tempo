@@ -25,6 +25,7 @@ import {
   parseCookies,
   PLAN_LIMITS,
 } from "./helpers.mjs";
+import { restoreForSession } from "./pay.mjs";
 
 const SESSION_TTL_MS = 30 * 86400 * 1000;
 
@@ -133,6 +134,16 @@ export async function handleAuthCallback(request, env, url) {
     ]);
   } catch {
     return json({ error: "storage_unavailable" }, 503);
+  }
+
+  // The pass follows the person: a guest purchase made under this verified
+  // email (possibly on another device) is bound to this account here,
+  // server-side — never from a payment return URL. Best-effort; the
+  // Restore purchase action re-runs the same server-side match.
+  if (profile.email) {
+    try {
+      await restoreForSession(env, { sub: String(profile.sub), email: String(profile.email) });
+    } catch { /* best-effort; the Restore purchase action retries */ }
   }
 
   const clearState = clearCookie("shipsite_oauth_state");
