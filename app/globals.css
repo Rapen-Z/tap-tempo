@@ -255,7 +255,7 @@ details.ss-header-menu[open] .ss-header-drawer { display: flex; }
 }
 @media (max-width: 59.99rem) {
   .ss-header-nav,
-  .ss-header-actions { display: none; }
+  .ss-header-actions .ss-header-contact { display: none; }
 }
 
 /* ---------- Hero (the first screen is the tool) ---------- */
