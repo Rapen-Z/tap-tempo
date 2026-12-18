@@ -10,6 +10,7 @@ import type { PageContent } from "../../lib/content";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import TapTempoPad from "./TapTempoPad";
 import PageBody, { InlineText } from "./PageBody";
+import { GuessVsTapDiagram, GenreBandDiagram } from "./page-figures";
 
 export default function MetronomePage() {
   const t = uiStringsFor(config.language);
@@ -30,7 +31,23 @@ export default function MetronomePage() {
             </p>
           ) : null}
         </section>
-        <PageBody content={content} t={t} toolAnchor="tool" />
+        <PageBody
+          content={content}
+          t={t}
+          toolAnchor="tool"
+          media={{
+            "why-tap-first": (
+              <div className="ss-media-panel">
+                <GuessVsTapDiagram />
+              </div>
+            ),
+            "bpm-reference-handoff": (
+              <div className="ss-media-panel">
+                <GenreBandDiagram />
+              </div>
+            ),
+          }}
+        />
       </main>
       <SiteFooter config={config} />
     </>

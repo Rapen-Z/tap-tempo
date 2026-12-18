@@ -62,7 +62,7 @@ export function FaqList({ items, t }: { items: readonly FaqEntry[]; t: UiStrings
 function TableBlock({ table, t }: { table: NonNullable<Section["table"]>; t: UiStrings }) {
   const source = table.rows.find((row) => row.sourceUrl)?.sourceUrl;
   return (
-    <figure className="ss-table-figure">
+    <figure className="ss-table-fig">
       <div className="ss-table-wrap">
         <table className="ss-table">
           <thead>
@@ -158,11 +158,14 @@ export default function PageBody({
   content,
   t,
   toolAnchor,
+  media,
   sectionAnchors,
 }: {
   content: PageContent;
   t: UiStrings;
   toolAnchor?: string;
+  /** Code-drawn diagrams or artwork per section id, rendered after the section's items. */
+  media?: Readonly<Record<string, ReactNode>>;
   /** Extra in-page anchor ids rendered at the top of the matching section. */
   sectionAnchors?: Readonly<Record<string, readonly string[]>>;
 }) {
@@ -200,6 +203,7 @@ export default function PageBody({
                 ))}
               </ul>
             ) : null}
+            {media?.[section.id] ? <figure className="ss-media">{media[section.id]}</figure> : null}
             {section.table ? <TableBlock table={section.table} t={t} /> : null}
           </section>
         );
