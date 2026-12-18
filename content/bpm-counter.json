@@ -15,7 +15,7 @@
     {
       "id": "mis-tap-filter",
       "title": "Mis-taps: how one stray tap gets excluded",
-      "body": "Every tap you make becomes an interval — the time since your previous tap. A clumsy double-tap or a beat you missed produces one wildly long or short interval among the good ones. If the counter took a plain average, that one bad interval would drag the result off by several BPM. Instead it takes the median: it sorts the most recent 16 intervals and reads the middle one. An outlier always lands at one end of that sorted list, so a stray tap never becomes the answer — the readout simply keeps reporting the tempo of your even taps. This is why a tap that lands while you sneeze, or a finger that slips twice in one second, costs you nothing here.",
+      "body": "Every tap you make becomes an interval — the time since your previous tap. A clumsy double-tap or a beat you missed produces one wildly long or short interval among the good ones. If the counter took a plain average, that one bad interval would drag the result off by several BPM. Instead it takes the [median](https://en.wikipedia.org/wiki/Median): it sorts the most recent 16 intervals and reads the middle one. An outlier always lands at one end of that sorted list, so a stray tap never becomes the answer — the readout simply keeps reporting the tempo of your even taps. This is why a tap that lands while you sneeze, or a finger that slips twice in one second, costs you nothing here.",
       "items": [
         {
           "title": "An average would smear a mistake across the result",
@@ -45,7 +45,7 @@
     {
       "id": "tap-while-listening",
       "title": "How to tap along with a song, correctly",
-      "body": "The reading is only as good as the taps behind it, so give the counter a pulse worth measuring. Play the track and tap once with every main beat — the one you would nod your head to, usually carried by the kick or the snare, not by a hi-hat subdivision. Tap at a steady volume and from one finger or one key: the spacebar suits a whole song better than a mouse click does, because it keeps your hand in one place. Count through the quiet parts instead of stopping, and if you lose the pulse mid-track, press reset and start the count again rather than tapping your way back in. Between songs, reset first — a reading that opens with intervals from the previous track starts life wrong.",
+      "body": "The reading is only as good as the taps behind it, so give the counter a pulse worth measuring. Play the track and tap once with every main [beat](https://en.wikipedia.org/wiki/Tempo) — the one you would nod your head to, usually carried by the kick or the snare, not by a hi-hat subdivision. Tap at a steady volume and from one finger or one key: the spacebar suits a whole song better than a mouse click does, because it keeps your hand in one place. Count through the quiet parts instead of stopping, and if you lose the pulse mid-track, press reset and start the count again rather than tapping your way back in. Between songs, reset first — a reading that opens with intervals from the previous track starts life wrong.",
       "items": [
         {
           "title": "Follow the drums, not the melody",
