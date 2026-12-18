@@ -29,6 +29,12 @@ export default function HowToFindBpmPage() {
         <section className="ss-hero ss-hero-sub ss-container">
           <h1>{content.h1}</h1>
           <p className="ss-hero-lede"><InlineText text={content.heroText} /></p>
+          {content.dateModified ? (
+            <p className="ss-note-dim">
+              {t.lastUpdated}{" "}
+              <time dateTime={content.dateModified}>{content.dateModified}</time>
+            </p>
+          ) : null}
         </section>
         <PageBody content={content} t={t} sectionAnchors={sectionAnchors} />
       </main>
