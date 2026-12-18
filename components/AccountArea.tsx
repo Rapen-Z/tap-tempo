@@ -195,6 +195,15 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", escape); };
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
+  const [restoring, setRestoring] = useState(false);
+  const restore = useCallback(() => {
+    if (restoring) return;
+    setRestoring(true);
+    fetch("/api/pay/restore", { method: "POST", headers: { "X-Requested-With": "fetch" } })
+      .then(() => refreshAccount())
+      .catch(() => {})
+      .finally(() => setRestoring(false));
+  }, [restoring]);
 
   if (account.status !== "signed-in") {
     // Free-first launch: while sign-in is not connected the area renders
