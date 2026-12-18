@@ -17,6 +17,7 @@ _(none yet)_
 - 2026-12-16 · 站点域名改为不带连字符的 taptempo.me（平台已记录为 $SHIPSITE_SITE_DOMAIN，RDAP 确认未注册）；放弃 tap-tempo.org；taptempo.org/.com/.app 均已被注册，备选 taptempo.co、taptempo.tools、taptempo.site。 — why: Owner 2026-12 域名要求：不要带连字符的域名（orq_r13lnuwafi 换不带连字符的域名）；RDAP 查询证实 taptempo.me 可注册且为关键词精确匹配。 (from run_008d11c9-bb4)
 
 ## Open issues
+- 2026-12-18 · QA keeps finding: commerce:google-sign-in: the Google sign-in control is on the page but never visible to a visitor — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_242c6006-007-infra-qa)
 - 2026-12-18 · Open owner ask (check_site_setup S1): owner has not added PAYMENT_TEST_MERCHANT_ID / PAYMENT_TEST_PRIVATE_KEY to the preview Worker; site stays free-first (no checkout control) until they do — nothing for a code run to f (from run_aa532210-e74)
 
 ## Lessons
