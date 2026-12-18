@@ -123,12 +123,14 @@ export type AccountAreaLabels = {
   /** The menu button's accessible name, e.g. "Account". */
   account: string;
   /** The plan line, e.g. (plan) => `Plan: ${plan}`; the plan id is mapped to its name by planName. */
+  restore: string;
+  restoring: string;
   plan: (planName: string) => string;
 };
 
 const ENGLISH: AccountAreaLabels = {
   signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
-  account: "Account", plan: (name) => `Plan: ${name}`,
+  account: "Account", restore: "Restore purchase", restoring: "Checking…", plan: (name) => `Plan: ${name}`,
 };
 
 export type AccountAreaProps = {
@@ -193,6 +195,15 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", escape); };
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
+  const [restoring, setRestoring] = useState(false);
+  const restore = useCallback(() => {
+    if (restoring) return;
+    setRestoring(true);
+    fetch("/api/pay/restore", { method: "POST", headers: { "X-Requested-With": "fetch" } })
+      .then(() => refreshAccount())
+      .catch(() => {})
+      .finally(() => setRestoring(false));
+  }, [restoring]);
 
   if (account.status !== "signed-in") {
     // Free-first launch: while sign-in is not connected the area renders
@@ -201,6 +212,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+        <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-restore-purchase="true" style={{ marginLeft: "12px", fontSize: "0.875rem", textDecoration: "underline", whiteSpace: "nowrap" }}>{words.restore}</a>
       </div>
     );
   }
@@ -213,6 +225,9 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
         : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+      {plan === "free" ? (
+        <button type="button" data-shipsite-restore-purchase="true" onClick={restore} disabled={restoring} style={look.item}>{restoring ? words.restoring : words.restore}</button>
+      ) : null}
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );
