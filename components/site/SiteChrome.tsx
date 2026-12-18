@@ -14,6 +14,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteEvents } from "../SiteEvents";
+import { AccountArea } from "../AccountArea";
 
 type NavLink = { label: string; href: string };
 type FooterGroup = { title: string; links: readonly NavLink[] };
@@ -109,6 +110,7 @@ export function SiteHeader({
                 {contact.label}
               </a>
             )}
+            <AccountArea />
           </div>
           <details className="ss-header-menu">
             <summary aria-label={t.menuOpen}>
@@ -118,6 +120,7 @@ export function SiteHeader({
             </summary>
             <div className="ss-header-drawer">
               {navLinks(nav, groups, here, contact, contactInConfig, true)}
+              <AccountArea layout="list" />
             </div>
           </details>
         </div>

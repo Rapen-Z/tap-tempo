@@ -103,7 +103,7 @@ export const en = {
   planFreePrice: "$0",
   planOnceNote: "Paid once · No subscription — nothing to cancel.",
   usageProof: "Real use: {count} tap readings completed here in the last 7 days.",
-  planComingSoon: "Pro Pass is coming soon — sign-in and checkout are not switched on yet, so nothing is for sale today. Every tool on this site stays free.",
+  planBuy: "Get the Pro Pass",
 
   // Contact form
   formEmail: "Your email",
