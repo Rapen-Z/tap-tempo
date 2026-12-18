@@ -14,6 +14,7 @@ import TapTempoPad from "./TapTempoPad";
 import DelayCalculator from "./DelayCalculator";
 import TempoLibrary from "./TempoLibrary";
 import PageBody, { InlineText } from "./PageBody";
+import { FlowDiagram, MedianDiagram, PulseDiagram } from "./page-figures";
 
 export default function HomePage() {
   const t = uiStringsFor(config.language);
@@ -41,7 +42,37 @@ export default function HomePage() {
         </section>
         <DelayCalculator t={t} />
         <TempoLibrary t={t} />
-        <PageBody content={content} t={t} toolAnchor="tool" />
+        <PageBody
+          content={content}
+          t={t}
+          toolAnchor="tool"
+          media={{
+            "how-it-works": (
+              <div className="ss-media-panel">
+                <FlowDiagram />
+              </div>
+            ),
+            accuracy: (
+              <div className="ss-media-panel">
+                <MedianDiagram />
+              </div>
+            ),
+            "reading-bpm": (
+              <div className="ss-media-panel">
+                <PulseDiagram />
+              </div>
+            ),
+            "why-tap-tempo": (
+              <img
+                src="/images/beat-rings.png"
+                alt="Concentric amber rings on a spruce ground — the tap pad's ripple motif drawn large"
+                width={1200}
+                height={640}
+                loading="lazy"
+              />
+            ),
+          }}
+        />
       </main>
       <SiteFooter config={config} />
     </>

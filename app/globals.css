@@ -27,6 +27,9 @@
   --font-heading: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --ss-error: #ffb09e;
+  /* One reading measure for text, one for headings, so every block shares an edge. */
+  --measure: 40rem;
+  --measure-heading: 44rem;
 }
 
 html {
@@ -273,11 +276,12 @@ details.ss-header-menu[open] .ss-header-drawer { display: flex; }
 .ss-section { padding-block: 1.9rem; }
 .ss-section > .ss-container,
 .ss-cols { grid-column: feature; }
-.ss-section h2 { font-size: clamp(1.6rem, 2.9vw, 2rem); font-weight: 750; margin-bottom: 0.85rem; }
+.ss-section h2 { font-size: clamp(1.6rem, 2.9vw, 2rem); font-weight: 750; margin-bottom: 0.85rem; max-inline-size: 34ch; }
 .ss-section h3 { font-size: 1.0625rem; margin: 0 0 0.35rem; }
 
 .ss-prose, .ss-section-lede, .ss-hero-sub :where(p) { color: var(--text-dim); max-inline-size: 54ch; }
 .ss-hero-sub :where(p) { margin: 0; }
+.ss-hero-intro p + p, .ss-hero-sub p + p { margin-top: 1rem; }
 .ss-prose p { margin: 0 0 0.8rem; }
 .ss-prose > :last-child { margin-bottom: 0; }
 .ss-prose a { text-underline-offset: 3px; }
@@ -287,12 +291,32 @@ details.ss-header-menu[open] .ss-header-drawer { display: flex; }
 .ss-step p, .ss-item p { margin: 0; }
 .ss-items { display: grid; gap: 1.15rem; align-content: start; }
 .ss-item {
+  max-inline-size: 54ch;
   background: var(--surface-alt);
   border-radius: var(--radius);
   padding: 1rem 1.15rem;
 }
 .ss-item h3 { margin-bottom: 0.3rem; }
 .ss-item p { color: var(--text-dim); font-size: 0.9688rem; max-inline-size: 54ch; }
+
+/* Section media: diagrams drawn in code and the section artwork. */
+.ss-media { margin: 1.5rem 0 0; }
+.ss-media > img {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 44rem;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.ss-media-panel {
+  max-inline-size: 62rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.ss-media-panel > svg { display: block; inline-size: 100%; height: auto; }
 
 ol.ss-steps, ul.ss-points { display: contents; }
 
@@ -647,7 +671,7 @@ details.ss-tool-more[open] .ss-fields { padding-top: 0.55rem; }
 
 /* ---------- FAQ ---------- */
 
-.ss-faq { display: grid; gap: 0.55rem; max-inline-size: 72ch; margin-top: 0.4rem; }
+.ss-faq { display: grid; gap: 0.55rem; max-inline-size: 54ch; margin-top: 0.4rem; }
 details.ss-faq-item { background: var(--surface-alt); border-radius: var(--radius); }
 details.ss-faq-item summary {
   cursor: pointer;
@@ -764,4 +788,4 @@ details.ss-faq-item summary:focus-visible { outline: 2px solid var(--accent); ou
 .ss-plan-soon { font-weight: 600; color: var(--ss-ink, #ecefe6); }
 .ss-limit-note { margin: 0.9rem 0 0; padding: 0.8rem 1rem; border-radius: 12px; background: var(--ss-surface, #193630); display: grid; gap: 0.3rem; }
 .ss-note-strong { margin: 0; font-weight: 600; color: var(--ss-ink, #ecefe6); }
-.ss-note-dim { margin: 0; font-size: 0.92rem; color: var(--ss-ink-dim, #b9c7be); }
+.ss-note-dim { margin: 0; font-size: 0.92rem; max-inline-size: var(--measure); color: var(--ss-ink-dim, #b9c7be); }
