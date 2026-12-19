@@ -2,8 +2,8 @@
   "title": "Tap Tempo — Free Online BPM Tapper, No Ads or Sign-Up",
   "description": "Tap out the beat to find any song's BPM in seconds. Free tap tempo tool: no ads, no sign-up, nothing leaves your browser. Check the number with a built-in metronome.",
   "h1": "Tap Tempo",
-  "dateModified": "2026-12-16",
-  "heroText": "Tap in time with the beat and the BPM appears in seconds — stable from the fourth tap, filtered against stray taps, and shown with a live stability readout. It's free, there are no ads and no sign-up, and nothing you tap ever leaves your browser. When you have the number, check it against the built-in metronome before you take it to a rehearsal or a set.",
+  "dateModified": "2026-12-19",
+  "heroText": "Tap out a BPM on this page, check it against the built-in metronome, and use the delay and reverb table to compute the note times at that tempo. The reading is stable from the fourth tap and filtered against stray taps — free, no ads, no sign-up, and nothing you tap leaves your browser.",
   "ctas": [
     {
       "label": "Play the click",
@@ -13,89 +13,62 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Four taps take you from a song to a number you can rehearse, mix or transcribe against; the [guide to finding a song's BPM](/how-to-find-the-bpm-of-a-song/) walks the full method, including counting beats for 15 seconds.",
+      "id": "how-to-tap",
+      "title": "How to tap: three steps to a steady BPM",
+      "body": "This online metronome tap tempo page takes your taps as they land — no file to upload, nothing to install — so it is the quickest way to find the BPM of a song by tapping. Play the track, find the pulse you would nod your head to, and tap once with every one of those beats; the reading locks by the fourth tap. The full method, including counting beats for 15 seconds, lives in the [guide to finding a song's BPM](/how-to-find-the-bpm-of-a-song/).",
       "steps": [
         {
           "title": "Play the song",
-          "body": "Put on the track and find the steady pulse your foot would tap — most pop, rock and dance music sits between 70 and 180 BPM."
+          "body": "Find the steady pulse the kick or snare carries — the beat your foot would tap."
         },
         {
           "title": "Tap along",
-          "body": "Tap the pad in time with that pulse; keyboard, mouse and touch all record identically."
+          "body": "One tap per beat: the pad, the Space bar, the mouse or your thumb on the screen all record identically."
         },
         {
-          "title": "Read the BPM",
-          "body": "The number locks in by the fourth tap and keeps refining, so a slightly uneven hand still lands on the track's real tempo."
-        },
-        {
-          "title": "Verify with the metronome",
-          "body": "One tap sends the measured BPM to the built-in metronome, which plays a click at that speed so you can hear in two bars whether it sits on the song's pulse."
+          "title": "Read, then check",
+          "body": "The number locks by the fourth tap; one tap more sends it to the built-in metronome to hear whether it sits on the pulse."
         }
-      ]
-    },
-    {
-      "id": "accuracy",
-      "title": "How the number stays honest",
-      "body": "A tap tempo is only as good as its filter. This one records each tap with the browser's high-precision clock and keeps a rolling median of the last 16 intervals, so one early or late tap moves the readout barely at all.",
+      ],
       "items": [
         {
           "title": "Stray taps are filtered, not averaged in",
-          "body": "An average alone drags the number toward every mistake you make. The median of your recent intervals drops outliers instead, which is why the readout holds steady through a fumbled tap."
+          "body": "This page takes the median of your recent intervals, so one fumbled tap barely moves the number — that is what the stability readout beside the pad reports."
         },
         {
-          "title": "You can see stability, not just a number",
-          "body": "A live readout shows how settled your tapping is, so you know whether the figure on screen is a measurement or a guess."
-        },
-        {
-          "title": "What it cannot fix",
-          "body": "If your taps drift off the beat — doubling or halving the pulse without noticing — no filter can save the result. Tap whole beats, and if the number is exactly half or double what the song feels like, you have found the pulse at double time or half time; either number is correct, just pick the one you want to work in."
+          "title": "Slowing on purpose still reads",
+          "body": "Because only recent intervals count, a genuine tempo change in the track shows up within a few beats, while one-off slips never register."
         }
       ]
     },
     {
-      "id": "reading-bpm",
-      "title": "Reading the number",
-      "body": "BPM stands for beats per minute: how many steady beats the song counts out in one minute. A ballad near 70 and a drum-and-bass record near 174 are both 60-second songs — the number simply says how fast the underlying pulse runs.",
-      "items": [
-        {
-          "title": "Why DJs quote it",
-          "body": "Beatmatching two records means aligning their pulses, so the BPM figure is the first thing a DJ checks before a transition. A small gap can be ridden out; a large one means the tempo itself has to move."
-        },
-        {
-          "title": "Half time or double time?",
-          "body": "When your reading could be either feel, the guide's [half or double time](/how-to-find-the-bpm-of-a-song/#half-or-double) section settles which number to use."
-        },
-        {
-          "title": "Tap tempo online vs in your software",
-          "body": "Your DAW has a tap tempo button too, but reaching it means opening a project. A tap tempo online tool answers the question in the moment — hear a song, tap it out, move on — which is why this page is the whole product."
-        }
-      ]
+      "id": "half-or-double",
+      "title": "Half time or double time: one line to the guide",
+      "body": "Tap the beats you feel and a track reads 130; tap every second beat and it reads 65 — both numbers are correct, and which one to keep is a level question, not a tapping one. The guide's [half time or double time](/how-to-find-the-bpm-of-a-song/#half-or-double) section settles it with the head-nod test and the genre range check."
     },
     {
-      "id": "why-tap-tempo",
-      "title": "Why this one",
-      "body": "Most tempo tools you land on are wrapped in ads or ask something of you first. This page was built the other way around: the tool is the page.",
+      "id": "genre-tempo",
+      "title": "Genre tempo: where your number usually sits",
+      "body": "A tempo reads differently by style — house lives near 120–128, drum & bass near 160–180 — so one glance at the [BPM by genre](/bpm-reference/) reference tells you whether the number you tapped is at the level you counted. The ranges are habits, not rules; use them to catch a half-speed or double-speed miscount, not to police a reading that sits just outside a band."
+    },
+    {
+      "id": "page-vs-software",
+      "title": "This page vs the tap tempo inside your software",
+      "body": "Your DAW has a tap tempo button too, but reaching it means opening a project first. An online metronome tap tempo answers in the moment: hear a song, tap it out, hear it straight back on the built-in metronome — and the delay and reverb table below turns the same number into the note times you programme next, with no app to open and no upload along the way. The free tool covers all of that; [Pro Pass](/pricing/) adds the saved tempo library and practice setlists below for players who come back to the same songs every week.",
       "items": [
         {
           "title": "No ads, no sign-up, no upload",
-          "body": "The tap pad sits above this text, works before you touch anything else, and every tap is processed on your own device."
-        },
-        {
-          "title": "The competition charges you attention",
-          "body": "Tap BPM tools in this category run ad-supported: [Beats Per Minute Online](https://www.beatsperminuteonline.com/) sells a $1 Premium Pass mainly to remove its own ads (read 2026-12-14), and [TapTempoTools](https://taptempotools.com/) packs its page with extras around the tool (read 2026-12-14). This site skips both — the paid [Pro Pass](/pricing/) adds practice features, not fewer distractions."
+          "body": "The taps are timed on your own device and the click is synthesised locally, so the answer is as fast as your finger and never leaves the browser."
         },
         {
           "title": "Built for the number, not the novelty",
-          "body": "A high-precision clock, a median filter and an audible metronome check are what make a tempo reading worth taking to rehearsal. That is the entire feature list, on purpose."
+          "body": "One pad, one readout, one metronome check — the page is the tool, and everything on it serves the tempo you tapped."
         }
       ]
     },
     {
       "id": "faq",
-      "title": "Questions",
-      "body": "The questions people ask after they have their number. If yours is not here, the contact page is one click away."
+      "title": "Questions"
     }
   ],
   "faq": [

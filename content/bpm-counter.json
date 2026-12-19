@@ -2,8 +2,8 @@
   "title": "BPM Counter — Count Beats Per Minute by Tapping",
   "description": "Count a song's BPM by tapping: why the fourth tap stabilises, how the median filter drops mis-taps, half/double tempo, and trying the result on a metronome.",
   "h1": "BPM Counter",
-  "dateModified": "2026-12-17",
-  "heroText": "The page is the tool: this bpm counter takes your taps as they land, filters the mis-taps out and hands you a stable BPM reading. Any key, the mouse or your finger works, and every calculation runs on your own device — no sign-up, no upload, no ads in the way.",
+  "dateModified": "2026-12-19",
+  "heroText": "The page is the tool: tap here and this BPM counter reads a stable tempo by the fourth tap, with mis-taps filtered by the median rather than averaged in. Press the pad's play control and the click sounds at that tempo to check by ear. Any key, the mouse or your finger works, and every calculation runs on your own device — no sign-up, no upload, no ads in the way.",
   "ctas": [
     {
       "label": "Tap here or press Space",
@@ -13,9 +13,24 @@
   ],
   "sections": [
     {
-      "id": "mis-tap-filter",
-      "title": "Mis-taps: how one stray tap gets excluded",
-      "body": "Every tap you make becomes an interval — the time since your previous tap. A clumsy double-tap or a beat you missed produces one wildly long or short interval among the good ones. If the counter took a plain average, that one bad interval would drag the result off by several BPM. Instead it takes the [median](https://en.wikipedia.org/wiki/Median): it sorts the most recent 16 intervals and reads the middle one. An outlier always lands at one end of that sorted list, so a stray tap never becomes the answer — the readout simply keeps reporting the tempo of your even taps. This is why a tap that lands while you sneeze, or a finger that slips twice in one second, costs you nothing here.",
+      "id": "tap-accurately",
+      "title": "How to tap accurately: follow the drums, not the melody",
+      "body": "A bpm calculator for songs has only one input: your taps, so the reading is only as good as the pulse you feed it. Play the track and tap once with every main [beat](https://en.wikipedia.org/wiki/Tempo) — the one you would nod your head to, usually carried by the kick or the snare rather than a hi-hat subdivision. Tap at a steady volume from one finger or one key: the spacebar suits a whole song better than a mouse click, because it keeps your hand in one place. Count through the quiet parts instead of stopping, and if you lose the pulse mid-track, press reset rather than tapping your way back in. Between songs, reset first — a count that opens with intervals from the previous track starts life wrong. The broader method — what to do with the number, counting beats for 15 seconds, the metronome confirmation — is the site's [guide to finding a song's BPM](/how-to-find-the-bpm-of-a-song/).",
+      "items": [
+        {
+          "title": "Follow the drums, not the melody",
+          "body": "Melodies syncopate; the drum kit's main pulse does not. When in doubt, tap the beat the kick drum plays."
+        },
+        {
+          "title": "Restart beats repair",
+          "body": "Four clean taps beat forty taps with three wobbles in the middle, because the readout carries your recent intervals forward."
+        }
+      ]
+    },
+    {
+      "id": "median-filter",
+      "title": "How mis-taps are excluded: the median filter",
+      "body": "Every tap this bpm calculator button takes becomes an interval — the time since your previous tap. A clumsy double-tap or a beat you missed produces one wildly long or short interval among the good ones, and a plain average would let that one bad interval drag the whole result off by several BPM. So the counter takes the [median](https://en.wikipedia.org/wiki/Median) instead: it sorts the most recent 16 intervals and reads the middle one. An outlier always lands at one end of that sorted list, so a stray tap never becomes the answer — the readout simply keeps reporting the tempo of your even taps. That is why a tap that lands while you sneeze, or a finger that slips twice in one second, costs a bpm counter tap nothing here.",
       "items": [
         {
           "title": "An average would smear a mistake across the result",
@@ -28,45 +43,54 @@
       ]
     },
     {
-      "id": "trust-settled",
-      "title": "When you can trust the reading: take it once it settles",
-      "body": "This bpm counter has only one thing to work from: the moments you tap. Your first tap just starts the clock — there is no interval to measure yet. The second and third taps produce the first intervals, but the counter cannot yet tell a steady beat from a coincidence, so it treats them as provisional and keeps the readout moving. By the fourth tap in even time it has enough consecutive intervals to commit: the number locks, and from there it only nudges as later taps confirm what you already laid down. So the rule for trusting a reading is simple: keep tapping through at least four even beats, then read the number once it has stopped jumping — and if it never settles, restart rather than rounding off a wobble.",
+      "id": "fourth-beat",
+      "title": "Why the reading locks on the fourth tap",
+      "body": "Your first tap just starts the clock — there is no interval to measure yet. The second and third taps produce the first intervals, but two intervals cannot yet tell a steady beat from a coincidence, so the counter treats them as provisional and keeps the readout moving. By the fourth tap in even time it has enough consecutive intervals to commit: the number locks, and from there it only nudges as later taps confirm the pulse you already laid down. That is design, not a quirk — three intervals are the first honest test of whether you are hitting a beat at all, and everything after the fourth tap refines the answer rather than redefining it.",
       "items": [
         {
           "title": "The first taps are groundwork",
-          "body": "Tap one starts the timing; taps two and three supply the first intervals and let the counter see whether you are hitting an even pulse."
+          "body": "Tap one starts the timing; taps two and three supply the intervals that let the counter see whether you are hitting an even pulse."
         },
         {
           "title": "After the fourth tap it only nudges",
-          "body": "Once the beat is established, each new tap makes a small correction instead of a jump. If the number is still wandering, you are tapping off the pulse — restart and follow the kick or the snare."
+          "body": "Once the beat is established, each new tap makes a small correction instead of a jump, which is why the locked number is worth writing down."
         }
       ]
     },
     {
-      "id": "tap-while-listening",
-      "title": "How to tap along with a song, correctly",
-      "body": "The reading is only as good as the taps behind it, so give the counter a pulse worth measuring. Play the track and tap once with every main [beat](https://en.wikipedia.org/wiki/Tempo) — the one you would nod your head to, usually carried by the kick or the snare, not by a hi-hat subdivision. Tap at a steady volume and from one finger or one key: the spacebar suits a whole song better than a mouse click does, because it keeps your hand in one place. Count through the quiet parts instead of stopping, and if you lose the pulse mid-track, press reset and start the count again rather than tapping your way back in. Between songs, reset first — a reading that opens with intervals from the previous track starts life wrong.",
+      "id": "when-trusted",
+      "title": "When you can trust the count: take it once it settles",
+      "body": "A bpm calculator by tapping earns its trust one way: keep tapping through at least four even beats, then read the number once it has stopped jumping. A reading that still wanders after six or eight taps is telling you something — you are tapping off the pulse, or the track's beat is not where you think it is. Restart and follow the kick rather than rounding off a wobble; a number you had to squint at is a number you will end up measuring twice. Once it settles, write it down as it stands — the readout rounds to the nearest whole BPM, the numbers a DJ deck, a DAW and a practice metronome all take without fuss, so 96.4 arrives as 96.",
       "items": [
         {
-          "title": "Follow the drums, not the melody",
-          "body": "Melodies syncopate; the drum kit's main pulse does not. When in doubt, tap the beat the kick drum plays."
+          "title": "A wandering readout is a message",
+          "body": "Six taps with no settle means the input, not the maths: restart, find the kick or the snare, and tap the beat it plays."
         },
         {
-          "title": "Restart beats repair",
-          "body": "Four clean taps produce a better number than forty taps with three wobbles in the middle, because the readout carries the recent intervals forward."
+          "title": "Whole numbers, ready to use",
+          "body": "The rounded result drops straight into a DAW project, a DJ deck or a practice click without a second edit."
         }
       ]
     },
     {
-      "id": "double-half",
-      "title": "Rounding, and the half-speed or double-speed handoff",
-      "body": "The readout rounds to the nearest whole BPM — the whole numbers a DJ deck, a DAW and a practice metronome all take without fuss — so 96.4 arrives as 96 and you can write the number down as it stands. The one judgement the counter leaves to you is the level you counted at: tap the beats you feel and a track reads 130, tap every second beat and the same track reads 65, and neither number is wrong. Which reading to keep — and when rounding a half-speed count loses meaning — is settled step by step in the guide's [half time or double time](/how-to-find-the-bpm-of-a-song/#half-or-double) section. Once the number is settled, take it to the [tap tempo metronome](/metronome/) and hear it back against the recording.",
+      "id": "half-or-double",
+      "title": "Half time or double time: the handoff guide settles it",
+      "body": "Tap the beats you feel and a track reads 130; tap every second beat and the same track reads 65, and neither number is wrong — the difference is the level you counted at, not the accuracy of the count. Which reading to keep, and when rounding a half-speed count loses meaning, is settled step by step in the guide's [half time or double time](/how-to-find-the-bpm-of-a-song/#half-or-double) section — head-nod test, genre range check and metronome confirmation in one place."
+    },
+    {
+      "id": "listen-back",
+      "title": "Listen it back: hand the count to the metronome",
+      "body": "A number you have not heard is a number you half-trust. Once the reading settles, press the pad's play control and the click sounds at that tempo — two bars against the recording tell you whether it sits on the pulse or fights it. For a fuller check, take the count to the [tap tempo metronome](/metronome/), where the meter and subdivisions are open: hear the bar accents against the track, and if the click drifts ahead of or behind after a few bars, come back and re-tap in the middle of the song, where the pulse is clearest.",
       "items": [
         {
-          "title": "Handoff: settle half or double with the guide",
-          "body": "The guide on [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/) keeps the full half-versus-double method — the head-nod test, the genre range check and the metronome confirmation — in one place."
+          "title": "Two bars are enough",
+          "body": "If the click and the recording part ways within two bars, the tempo is off; if they stay locked for eight, you can build on the number."
         }
       ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions"
     }
   ],
   "faq": [

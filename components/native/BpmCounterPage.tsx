@@ -10,6 +10,7 @@ import type { PageContent } from "../../lib/content";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import TapTempoPad from "./TapTempoPad";
 import PageBody, { InlineText } from "./PageBody";
+import { MedianDiagram } from "./page-figures";
 
 export default function BpmCounterPage() {
   const t = uiStringsFor(config.language);
@@ -29,7 +30,18 @@ export default function BpmCounterPage() {
             </p>
           ) : null}
         </section>
-        <PageBody content={content} t={t} toolAnchor="tool" />
+        <PageBody
+          content={content}
+          t={t}
+          toolAnchor="tool"
+          media={{
+            "median-filter": (
+              <div className="ss-media-panel">
+                <MedianDiagram />
+              </div>
+            ),
+          }}
+        />
       </main>
       <SiteFooter config={config} />
     </>

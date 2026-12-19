@@ -160,6 +160,7 @@ export default function PageBody({
   toolAnchor,
   media,
   sectionAnchors,
+  closing = true,
 }: {
   content: PageContent;
   t: UiStrings;
@@ -168,6 +169,8 @@ export default function PageBody({
   media?: Readonly<Record<string, ReactNode>>;
   /** Extra in-page anchor ids rendered at the top of the matching section. */
   sectionAnchors?: Readonly<Record<string, readonly string[]>>;
+  /** Render the closing band; off when a page splits its sections across calls. */
+  closing?: boolean;
 }) {
   return (
     <>
@@ -208,7 +211,9 @@ export default function PageBody({
           </section>
         );
       })}
-      <Closing title={t.closingTitle} ctas={content.ctas ?? []} toolAnchor={toolAnchor} />
+      {closing ? (
+        <Closing title={t.closingTitle} ctas={content.ctas ?? []} toolAnchor={toolAnchor} />
+      ) : null}
     </>
   );
 }
