@@ -3,7 +3,7 @@
   "description": "Count a song's BPM by tapping: why the fourth tap stabilises, how the median filter drops mis-taps, half/double tempo, and trying the result on a metronome.",
   "h1": "BPM Counter",
   "dateModified": "2026-12-19",
-  "heroText": "The page is the tool: tap here and this BPM counter reads a stable tempo by the fourth tap, with mis-taps filtered by the median rather than averaged in. Press the pad's play control and the click sounds at that tempo to check by ear. Any key, the mouse or your finger works, and every calculation runs on your own device — no sign-up, no upload, no ads in the way.",
+  "heroText": "The page is the tool: tap here and this BPM counter reads a stable tempo by the fourth tap, with mis-taps filtered by the median rather than averaged in. Any key, the mouse or your finger works, and every calculation runs on your own device — no sign-up, no upload, no ads in the way.",
   "ctas": [
     {
       "label": "Tap here or press Space",
