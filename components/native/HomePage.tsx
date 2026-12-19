@@ -14,11 +14,19 @@ import TapTempoPad from "./TapTempoPad";
 import DelayCalculator from "./DelayCalculator";
 import TempoLibrary from "./TempoLibrary";
 import PageBody, { InlineText } from "./PageBody";
-import { FlowDiagram, MedianDiagram, PulseDiagram } from "./page-figures";
+import { MedianDiagram } from "./page-figures";
 
 export default function HomePage() {
   const t = uiStringsFor(config.language);
   const content = home as PageContent;
+  const leadContent: PageContent = {
+    ...content,
+    sections: content.sections.filter((s) => s.id !== "faq"),
+  };
+  const faqContent: PageContent = {
+    ...content,
+    sections: content.sections.filter((s) => s.id === "faq"),
+  };
   return (
     <>
       <SiteHeader config={config} path="/" />
@@ -40,39 +48,22 @@ export default function HomePage() {
             ) : null}
           </div>
         </section>
-        <DelayCalculator t={t} />
-        <TempoLibrary t={t} />
         <PageBody
-          content={content}
+          content={leadContent}
           t={t}
           toolAnchor="tool"
+          closing={false}
           media={{
-            "how-it-works": (
-              <div className="ss-media-panel">
-                <FlowDiagram />
-              </div>
-            ),
-            accuracy: (
+            "how-to-tap": (
               <div className="ss-media-panel">
                 <MedianDiagram />
               </div>
             ),
-            "reading-bpm": (
-              <div className="ss-media-panel">
-                <PulseDiagram />
-              </div>
-            ),
-            "why-tap-tempo": (
-              <img
-                src="/images/beat-rings.png"
-                alt="Concentric amber rings on a spruce ground — the tap pad's ripple motif drawn large"
-                width={1200}
-                height={640}
-                loading="lazy"
-              />
-            ),
           }}
         />
+        <DelayCalculator t={t} />
+        <TempoLibrary t={t} />
+        <PageBody content={faqContent} t={t} toolAnchor="tool" />
       </main>
       <SiteFooter config={config} />
     </>

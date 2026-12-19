@@ -36,12 +36,12 @@ export default function MetronomePage() {
           t={t}
           toolAnchor="tool"
           media={{
-            "why-tap-first": (
+            "tap-then-practise": (
               <div className="ss-media-panel">
                 <GuessVsTapDiagram />
               </div>
             ),
-            "bpm-reference-handoff": (
+            "genre-handoff": (
               <div className="ss-media-panel">
                 <GenreBandDiagram />
               </div>
