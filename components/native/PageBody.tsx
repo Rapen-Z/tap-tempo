@@ -46,8 +46,10 @@ export function InlineText({ text }: { text: string }) {
 export function FaqList({ items, t }: { items: readonly FaqEntry[]; t: UiStrings }) {
   return (
     <div className="ss-faq">
+      {/* open by default: every approved answer is visible text on load (and
+          machine-readable); the visitor can still collapse any item */}
       {items.map((item) => (
-        <details key={item.question} className="ss-faq-item">
+        <details key={item.question} className="ss-faq-item" open>
           <summary>{item.question}</summary>
           <div className="ss-faq-answer">
             <InlineText text={item.answer} />
@@ -175,7 +177,9 @@ export default function PageBody({
   return (
     <>
       {content.sections.map((section) => {
-        const items = section.steps ?? section.items ?? [];
+        // A section may carry both steps (the ordered how-to) and items (the
+        // notes under it): approved copy renders both, never one instead of the other.
+        const items = [...(section.steps ?? []), ...(section.items ?? [])];
         if (section.id === "faq") {
           return (
             <section className="ss-section ss-container" id="faq" key={section.id}>

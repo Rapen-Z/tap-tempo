@@ -100,6 +100,13 @@ export function sessionCookie(token) {
   return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}`;
 }
 
+// A readable hint that a session exists, so the page kit can render the
+// signed-in header before GET /api/auth/me answers. No HttpOnly: the page
+// reads it. Never trust it server-side — /api/auth/me is the truth.
+export function sessionHintCookie() {
+  return `shipsite_session_hint=1; Path=/; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}`;
+}
+
 export function buyerCookie(token) {
   return `shipsite_buyer=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}`;
 }
