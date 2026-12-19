@@ -260,6 +260,59 @@
             "item": "https://site.example/how-to-find-the-bpm-of-a-song/"
           }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I have to start at the beginning of the song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Start wherever the beat is steady — usually the verse or chorus, not an intro or a breakdown. Tap or count for your window, and that reading describes the track's tempo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which is more accurate: tapping or counting beats?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Done steadily, both land within a BPM or two of the track's true grid. Counting is independent of your reaction time but easy to miscount on busy tracks; tapping is faster and filters mis-taps for you but depends on an even hand. The best habit is to tap for the number and count once to confirm — the cross-check section above shows both."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many taps are enough before I trust the number?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Four even taps are the minimum — the first tap only starts the clock — and ten steady taps give a reading you can rely on. If the readout is still jumping at ten, the taps are drifting off the pulse; reset and restart on a strong beat rather than averaging a wobble."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I find the BPM of a song stuck in my head?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Tap the pulse you hear internally on the tapper the same way you'd tap along to a recording — the tool measures your taps, not the audio, so a tune you can only hum works fine. As covered above, no audio file is needed at any step of how to find the BPM of a song by tapping."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the song has no steady beat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For rubato or free-tempo passages there is no single BPM to find. Tap one phrase that has an internal pulse and read the result for that phrase only; don't average across sections that move at different speeds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the genre tell me the BPM before I measure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It gives you a range, not a number. House usually sits near 120–128 and drum & bass near 160–180, so the ranges are useful as a sanity check on your reading — enough to catch a half-speed or double-speed miscount, never enough to skip measuring the actual file."
+            }
+          }
+        ]
       }
     ]
   }

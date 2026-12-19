@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-19 · 后续所有网站设计与优化遵循 AgentReady（面向 AI 代理可读）标准：语义 HTML、结构化数据、llms.txt、完整元信息、清晰无障碍交互 — owner's words: "后续用 AgentReady 标准网站设计并优化" — why: 业主指定后续设计优化的长期标准 (from dijiang:turn_e22ff50e0cf146038a6a)
 - 2026-12-15 · Owner 希望收款渠道用 Creem（creem.io）；当前平台收款只接了已验证的 Waffo，需说明限制。 — owner's words: "收款用creem把" — examples, not rules: 收款用creem把 — why: Owner 指定网站收款走 Creem。 (from dijiang:turn_0e287626f66049e1bc0c)
 
 ## Never do

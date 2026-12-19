@@ -238,6 +238,11 @@ export default {
     } else {
       const cacheControl = cacheControlFor(requestUrl.pathname, response.status);
       if (cacheControl) headers.set("Cache-Control", cacheControl);
+      // The AgentReady .md mirrors are static-export files next to the HTML
+      // pages; make sure no asset default masks their type.
+      if (requestUrl.pathname.endsWith(".md") && !(headers.get("Content-Type") ?? "").toLowerCase().includes("text/markdown")) {
+        headers.set("Content-Type", "text/markdown; charset=utf-8");
+      }
     }
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
