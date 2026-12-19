@@ -14,7 +14,7 @@ import TapTempoPad from "./TapTempoPad";
 import DelayCalculator from "./DelayCalculator";
 import TempoLibrary from "./TempoLibrary";
 import PageBody, { InlineText } from "./PageBody";
-import { MedianDiagram } from "./page-figures";
+import { FlowDiagram, MedianDiagram, PulseDiagram } from "./page-figures";
 
 export default function HomePage() {
   const t = uiStringsFor(config.language);
@@ -54,9 +54,19 @@ export default function HomePage() {
           toolAnchor="tool"
           closing={false}
           media={{
-            "how-to-tap": (
+            "how-it-works": (
+              <div className="ss-media-panel">
+                <FlowDiagram />
+              </div>
+            ),
+            "accuracy": (
               <div className="ss-media-panel">
                 <MedianDiagram />
+              </div>
+            ),
+            "reading-bpm": (
+              <div className="ss-media-panel">
+                <PulseDiagram />
               </div>
             ),
           }}

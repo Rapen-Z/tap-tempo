@@ -17,6 +17,7 @@ import {
   sessionOf,
   passOf,
   sessionCookie,
+  sessionHintCookie,
   stateCookie,
   returnCookie,
   clearCookie,
@@ -154,12 +155,12 @@ export async function handleAuthCallback(request, env, url) {
       headers: {
         location: returnTo,
         "cache-control": "no-store",
-        "set-cookie": `${sessionCookie(token)}, ${clearState}, ${clearReturn}`,
+        "set-cookie": `${sessionCookie(token)}, ${sessionHintCookie()}, ${clearState}, ${clearReturn}`,
       },
     });
   }
   return json({ ok: true, return_to: returnTo }, 200, {
-    "set-cookie": `${sessionCookie(token)}, ${clearState}, ${clearReturn}`,
+    "set-cookie": `${sessionCookie(token)}, ${sessionHintCookie()}, ${clearState}, ${clearReturn}`,
   });
 }
 
@@ -195,9 +196,10 @@ export async function handleAuthLogout(request, env, url) {
     } catch { /* the cookie is cleared regardless */ }
   }
   const clearSession = clearCookie("shipsite_session");
+  const clearHint = clearCookie("shipsite_session_hint");
   if (wantsHtml(request)) {
     const returnTo = safeReturnPath(url.searchParams.get("returnTo"), "/");
-    return new Response(null, { status: 303, headers: { location: returnTo, "cache-control": "no-store", "set-cookie": clearSession } });
+    return new Response(null, { status: 303, headers: { location: returnTo, "cache-control": "no-store", "set-cookie": `${clearSession}, ${clearHint}` } });
   }
-  return json({ ok: true }, 200, { "set-cookie": clearSession });
+  return json({ ok: true }, 200, { "set-cookie": `${clearSession}, ${clearHint}` });
 }
