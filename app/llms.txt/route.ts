@@ -37,6 +37,7 @@ export async function GET(): Promise<Response> {
     zh ? "## 可选" : "## Optional",
     "",
     `- [${zh ? "全部页面正文" : "Full text of every page"}](${absoluteSiteUrl("/llms-full.txt")})`,
+    `- [${zh ? "每页的 Markdown 版本" : "Markdown version of every page"}](${absoluteSiteUrl("/index.md")})${zh ? "：在上面任意页面地址末尾加 .md，即该页的纯文本版" : ": append .md to any page URL above for its plain-text mirror"}`,
     "",
   ].join("\n");
   return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });

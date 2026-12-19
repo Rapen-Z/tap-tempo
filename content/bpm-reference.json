@@ -115,5 +115,49 @@
       "question": "Does a track's BPM tell you its genre?",
       "answer": "No. Tempo is one trait among many — a 120 BPM track could be house, funk-rock or synth-pop, and jazz ignores ranges entirely. Genre comes from instrumentation, drum patterns, harmony and production; BPM only tells you where the family usually sits and whether a given track fits comfortably inside it."
     }
-  ]
+  ],
+  "dateModified": "2026-12-15",
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do BPM charts on other sites show slightly different ranges?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the ranges are conventions, not measurements — different editors draw the boundaries where their scenes draw them. A chart that puts rock's ceiling at 135 and another at 140 are describing the same music. Treat any range, including this one, as a guide, and let a tapped reading of the actual track settle anything the boundary leaves ambiguous."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a track's BPM tell you its genre?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Tempo is one trait among many — a 120 BPM track could be house, funk-rock or synth-pop, and jazz ignores ranges entirely. Genre comes from instrumentation, drum patterns, harmony and production; BPM only tells you where the family usually sits and whether a given track fits comfortably inside it."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Tap Tempo",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "BPM by Genre: Typical Ranges and How to Check Yours",
+            "item": "https://site.example/bpm-reference/"
+          }
+        ]
+      }
+    ]
+  }
 }
