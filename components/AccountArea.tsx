@@ -155,9 +155,26 @@ const look: Record<string, CSSProperties> = {
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
+  notice: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text, inherit)", background: "var(--surface, Canvas)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius-control, 8px)", maxWidth: "min(320px, 70vw)", boxSizing: "border-box" },
 };
 
-/** The name a signed-in visitor is shown by: their name, else their email before the @. */
+/** A Google sign-in that failed on its way back to this page (?sign_in=…), so the failure is said, not silent. */
+function useSignInNotice(): string | null {
+  const [notice, setNotice] = useState<string | null>(null);
+  useEffect(() => {
+    const reason = new URLSearchParams(window.location.search).get("sign_in");
+    if (reason !== "google_auth_failed" && reason !== "google_auth_not_configured") return;
+    setNotice(reason === "google_auth_not_configured"
+      ? "Sign-in isn't available on this site yet. Your tempos stay saved in this browser."
+      : "Google sign-in didn't finish. Please try again.");
+    // The notice was shown: take the reason off the address so a reload does not repeat it.
+    const clean = window.location.pathname + window.location.hash;
+    window.history.replaceState(window.history.state, "", clean);
+  }, []);
+  return notice;
+}
+
+/** Their name, else their email before the @. */
 export function displayName(user: AccountUser): string {
   return (user.name?.trim() || user.email.split("@")[0] || user.email).slice(0, 40);
 }
@@ -196,6 +213,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
   const [restoring, setRestoring] = useState(false);
+  const notice = useSignInNotice();
   const restore = useCallback(() => {
     if (restoring) return;
     setRestoring(true);
@@ -205,12 +223,15 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       .finally(() => setRestoring(false));
   }, [restoring]);
 
+  const noticeLine = notice ? <p role="status" data-shipsite-sign-in-notice="true" style={look.notice}>{notice}</p> : null;
+
   if (account.status !== "signed-in") {
     // Free-first launch: while sign-in is not connected the area renders
     // nothing (no disabled control, nothing marked data-shipsite-google-login).
-    if (!(account.status === "signed-out" && account.signInReady)) return null;
+    if (!(account.status === "signed-out" && account.signInReady)) return noticeLine;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
+        {noticeLine}
         <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
         <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-restore-purchase="true" style={{ marginLeft: "12px", fontSize: "0.875rem", textDecoration: "underline", whiteSpace: "nowrap" }}>{words.restore}</a>
       </div>
@@ -234,6 +255,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   if (layout === "list") {
     return (
       <div ref={root} className={className} data-shipsite-account="signed-in" style={look.list}>
+        {noticeLine}
         <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}><Avatar user={user} /><span style={look.name}>{displayName(user)}</span></span>
         {items}
       </div>
@@ -241,6 +263,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   }
   return (
     <div ref={root} className={className} data-shipsite-account="signed-in" style={look.area}>
+      {noticeLine}
       <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={look.trigger}>
         <Avatar user={user} />
         <span style={look.name}>{displayName(user)}</span>
