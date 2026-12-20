@@ -220,7 +220,9 @@ details.ss-header-menu > summary:hover { background: color-mix(in srgb, var(--ac
   position: absolute;
   top: calc(100% + 0.5rem);
   right: 0;
-  left: 0;
+  left: auto;
+  /* Anchored to the menu button's right edge, never past the viewport's left. */
+  inline-size: min(20rem, calc(100cqi - 2rem));
   z-index: 50;
   display: none;
   flex-direction: column;
@@ -789,3 +791,13 @@ details.ss-faq-item summary:focus-visible { outline: 2px solid var(--accent); ou
 .ss-limit-note { margin: 0.9rem 0 0; padding: 0.8rem 1rem; border-radius: 12px; background: var(--ss-surface, #193630); display: grid; gap: 0.3rem; }
 .ss-note-strong { margin: 0; font-weight: 600; color: var(--ss-ink, #ecefe6); }
 .ss-note-dim { margin: 0; font-size: 0.92rem; max-inline-size: var(--measure); color: var(--ss-ink-dim, #b9c7be); }
+
+/* Small and secondary text reads one step bolder (owner request): footnotes,
+   legal lines, captions, hints, meta and dim paragraphs under 14px. Headings
+   and buttons are untouched. */
+.ss-footer-small, .ss-footer-group a, .ss-note-dim, .ss-plan-note, .ss-plan-note a,
+.ss-textlink, figcaption, .ss-table-note, .ss-field-help, .ss-tool-hint, small,
+.ss-small, .ss-cell small, .ss-tap-key, .ss-hero-sub, .ss-meta, .ss-legal-line {
+  font-weight: 500;
+}
+.ss-tap-key { font-weight: 650; }

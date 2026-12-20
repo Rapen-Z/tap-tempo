@@ -5,6 +5,7 @@
 
 import { siteConfig as config } from "../../lib/site-config";
 import pricing from "../../content/pricing.json";
+import { SUPPORT_EMAIL } from "../../lib/support-email";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -49,6 +50,7 @@ export default function PricingPage() {
                 <span aria-hidden="true"> · </span>
                 <a className="ss-textlink" href="/refund/">{t.planRefundLink}</a>
               </p>
+              <p className="ss-plan-note">Refund questions: <a className="ss-textlink" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
             </div>
           </div>
           <UsageProof template={t.usageProof} />
