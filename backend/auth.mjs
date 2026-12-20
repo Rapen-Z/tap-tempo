@@ -68,15 +68,26 @@ export async function handleAuthStart(request, env, url) {
   authorize.searchParams.set("scope", "openid email profile");
   authorize.searchParams.set("state", state);
   authorize.searchParams.set("prompt", "select_account");
-  return new Response(null, {
-    status: 302,
-    headers: {
-      location: authorize.toString(),
-      "cache-control": "no-store",
-      "set-cookie": `${stateCookie(state)}, ${returnCookie(returnTo)}`,
-    },
-  });
+  // Each cookie is its own set-cookie header: comma-joined values make
+  // browsers store one malformed cookie (the state was lost, so the callback
+  // failed and the page showed Sign in again).
+  const headers = new Headers({ location: authorize.toString(), "cache-control": "no-store" });
+  headers.append("set-cookie", stateCookie(state));
+  headers.append("set-cookie", returnCookie(returnTo));
+  return new Response(null, { status: 302, headers });
 }
+
+function withCookies(response, cookies) {
+  for (const cookie of cookies) response.headers.append("set-cookie", cookie);
+  return response;
+}
+
+const sessionCookies = (token) => [
+  sessionCookie(token),
+  sessionHintCookie(),
+  clearCookie("shipsite_oauth_state"),
+  clearCookie("shipsite_oauth_return"),
+];
 
 function decodeIdTokenPayload(idToken) {
   const parts = String(idToken).split(".");
@@ -147,21 +158,10 @@ export async function handleAuthCallback(request, env, url) {
     } catch { /* best-effort; the Restore purchase action retries */ }
   }
 
-  const clearState = clearCookie("shipsite_oauth_state");
-  const clearReturn = clearCookie("shipsite_oauth_return");
   if (wantsHtml(request)) {
-    return new Response(null, {
-      status: 303,
-      headers: {
-        location: returnTo,
-        "cache-control": "no-store",
-        "set-cookie": `${sessionCookie(token)}, ${sessionHintCookie()}, ${clearState}, ${clearReturn}`,
-      },
-    });
+    return withCookies(new Response(null, { status: 303, headers: { location: returnTo, "cache-control": "no-store" } }), sessionCookies(token));
   }
-  return json({ ok: true, return_to: returnTo }, 200, {
-    "set-cookie": `${sessionCookie(token)}, ${sessionHintCookie()}, ${clearState}, ${clearReturn}`,
-  });
+  return withCookies(json({ ok: true, return_to: returnTo }), sessionCookies(token));
 }
 
 // Anonymous callers get a 200 with signed_in false (the contract's sample);
@@ -195,11 +195,10 @@ export async function handleAuthLogout(request, env, url) {
       await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(tokenHash).run();
     } catch { /* the cookie is cleared regardless */ }
   }
-  const clearSession = clearCookie("shipsite_session");
-  const clearHint = clearCookie("shipsite_session_hint");
+  const cookies = [clearCookie("shipsite_session"), clearCookie("shipsite_session_hint")];
   if (wantsHtml(request)) {
     const returnTo = safeReturnPath(url.searchParams.get("returnTo"), "/");
-    return new Response(null, { status: 303, headers: { location: returnTo, "cache-control": "no-store", "set-cookie": `${clearSession}, ${clearHint}` } });
+    return withCookies(new Response(null, { status: 303, headers: { location: returnTo, "cache-control": "no-store" } }), cookies);
   }
-  return json({ ok: true }, 200, { "set-cookie": `${clearSession}, ${clearHint}` });
+  return withCookies(json({ ok: true }), cookies);
 }

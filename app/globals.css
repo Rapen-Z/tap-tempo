@@ -219,8 +219,10 @@ details.ss-header-menu > summary:hover { background: color-mix(in srgb, var(--ac
 .ss-header-drawer {
   position: absolute;
   top: calc(100% + 0.5rem);
+  /* Opens towards the left from the menu button (the button sits at the row's right end on a phone), never past the
+     viewport's left edge: with left: 0 it started at the button's left edge and ran off-screen to the right. */
   right: 0;
-  left: 0;
+  left: auto;
   z-index: 50;
   display: none;
   flex-direction: column;
@@ -768,6 +770,15 @@ details.ss-faq-item summary:focus-visible { outline: 2px solid var(--accent); ou
   .ss-bpm-value { font-size: clamp(2.9rem, 17vw, 3.6rem); }
   .ss-readout { padding: 0.95rem 1rem; }
   .ss-delay { padding: 1rem 0.9rem 1.1rem; }
+}
+
+/* Phones: the readout (the BPM figure, its hint and the Play/Reset row) sits
+   centred under the pad; the desktop two-column layout is unchanged. */
+@media (max-width: 480px) {
+  .ss-readout { text-align: center; align-items: center; }
+  .ss-readout .ss-bpm,
+  .ss-readout .ss-marking { justify-content: center; text-align: center; }
+  .ss-readout .ss-tool-controls { justify-content: center; flex-wrap: wrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
