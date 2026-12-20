@@ -213,17 +213,27 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
   const [restoring, setRestoring] = useState(false);
+  const [restoreNotice, setRestoreNotice] = useState<string | null>(null);
   const notice = useSignInNotice();
   const restore = useCallback(() => {
     if (restoring) return;
     setRestoring(true);
-    fetch("/api/pay/restore", { method: "POST", headers: { "X-Requested-With": "fetch" } })
-      .then(() => refreshAccount())
-      .catch(() => {})
+    fetch("/api/pay/restore", { method: "POST", credentials: "same-origin", headers: { "X-Requested-With": "fetch" } })
+      .then(async (response) => {
+        const body = response.ok ? await response.json().catch(() => null) : null;
+        if (body?.restored) {
+          const name = body.plan ? (planName?.(String(body.plan)) ?? String(body.plan)) : "";
+          setRestoreNotice(name ? `Purchase restored — Plan: ${name}` : "Purchase restored.");
+          return refreshAccount();
+        }
+        setRestoreNotice("No purchase found for this account.");
+      })
+      .catch(() => setRestoreNotice("No purchase found for this account."))
       .finally(() => setRestoring(false));
-  }, [restoring]);
+  }, [restoring, planName]);
 
   const noticeLine = notice ? <p role="status" data-shipsite-sign-in-notice="true" style={look.notice}>{notice}</p> : null;
+  const restoreNoticeLine = restoreNotice ? <p role="status" data-shipsite-restore-notice="true" style={look.notice}>{restoreNotice}</p> : null;
 
   if (account.status !== "signed-in") {
     // Free-first launch: while sign-in is not connected the area renders
@@ -233,7 +243,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {noticeLine}
         <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-        <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-restore-purchase="true" style={{ marginLeft: "12px", fontSize: "0.875rem", textDecoration: "underline", whiteSpace: "nowrap" }}>{words.restore}</a>
+        <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}&restore=1`} data-shipsite-restore-purchase="true" style={{ marginLeft: "12px", fontSize: "0.875rem", textDecoration: "underline", whiteSpace: "nowrap" }}>{words.restore}</a>
       </div>
     );
   }
@@ -256,6 +266,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-in" style={look.list}>
         {noticeLine}
+        {restoreNoticeLine}
         <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}><Avatar user={user} /><span style={look.name}>{displayName(user)}</span></span>
         {items}
       </div>
@@ -264,6 +275,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   return (
     <div ref={root} className={className} data-shipsite-account="signed-in" style={look.area}>
       {noticeLine}
+      {restoreNoticeLine}
       <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={look.trigger}>
         <Avatar user={user} />
         <span style={look.name}>{displayName(user)}</span>

@@ -772,6 +772,15 @@ details.ss-faq-item summary:focus-visible { outline: 2px solid var(--accent); ou
   .ss-delay { padding: 1rem 0.9rem 1.1rem; }
 }
 
+/* Phones: the readout (the BPM figure, its hint and the Play/Reset row) sits
+   centred under the pad; the desktop two-column layout is unchanged. */
+@media (max-width: 480px) {
+  .ss-readout { text-align: center; align-items: center; }
+  .ss-readout .ss-bpm,
+  .ss-readout .ss-marking { justify-content: center; text-align: center; }
+  .ss-readout .ss-tool-controls { justify-content: center; flex-wrap: wrap; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ss-ripple { animation-duration: 0.01ms; animation-iteration-count: 1; }
