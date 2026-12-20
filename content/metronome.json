@@ -2,7 +2,7 @@
   "title": "Tap Tempo Metronome — Set the Tempo by Tapping",
   "description": "An online metronome you set by tapping: choose time signature and subdivisions, check your count against a recording, and practise with a locally synthesised click.",
   "h1": "Tap Tempo Metronome",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-21",
   "heroText": "Tap to set the speed and this online metronome tap tempo sounds the click at your tempo, with the meter and subdivisions you choose — synthesised on your device, nothing uploaded, no sign-up. Tap first, then practise; slow before fast. Prefer to type a tempo? The click's field takes one directly.",
   "ctas": [
     {
@@ -12,6 +12,21 @@
     }
   ],
   "sections": [
+    {
+      "id": "what-is-tap-tempo-metronome",
+      "title": "What is a tap tempo metronome?",
+      "body": "A tap tempo metronome is a click generator whose speed comes from your taps instead of a dial. With the usual kind you guess a number, start the click, hear how far off it was and hunt for the right marking; the tap-tempo kind inverts the order — tap the beat of the song or the passage you are working on, and the click is already at that speed by the time you pick your instrument back up. This online metronome synthesises its click on your device, accents the first beat of the bar in the meter you choose, and can split every beat into eighths, sixteenths or triplets, so the click can match the shape of what you are playing, not just its speed.",
+      "items": [
+        {
+          "title": "Taps in, click out",
+          "body": "The pad is the control: no preset to scroll and no dial to nudge — the beat you tap is the beat it plays."
+        },
+        {
+          "title": "Offline by design",
+          "body": "The click is synthesised locally, so a rehearsal room with no signal changes nothing."
+        }
+      ]
+    },
     {
       "id": "tap-then-practise",
       "title": "Tap first, then practise: the click starts from your beat",
@@ -126,13 +141,28 @@
       ]
     },
     {
+      "id": "tempo-changes",
+      "title": "Tempo changes: tap the map, not one number",
+      "body": "Plenty of real music refuses to sit still: live recordings breathe, classical passages accelerate, a bridge drags before the last chorus. A preset click forces you to pick one number and give up on the rest; here, keep tapping through the change and the click follows you — the reading tracks your latest taps, so the click bends with the music and then settles at the new speed once your taps steady. That also makes the page a rehearsal tool for music that has to change tempo on purpose: tap the click at the passage's target speed, play against it, and the transition you practise is one you can reproduce, because the click is the only witness that never rounds a speed off in your favour.",
+      "items": [
+        {
+          "title": "Follow the music, then hold",
+          "body": "Tap through a rubato passage and the click follows; steady your taps and it holds the new tempo like any fixed click."
+        },
+        {
+          "title": "Speed-ups you can rehearse",
+          "body": "Tap where the passage should end up and play against that click — the target tempo stops being a guess."
+        }
+      ]
+    },
+    {
       "id": "genre-handoff",
       "title": "Where the tempo lands: hand off to BPM by Genre",
       "body": "Once the click sits where you want it, one glance at the [BPM by genre](/bpm-reference/) reference tells you whether the tempo you tapped is the level you counted — house near 120–128, drum & bass near 160–180 — or its half or double. Ranges are habits, not rules; use them to catch a miscount before you build a practice routine on it, not to police a reading that sits just outside a band."
     },
     {
       "id": "faq",
-      "title": "Questions"
+      "title": "Metronome questions"
     }
   ],
   "faq": [
