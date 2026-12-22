@@ -2,7 +2,7 @@
   "title": "BPM Counter — Count Beats Per Minute by Tapping",
   "description": "Count a song's BPM by tapping: why the fourth tap stabilises, how the median filter drops mis-taps, half/double tempo, and trying the result on a metronome.",
   "h1": "BPM Counter",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-21",
   "heroText": "The page is the tool: tap here and this BPM counter reads a stable tempo by the fourth tap, with mis-taps filtered by the median rather than averaged in. Any key, the mouse or your finger works, and every calculation runs on your own device — no sign-up, no upload, no ads in the way.",
   "ctas": [
     {
@@ -12,6 +12,36 @@
     }
   ],
   "sections": [
+    {
+      "id": "what-is-bpm-counter",
+      "title": "What is a BPM counter?",
+      "body": "A BPM counter answers one question about a track: how many beats does it play per minute? That number — beats per minute, written BPM — is the tempo, and nearly every tempo decision flows from it: which slot a track takes in a DJ set, which click a drummer practises against, whether two songs can sit side by side in a playlist without one dragging. Counting the beats by hand against a clock works, but a minute of finger-counting is slow, and losing your place halfway through costs you the whole count. A counter does the arithmetic instead: you tap the beat, it turns the taps into a number. This one runs entirely in your browser — the taps never leave your device, there is no sign-up, and the reading arrives in seconds. For what the number means across styles, the [BPM by genre](/bpm-reference/) reference maps the typical ranges song by song.",
+      "items": [
+        {
+          "title": "The counter counts, you keep the beat",
+          "body": "The tool adds up time, not opinions: you supply an even pulse, and it supplies the number that pulse implies."
+        },
+        {
+          "title": "BPM is the tempo's address",
+          "body": "60 means a beat every second, 180 means three — every tempo question about a track starts from this one number."
+        }
+      ]
+    },
+    {
+      "id": "how-tapping-measures",
+      "title": "How tapping measures tempo",
+      "body": "The arithmetic behind the readout is small enough to do by hand. Every tap is timestamped, and the gap between two neighbouring taps is one interval; a beat 0.5 seconds long means 60 ÷ 0.5 = 120 BPM, a 0.4-second beat means 150, a 0.75-second beat means 80. The manual version of the same sum is the old 15-second trick: count the beats you hear in 15 seconds and multiply by four. The counter runs that division on your most recent intervals instead of a single pair of taps, which is why four even beats give a steadier number than one lucky guess — more intervals, steadier division, a result that survives the track moving on. Tap unevenly and the readout wobbles around the true tempo; even your taps out and it settles exactly where the division says it should.",
+      "items": [
+        {
+          "title": "Two taps make one measurement",
+          "body": "Tap at 120 and each neighbouring pair sits half a second apart — the division is already running between your fingers."
+        },
+        {
+          "title": "The 15-second trick, automated",
+          "body": "Counting 30 beats in 15 seconds and multiplying by four is the same sum the readout runs continuously on your intervals."
+        }
+      ]
+    },
     {
       "id": "tap-accurately",
       "title": "How to tap accurately: follow the drums, not the melody",
@@ -73,6 +103,50 @@
       ]
     },
     {
+      "id": "accuracy-tips",
+      "title": "Accuracy tips for the tracks that fight back",
+      "body": "Most songs give up their tempo in four taps; a stubborn minority hide the beat behind the arrangement. The tips below are for those. Each names the situation and what to do about it, and every one ends the same way: tap the pulse you would nod to, restart when the count wobbles, and read the number once it holds steady rather than rounding off a guess.",
+      "table": {
+        "caption": "Accuracy tips for hard-to-count tracks",
+        "columns": [
+          "Situation",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Long, sparse intro",
+              "Skip it: start tapping at the first verse or chorus, where the drums enter, and read there"
+            ]
+          },
+          {
+            "cells": [
+              "Rubato or free-tempo passage",
+              "Tap only the settled section mid-track — the count there is the one the band plays to"
+            ]
+          },
+          {
+            "cells": [
+              "Busy hi-hats over a slow kick",
+              "Tap the kick's pulse; the faster cymbal division is a subdivision, not the beat"
+            ]
+          },
+          {
+            "cells": [
+              "Drum fills that drag your taps",
+              "Tap straight through a fill; restart only if the readout is still wandering well after it"
+            ]
+          },
+          {
+            "cells": [
+              "A count you don't trust yet",
+              "Reset, tap the same track again and compare: a real tempo survives a second count unchanged"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "half-or-double",
       "title": "Half time or double time: the handoff guide settles it",
       "body": "Tap the beats you feel and a track reads 130; tap every second beat and the same track reads 65, and neither number is wrong — the difference is the level you counted at, not the accuracy of the count. Which reading to keep, and when rounding a half-speed count loses meaning, is settled step by step in the guide's [half time or double time](/how-to-find-the-bpm-of-a-song/#half-or-double) section — head-nod test, genre range check and metronome confirmation in one place."
@@ -90,7 +164,7 @@
     },
     {
       "id": "faq",
-      "title": "Questions"
+      "title": "BPM counter questions"
     }
   ],
   "faq": [
