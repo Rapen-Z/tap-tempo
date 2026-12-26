@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-d620e88b-242-tap-tempo.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_d620e88b-242"
 
 [[d1_databases]]
 binding = "DB"
@@ -78,7 +79,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-d620e88b-242-tap-tempo.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://taptempo.me"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_d620e88b-242"
 WAFFO_STORE_ID = "STO_3XFtfNtBmU6ucMEzh7p6FE"

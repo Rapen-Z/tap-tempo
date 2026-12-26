@@ -308,6 +308,7 @@ export async function handlePayCheckout(request, env, url) {
   } catch (error) {
     await writeEvent(env, "checkout_error", {
       reason: /timeout|network|fetch/i.test(String(error?.message ?? error)) ? "timeout_or_network" : "other",
+      message: String(error?.message ?? error).slice(0, 200),
       ...(paymentKeys(env).mode === "test" ? { test: true } : {}),
       ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}),
     });

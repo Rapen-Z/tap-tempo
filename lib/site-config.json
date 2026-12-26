@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Tap Tempo — Free Online BPM Tapper, No Ads or Sign-Up",
-      "description": "Tap out the beat to find any song's BPM in seconds. Free tap tempo tool: no ads, no sign-up, nothing leaves your browser. Check the number with a built-in metronome.",
+      "title": "Tap Tempo — Find Any Song's BPM by Tapping. Free, No Ads",
+      "description": "Tap along to any song and its BPM appears in seconds — steady from the fourth tap, verify with the built-in metronome. Free, no ads, no sign-up.",
       "index": true,
       "canonical": "/",
       "navLabel": "Tap Tempo",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:d25e7316453b07a59a5ee577e97950e479fa632ec93c9800cdc767fe645cdc97",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-14"
+      "lastModified": "2026-12-22"
     },
     {
       "path": "/bpm-counter/",
