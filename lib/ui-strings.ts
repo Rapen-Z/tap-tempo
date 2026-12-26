@@ -77,7 +77,7 @@ export const en = {
   lastUpdated: "Last updated",
   libraryExportColumns:
     "The CSV export keeps each tempo's name, BPM, time signature, subdivision and the date you saved it.",
-  libraryStorageNote: "Saved tempos live in this browser only — clearing the site's data wipes them. Sign in with the Pro Pass to keep them permanently.",
+  libraryStorageNote: "You can save tempos in this browser: free keeps up to 5, and Pro Pass, a one-time $2.99 upgrade, raises the limit to 200 — still in this browser, no account.",
   libraryNameAria: "Name for {bpm} BPM",
   removeTempoAria: "Remove {name}",
   exportCsv: "Export CSV",

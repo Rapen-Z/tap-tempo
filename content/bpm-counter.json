@@ -182,7 +182,7 @@
     },
     {
       "question": "Where do saved tempos go?",
-      "answer": "This bpm counter shows the tempo of the song you are tapping right now. To keep tempos, use the [tap tempo tool](/): its library stores up to 200 in this browser only, with no account — and clearing the site's data erases them."
+      "answer": "This bpm counter shows the tempo of the song you are tapping right now. To keep tempos, use the [tap tempo tool](/): its library stores up to 5 in this browser with no account; the one-time Pro Pass raises the limit to 200 — still in this browser only."
     },
     {
       "question": "Is this bpm counter really free?",

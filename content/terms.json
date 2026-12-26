@@ -29,7 +29,12 @@
     {
       "id": "pro-pass-terms",
       "title": "Pro Pass",
-      "body": "Pro Pass is a one-time purchase of $2.99 that lets one account save up to 200 tempos. It never renews and never expires. If it does not work for you, write through the [contact page](/contact/) for a refund."
+      "body": "Pro Pass is a one-time purchase of $2.99. Tap Tempo has no accounts and no sign-in: your saved tempos live only in this browser, and clearing the site's data erases them. Free keeps up to 5 tempos; the Pro Pass raises the limit to 200 in the same browser. It never renews and never expires. Refunds: within 14 days of payment, if you have not used the paid save allowance, ask through the [contact page](/contact/) for a full refund. An allowance already used is not refunded, and if a fault of ours keeps a paid feature from working, the refund is in proportion — see the [refund policy](/refund/)."
+    },
+    {
+      "id": "breach-termination",
+      "title": "Breach of these terms and termination",
+      "body": "If you break these terms — including the fair-use rules above — the operator may suspend or terminate your access to the site, stop providing the service to you, and delete saved tempos that break the rules. Where it is feasible, you are told of this by email before or after it happens. A purchased Pro Pass is not refunded when access is terminated for a breach of these terms."
     },
     {
       "id": "liability",

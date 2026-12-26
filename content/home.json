@@ -122,7 +122,7 @@
     },
     {
       "question": "Can I keep the tempos I measure?",
-      "answer": "The free tool gives you the number to write down or use straight away. Saving a library of your tempos for practice is part of Pro Pass, a one-time $2.99 upgrade — see the [pricing page](/pricing/) for exactly what it includes."
+      "answer": "You can save tempos in this browser: free keeps up to 5, and Pro Pass, a one-time $2.99 upgrade, raises the limit to 200 — still in this browser, no account, see the [pricing page](/pricing/) for exactly what it includes."
     },
     {
       "question": "I found a bug or the number looks wrong. Who do I tell?",
@@ -185,7 +185,7 @@
             "name": "Can I keep the tempos I measure?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free tool gives you the number to write down or use straight away. Saving a library of your tempos for practice is part of Pro Pass, a one-time $2.99 upgrade."
+              "text": "You can save tempos in this browser: free keeps up to 5, and Pro Pass, a one-time $2.99 upgrade, raises the limit to 200 — still in this browser, no account. See the pricing page."
             }
           },
           {

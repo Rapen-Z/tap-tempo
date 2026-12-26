@@ -22,7 +22,7 @@
         },
         {
           "title": "Pro Pass",
-          "body": "Paid once. Saves up to 200 tempos so your measured BPMs are still here next session. There is no subscription and nothing renews."
+          "body": "Paid once. Saves up to 200 tempos in this browser, so your measured BPMs are still here next session. There is no subscription, no account and nothing renews."
         }
       ]
     },
@@ -51,8 +51,8 @@
           {
             "cells": [
               "Saved tempos",
-              "None — note them down yourself",
-              "200"
+              "5 in this browser",
+              "200 in this browser"
             ],
             "status": "working",
             "recordKey": "saved-tempos-row",
@@ -93,7 +93,7 @@
         },
         {
           "title": "How do I get a refund?",
-          "body": "If Pro Pass does not work for you, send a message through the [contact page](/contact/) and we refund it in full. Include the email you paid with so the refund goes to the right card."
+          "body": "Within 14 days of payment, if you have not used the saved-tempos allowance the pass covers, send a message through the [contact page](/contact/) and we refund it in full. An allowance already used is not refunded, and if a fault of ours keeps a paid feature from working, the refund is in proportion. Include the email you paid with so the refund goes to the right card."
         },
         {
           "title": "Do I still need Pro Pass to use the bpm counter or the delay calculator?",
@@ -104,8 +104,8 @@
           "body": "No. Reading about bpm by genre or the bpm of a song is free on Tap Tempo. Pro Pass adds exactly one thing: saving up to 200 of your own tempos."
         },
         {
-          "title": "How does the pass work across devices?",
-          "body": "You sign in with the same account on any browser, and your saved tempos follow you. The free tools need no account at all."
+          "title": "Do saved tempos follow me to other devices?",
+          "body": "No. Saved tempos live only in the browser you saved them in — there is no account and no sign-in. Clearing the site's data erases them."
         }
       ]
     }
@@ -142,7 +142,7 @@
             "name": "How do I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Send a message through the contact page and we refund it in full. Include the email you paid with."
+              "text": "Within 14 days of payment, if you have not used the saved-tempos allowance the pass covers, send a message through the contact page and we refund it in full. An allowance already used is not refunded; a fault on our side is refunded in proportion. Include the email you paid with."
             }
           }
         ]
