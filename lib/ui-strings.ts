@@ -77,7 +77,7 @@ export const en = {
   lastUpdated: "Last updated",
   libraryExportColumns:
     "The CSV export keeps each tempo's name, BPM, time signature, subdivision and the date you saved it.",
-  libraryStorageNote: "Saved tempos live in this browser only — clearing the site's data wipes them. Sign in with the Pro Pass to keep them permanently.",
+  libraryStorageNote: "Saved tempos live in this browser only — clearing the site's data wipes them. Free keeps up to 5 saved tempos; Pro Pass, a one-time $2.99 upgrade, raises the limit to 200. No account, no sign-in.",
   libraryNameAria: "Name for {bpm} BPM",
   removeTempoAria: "Remove {name}",
   exportCsv: "Export CSV",
@@ -91,7 +91,7 @@ export const en = {
   exportWorkaround: "Your five saved tempos stay in this browser either way.",
   pwButton: "Get Pro Pass — $2.99 once",
   pwTerms: "One-time $2.99 payment · No subscription — nothing to cancel.",
-  pwRefundNote: "Refund on request — just ask via the contact page.",
+  pwRefundNote: "Full refund within 14 days if the saved-tempos allowance is unused — ask via the contact page.",
   pwSoon: "Pro Pass — and with it the 200-tempo library and CSV export — is coming soon. Your tempos stay saved in this browser meanwhile.",
   planFreeLabel: "Free",
   planPassLabel: "Pro Pass",

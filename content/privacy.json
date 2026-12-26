@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy — Tap Tempo",
-  "description": "Tap Tempo runs in your browser and does not upload your taps. What this site stores, what Stripe handles for payments, and how to reach us.",
+  "description": "Tap Tempo runs in your browser and does not upload your taps. What this site stores, what the hosted payment provider handles for payments, and how to reach us.",
   "h1": "Privacy Policy",
   "heroText": "Tap Tempo works without accounts for its core tools, and nothing you tap leaves your device.",
   "ctas": [
@@ -17,12 +17,12 @@
       "body": "The [tap tempo pad](/), the metronome and the delay calculator run entirely in your browser. Your taps, tempos and results are never sent to a server. The free tools need no account, so they collect nothing about you.",
       "items": [
         {
-          "title": "Pro Pass accounts",
-          "body": "Saving tempos across visits requires an account. We store your email address and your saved tempos (up to 200), nothing else."
+          "title": "Pro Pass and saved tempos",
+          "body": "Pro Pass is not an account. Saving more tempos is a one-time purchase that works entirely in your browser: your tempos (up to 200 with Pro Pass, 5 free) are stored on your own device and never sent to a server."
         },
         {
           "title": "Payments",
-          "body": "Pro Pass payments are handled by Stripe. Your card details go to Stripe, not to us; we see only the payment confirmation and the email used."
+          "body": "Pro Pass payments are handled by a hosted payment provider. Your card details go to the provider, not to us; we see only the payment confirmation and the email used."
         },
         {
           "title": "Contact form",
@@ -33,7 +33,7 @@
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "The site uses only cookies needed to keep you signed in if you buy Pro Pass and to remember interface preferences on your own device. There is no advertising and no third-party tracking. Details are on the [cookies page](/cookies/)."
+      "body": "The site uses only cookies needed to remember your Pro Pass purchase and to remember interface preferences on your own device. There is no advertising and no third-party tracking. Details are on the [cookies page](/cookies/)."
     },
     {
       "id": "changes",

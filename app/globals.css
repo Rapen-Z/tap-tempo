@@ -757,6 +757,7 @@ details.ss-faq-item summary:focus-visible { outline: 2px solid var(--accent); ou
 .ss-footer-small {
   color: var(--text-dim);
   font-size: 0.8438rem;
+  font-weight: 600;
   margin: 1.9rem 0 0;
 }
 

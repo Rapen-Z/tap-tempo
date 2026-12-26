@@ -51,7 +51,7 @@
           {
             "cells": [
               "Saved tempos",
-              "None — note them down yourself",
+              "5 in this browser",
               "200"
             ],
             "status": "working",
@@ -93,7 +93,7 @@
         },
         {
           "title": "How do I get a refund?",
-          "body": "If Pro Pass does not work for you, send a message through the [contact page](/contact/) and we refund it in full. Include the email you paid with so the refund goes to the right card."
+          "body": "If you have not used the saved-tempos allowance, send a message through the [contact page](/contact/) within 14 days of payment and we refund it in full. An allowance already used is not refunded; if a fault of ours keeps the limit raise from working, the refund is proportional (see the [refund policy](/refund-policy/)). Include the email you paid with."
         },
         {
           "title": "Do I still need Pro Pass to use the bpm counter or the delay calculator?",
@@ -104,8 +104,8 @@
           "body": "No. Reading about bpm by genre or the bpm of a song is free on Tap Tempo. Pro Pass adds exactly one thing: saving up to 200 of your own tempos."
         },
         {
-          "title": "How does the pass work across devices?",
-          "body": "You sign in with the same account on any browser, and your saved tempos follow you. The free tools need no account at all."
+          "title": "Do saved tempos follow me to other devices?",
+          "body": "No. Saved tempos live only in the browser you saved them in — there is no account and no sign-in. Clearing the site's data erases them."
         }
       ]
     }
@@ -142,7 +142,7 @@
             "name": "How do I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Send a message through the contact page and we refund it in full. Include the email you paid with."
+              "text": "Send a message through the contact page within 14 days of payment and, if you have not used the saved-tempos allowance, we refund it in full. An allowance already used is not refunded; a fault of ours that keeps the limit raise from working is refunded in proportion. Include the email you paid with."
             }
           }
         ]

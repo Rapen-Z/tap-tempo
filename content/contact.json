@@ -23,7 +23,7 @@
         },
         {
           "title": "Pro Pass and payments",
-          "body": "Payments run through Stripe. Include the email address you paid with, and describe what happened — a failed charge, a missing pass, a refund request."
+          "body": "Payments run through a hosted payment provider. Include the email address you paid with, and describe what happened — a failed charge, a missing pass, a refund request."
         },
         {
           "title": "A feature you are missing",
@@ -31,7 +31,7 @@
         },
         {
           "title": "Your data",
-          "body": "Ask to delete your saved tempos or your contact-form messages in the same form, from the address you used."
+          "body": "Saved tempos live only in your own browser — clearing the site's data erases them, and no copy is ever sent to a server. To delete your contact-form messages, ask in the same form, from the address you used."
         }
       ]
     },
