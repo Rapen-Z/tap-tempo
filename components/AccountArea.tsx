@@ -6,13 +6,22 @@
 // <AccountArea layout="list" /> in the phone menu. Its look is the site's: the CSS variables its globals.css defines
 // (--accent, --on-accent, --surface, --text, --text-muted, --line, --radius, --radius-control); every word is a prop.
 //
-//   - Signed out and free-first (owner-accounts.md, "Sign in with Google: not
-//     on this site now"): nothing at all — no Sign in control and not even a
-//     disabled "Sign-in coming soon" one (nothing marked
+//   - Signed out and free-first: nothing at all — no Sign in control and not
+//     even a disabled "Sign-in coming soon" one (nothing marked
 //     data-shipsite-google-login). The moment GET /api/auth/config answers
 //     sign_in_ready true (the owner saved the Google client), the Sign in
 //     control appears by itself, linked to
 //     /api/auth/google/start?returnTo=<this page>.
+//   - Email-code sign-in (Pro Pass cross-device sync): a "Sign in with email"
+//     control beside the Google one opens a small form — POST
+//     /api/auth/email/start {email} sends a one-time code, then POST
+//     /api/auth/email/verify {email, code} signs the visitor in (the Worker
+//     sets its session and the shipsite_session_hint cookie). The control
+//     shows when the config answers sign_in_ready or email_sign_in_ready.
+//     After a verify or a sign-out the tempo store is refreshed too, so a
+//     Pro Pass holder's library switches to the cloud (/api/beats on the
+//     site's D1 database) and everyone else stays on this browser's
+//     localStorage.
 //   - Signed in: the avatar (the Google picture, else the initial) and the name or the email before the @
 //     (data-shipsite-account), opening a menu: the plan, Manage subscription (/api/pay/portal) for a subscriber or
 //     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
@@ -28,11 +37,12 @@
 // marker), so signing out never leaves a raw {"ok":true} page on screen; a fetch keeps the JSON answer.
 
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { refreshSyncState } from "../lib/tempo-store";
 
 export type AccountUser = { email: string; name: string | null; picture: string | null };
 export type Account =
   | { status: "loading" }
-  | { status: "signed-out"; signInReady: boolean }
+  | { status: "signed-out"; signInReady: boolean; emailReady: boolean }
   | { status: "signed-in"; user: AccountUser; plan: string; subscription: boolean };
 
 const HINT_COOKIE = "shipsite_session_hint";
@@ -68,7 +78,9 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 
 async function readAccount(): Promise<void> {
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
-    .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
+    .then((response) => response.ok ? response.json() : null)
+    .then((body) => ({ signIn: Boolean(body?.sign_in_ready), email: Boolean(body?.email_sign_in_ready ?? body?.sign_in_ready) }))
+    .catch(() => ({ signIn: false, email: false }));
   if (hasSessionHint()) {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
@@ -77,7 +89,8 @@ async function readAccount(): Promise<void> {
       if (response.status === 401) clearSessionHint();
     } catch { /* read as signed out */ }
   }
-  publish({ status: "signed-out", signInReady: await readiness });
+  const ready = await readiness;
+  publish({ status: "signed-out", signInReady: ready.signIn, emailReady: ready.email });
 }
 
 /** The account as last read (loading until the first read ends). */
@@ -95,7 +108,10 @@ export function refreshAccount(): Promise<void> {
 export async function signOut(): Promise<void> {
   await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" } }).then((response) => response.body?.cancel()).catch(() => undefined);
   clearSessionHint();
-  publish({ status: "signed-out", signInReady: true });
+  publish({ status: "signed-out", signInReady: true, emailReady: true });
+  // Back to local-only: the store re-reads the session (now gone) and the
+  // library falls back to this browser's localStorage.
+  void refreshSyncState();
 }
 
 /** The visitor's account, read once per page load and shared by every caller (the header, the phone menu, a paywall). */
@@ -126,11 +142,44 @@ export type AccountAreaLabels = {
   restore: string;
   restoring: string;
   plan: (planName: string) => string;
+  /** The email-code sign-in control and its small form. */
+  signInEmail: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  emailInvalid: string;
+  codeLabel: string;
+  codePlaceholder: string;
+  codeHint: string;
+  sendCode: string;
+  sending: string;
+  codeSent: string;
+  resend: string;
+  useOtherEmail: string;
+  verify: string;
+  verifying: string;
+  startErr: string;
+  codeErr: string;
 };
 
 const ENGLISH: AccountAreaLabels = {
   signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
   account: "Account", restore: "Restore purchase", restoring: "Checking…", plan: (name) => `Plan: ${name}`,
+  signInEmail: "Sign in with email",
+  emailLabel: "Email",
+  emailPlaceholder: "you@example.com",
+  emailInvalid: "Enter a valid email address.",
+  codeLabel: "Verification code",
+  codePlaceholder: "The code from the email",
+  codeHint: "One-time code, no password — it arrives by email and works on any device.",
+  sendCode: "Email me the code",
+  sending: "Sending…",
+  codeSent: "Code sent — check your inbox (and the spam folder).",
+  resend: "Send it again",
+  useOtherEmail: "Use another address",
+  verify: "Verify and sign in",
+  verifying: "Checking…",
+  startErr: "That did not go through. Please try again in a moment.",
+  codeErr: "That code didn't match. Check it and try again.",
 };
 
 export type AccountAreaProps = {
@@ -156,6 +205,12 @@ const look: Record<string, CSSProperties> = {
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
   notice: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text, inherit)", background: "var(--surface, Canvas)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius-control, 8px)", maxWidth: "min(320px, 70vw)", boxSizing: "border-box" },
+  panel: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "8px", minWidth: "260px", padding: "12px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)", textAlign: "start" },
+  fieldLabel: { fontSize: "0.875rem", fontWeight: 600, color: "var(--text-muted, inherit)" },
+  input: { boxSizing: "border-box", width: "100%", minHeight: "40px", padding: "8px 10px", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius-control, 8px)", background: "var(--surface-alt, Canvas)", color: "var(--text, CanvasText)", font: "inherit", fontSize: "0.9375rem" },
+  submit: { display: "inline-flex", alignItems: "center", justifyContent: "center", width: "100%", minHeight: "40px", padding: "8px 16px", border: "none", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", font: "inherit", fontWeight: 600, cursor: "pointer" },
+  hint: { margin: 0, fontSize: "0.8125rem", color: "var(--text-muted, inherit)" },
+  error: { margin: 0, fontSize: "0.8125rem", color: "var(--ss-error, #ffb09e)", overflowWrap: "anywhere" },
 };
 
 /** A Google sign-in that failed on its way back to this page (?sign_in=…), so the failure is said, not silent. */
@@ -190,6 +245,121 @@ function Avatar({ user }: { user: AccountUser }) {
   );
 }
 
+/** The email-code sign-in: request a one-time code, then verify it. The
+ * Worker's /api/auth/email routes own the sending and the session cookies;
+ * this form only speaks to them and says what happened. */
+function EmailCodeSignIn({ formId, words, listLayout, onSignedIn }: { formId: string; words: AccountAreaLabels; listLayout: boolean; onSignedIn: () => void }) {
+  const [stage, setStage] = useState<"email" | "code">("email");
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState<"start" | "verify" | null>(null);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
+  const start = async (): Promise<void> => {
+    if (busy) return;
+    if (!emailOk) { setError(words.emailInvalid); return; }
+    setBusy("start");
+    setError(null);
+    try {
+      const response = await fetch("/api/auth/email/start", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json", "x-requested-with": "fetch" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      if (response.ok) { setStage("code"); setSent(true); }
+      else setError(words.startErr);
+    } catch {
+      setError(words.startErr);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const verify = async (): Promise<void> => {
+    if (busy || !code.trim()) return;
+    setBusy("verify");
+    setError(null);
+    try {
+      const response = await fetch("/api/auth/email/verify", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json", "x-requested-with": "fetch" },
+        body: JSON.stringify({ email: email.trim(), code: code.trim() }),
+      });
+      if (response.ok) { onSignedIn(); return; }
+      setError(words.codeErr);
+    } catch {
+      setError(words.codeErr);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const panelStyle: CSSProperties = listLayout
+    ? { ...look.panel, position: "static", boxShadow: "none", minWidth: "0" }
+    : look.panel;
+
+  return (
+    <form
+      id={formId}
+      data-shipsite-email-sign-in-form="true"
+      onSubmit={(event) => { event.preventDefault(); void (stage === "email" ? start() : verify()); }}
+      style={panelStyle}
+    >
+      <label style={{ display: "grid", gap: "4px" }}>
+        <span style={look.fieldLabel}>{stage === "email" ? words.emailLabel : words.codeLabel}</span>
+        {stage === "email" ? (
+          <input
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder={words.emailPlaceholder}
+            style={look.input}
+          />
+        ) : (
+          <input
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={8}
+            value={code}
+            onChange={(event) => setCode(event.target.value)}
+            placeholder={words.codePlaceholder}
+            style={look.input}
+          />
+        )}
+      </label>
+      {stage === "code" ? (
+        <button
+          type="button"
+          onClick={() => { setStage("email"); setCode(""); setSent(false); setError(null); }}
+          style={look.item}
+        >{words.useOtherEmail}</button>
+      ) : null}
+      {sent ? <p role="status" data-shipsite-email-code-sent="true" style={look.hint}>{words.codeSent}</p> : null}
+      {error ? <p role="alert" style={look.error}>{error}</p> : null}
+      <button
+        type="submit"
+        disabled={busy !== null || (stage === "email" && !emailOk) || (stage === "code" && !code.trim())}
+        style={{ ...look.submit, ...(busy !== null ? look.disabled : null) }}
+      >
+        {stage === "email" ? (busy === "start" ? words.sending : words.sendCode) : busy === "verify" ? words.verifying : words.verify}
+      </button>
+      {stage === "code" ? (
+        <button type="button" onClick={() => void start()} disabled={busy !== null} style={look.item}>
+          {busy === "start" ? words.sending : words.resend}
+        </button>
+      ) : null}
+      <p style={look.hint}>{words.codeHint}</p>
+    </form>
+  );
+}
+
 /** The header's account area: Sign in, then the avatar and the account menu, from the visitor's account. */
 export function AccountArea(props: AccountAreaProps) {
   return <AccountAreaView {...props} account={useAccount()} />;
@@ -203,15 +373,25 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
   useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
+  const [emailOpen, setEmailOpen] = useState(false);
+  const emailFormId = useId();
   useEffect(() => {
-    if (!open) return;
-    const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
-    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    if (!open && !emailOpen) return;
+    const shut = () => { setOpen(false); setEmailOpen(false); };
+    const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) shut(); };
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") shut(); };
     document.addEventListener("mousedown", away);
     document.addEventListener("keydown", escape);
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", escape); };
-  }, [open]);
+  }, [open, emailOpen]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
+  const emailSignedIn = useCallback(() => {
+    setEmailOpen(false);
+    void refreshAccount();
+    // The store re-reads the session and the plan: a Pro Pass holder's
+    // library switches to the cloud, everyone else stays on this browser.
+    void refreshSyncState();
+  }, []);
   const [restoring, setRestoring] = useState(false);
   const [restoreNotice, setRestoreNotice] = useState<string | null>(null);
   const notice = useSignInNotice();
@@ -238,12 +418,26 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   if (account.status !== "signed-in") {
     // Free-first launch: while sign-in is not connected the area renders
     // nothing (no disabled control, nothing marked data-shipsite-google-login).
-    if (!(account.status === "signed-out" && account.signInReady)) return noticeLine;
+    if (account.status !== "signed-out") return noticeLine;
+    if (!account.signInReady && !account.emailReady) return noticeLine;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {noticeLine}
-        <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-        <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}&restore=1`} data-shipsite-restore-purchase="true" style={{ marginLeft: "12px", fontSize: "0.875rem", textDecoration: "underline", whiteSpace: "nowrap" }}>{words.restore}</a>
+        {account.signInReady ? (
+          <>
+            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}&restore=1`} data-shipsite-restore-purchase="true" style={{ marginLeft: "12px", fontSize: "0.875rem", textDecoration: "underline", whiteSpace: "nowrap" }}>{words.restore}</a>
+          </>
+        ) : null}
+        <button
+          type="button"
+          data-shipsite-email-sign-in="true"
+          aria-expanded={emailOpen}
+          aria-controls={emailFormId}
+          onClick={() => setEmailOpen((was) => !was)}
+          style={layout === "menu" && account.signInReady ? { ...look.signIn, marginInlineStart: "12px" } : look.signIn}
+        >{words.signInEmail}</button>
+        {emailOpen ? <EmailCodeSignIn formId={emailFormId} words={words} listLayout={layout === "list"} onSignedIn={emailSignedIn} /> : null}
       </div>
     );
   }
