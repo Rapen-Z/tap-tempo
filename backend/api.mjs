@@ -14,11 +14,17 @@ import {
   handlePayRestore,
   handlePayWebhook,
 } from "./pay.mjs";
+import { handleBeats, handleBeatsItem } from "./beats.mjs";
 import { json } from "./helpers.mjs";
 
 export async function handleApi(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
+  // DELETE /api/beats/<id>: the id rides in the path, so it cannot be a
+  // switch case; the collection route below owns GET and POST.
+  if (path.startsWith("/api/beats/")) {
+    return handleBeatsItem(request, env, path.slice("/api/beats/".length));
+  }
   switch (path) {
     case "/api/auth/config":
       return handleAuthConfig(env);
@@ -44,6 +50,8 @@ export async function handleApi(request, env, ctx) {
       return handlePayRestore(request, env, url);
     case "/api/pay/webhook":
       return handlePayWebhook(request, env);
+    case "/api/beats":
+      return handleBeats(request, env);
     case "/api/_site/contact":
       return handleContact(request, env);
     case "/api/_site/events":
