@@ -1,8 +1,8 @@
 {
   "title": "Tap Tempo Pro Pass Pricing — $2.99, Pay Once",
-  "description": "Tap Tempo Pro Pass costs $2.99 once and saves 200 tempos. Every tool stays free with no ads and no sign-up. Nothing renews.",
+  "description": "Tap Tempo Pro Pass costs $2.99 once and syncs up to 200 tempos to your cloud account, on any device. Every tool stays free with no ads and no sign-up. Nothing renews.",
   "h1": "Pro Pass pricing",
-  "heroText": "Tap Tempo keeps every tool free. Pro Pass is for one thing only — keeping your tempos between visits.",
+  "heroText": "Tap Tempo keeps every tool free. Pro Pass is for one thing only — keeping your tempos with you, on any device.",
   "ctas": [
     {
       "label": "Keep using the free tools",
@@ -14,15 +14,15 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Two ways to use Tap Tempo. Both run entirely in your browser.",
+      "body": "Two ways to use Tap Tempo. Both run entirely in your browser; only Pro's saved tempos leave it, stored in a cloud account.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. The full tap tempo pad, the metronome with time signatures, and the delay calculator from whole note down to 1/64. No sign-up, no ads, nothing to install."
+          "body": "$0. The full tap tempo pad, the metronome with time signatures, and the delay calculator from whole note down to 1/64, plus up to 5 saved tempos kept in this browser. No sign-up, no ads, nothing to install."
         },
         {
           "title": "Pro Pass",
-          "body": "Paid once. Saves up to 200 tempos so your measured BPMs are still here next session. There is no subscription and nothing renews."
+          "body": "Paid once. Sign in with an email verification code and up to 200 tempos sync to your cloud account, so they follow you to any device. There is no subscription and nothing renews."
         }
       ]
     },
@@ -51,8 +51,8 @@
           {
             "cells": [
               "Saved tempos",
-              "None — note them down yourself",
-              "200"
+              "5, in this browser only",
+              "200, in your cloud account — sync across devices"
             ],
             "status": "working",
             "recordKey": "saved-tempos-row",
@@ -62,7 +62,7 @@
             "cells": [
               "Sign-up needed",
               "No",
-              "No"
+              "Email sign-in to sync tempos"
             ],
             "status": "working",
             "recordKey": "signup-row",
@@ -101,11 +101,11 @@
         },
         {
           "title": "Does Pro Pass include bpm-by-genre references or song lookups?",
-          "body": "No. Reading about bpm by genre or the bpm of a song is free on Tap Tempo. Pro Pass adds exactly one thing: saving up to 200 of your own tempos."
+          "body": "No. Reading about bpm by genre or the bpm of a song is free on Tap Tempo. Pro Pass adds exactly one thing: syncing up to 200 of your own tempos to your cloud account, across devices."
         },
         {
           "title": "How does the pass work across devices?",
-          "body": "You sign in with the same account on any browser, and your saved tempos follow you. The free tools need no account at all."
+          "body": "You sign in with an email verification code, and the same account on any browser or phone sees the same tempos — up to 200, stored in the cloud account, not on one machine. Without signing in, tempos stay local to that browser (5 on the free tier). The free tools need no account at all."
         }
       ]
     }
@@ -116,7 +116,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "Tap Tempo Pro Pass",
-        "description": "One-time $2.99 pass that saves up to 200 tempos on Tap Tempo. All tools stay free.",
+        "description": "One-time $2.99 pass that syncs up to 200 tempos to your cloud account, across devices, on Tap Tempo. All tools stay free.",
         "offers": {
           "@type": "Offer",
           "price": "2.99",

@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Pro Pass accounts",
-          "body": "Saving tempos across visits requires an account. We store your email address and your saved tempos (up to 200), nothing else."
+          "body": "Saving tempos across devices requires a Pro Pass account. You sign in with a one-time verification code sent to your email; we store your email address and your saved tempos (up to 200), nothing else."
         },
         {
           "title": "Payments",
@@ -29,6 +29,11 @@
           "body": "Messages sent through the contact form are kept so the owner can read and answer them. Include only what you are comfortable sharing."
         }
       ]
+    },
+    {
+      "id": "cloud-storage",
+      "title": "Where Pro tempos are stored",
+      "body": "The tempos a Pro Pass account saves (up to 200) live in the site's cloud database hosted on Cloudflare, keyed to the account rather than to one browser — that is what lets them sync across devices. They travel over HTTPS and are read only to serve your account. Deleting the account, or asking through the [contact form](/contact/) from the account's address, removes the stored tempos. Everything else — the free tools' taps and readings — never leaves your device."
     },
     {
       "id": "cookies",
