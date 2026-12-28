@@ -93,7 +93,7 @@
         },
         {
           "title": "How do I get a refund?",
-          "body": "If Pro Pass does not work for you, send a message through the [contact page](/contact/) and we refund it in full. Include the email you paid with so the refund goes to the right card."
+          "body": "Within 14 days of the charge, if you have not used the paid allowance that charge covers, send a message through the [contact page](/contact/) for a full refund. An allowance already used is not refunded, except where the law requires it. If a fault of ours keeps Pro Pass from working, ask for a refund in proportion. Include the email you paid with so the refund goes to the right card."
         },
         {
           "title": "Do I still need Pro Pass to use the bpm counter or the delay calculator?",
@@ -142,7 +142,7 @@
             "name": "How do I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Send a message through the contact page and we refund it in full. Include the email you paid with."
+              "text": "Within 14 days of the charge, if you have not used the paid allowance it covers, send a message through the contact page for a full refund. An allowance already used is not refunded, except where the law requires it. If a fault of ours keeps Pro Pass from working, ask for a refund in proportion. Include the email you paid with."
             }
           }
         ]
