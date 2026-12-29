@@ -158,7 +158,7 @@
     {
       "id": "genre-handoff",
       "title": "Where the tempo lands: hand off to BPM by Genre",
-      "body": "Once the click sits where you want it, one glance at the [BPM by genre](/bpm-reference/) reference tells you whether the tempo you tapped is the level you counted — house near 120–128, drum & bass near 160–180 — or its half or double. Ranges are habits, not rules; use them to catch a miscount before you build a practice routine on it, not to police a reading that sits just outside a band."
+      "body": "Once the click sits where you want it, one glance at the [BPM by genre](/bpm-reference/) reference tells you whether the tempo you tapped is the level you counted — house near 120–128, drum & bass near 160–180 — or its half or double. Ranges are habits, not rules; use them to catch a miscount before you build a practice routine on it, not to police a reading that sits just outside a band. And if the tempo is for timed effects rather than a click, the [BPM to milliseconds delay calculator](/bpm-to-ms-delay-calculator/) turns it into the note-length milliseconds a delay pedal or LFO needs."
     },
     {
       "id": "faq",
