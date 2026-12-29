@@ -154,7 +154,7 @@
     {
       "id": "listen-back",
       "title": "Listen it back: hand the count to the metronome",
-      "body": "A number you have not heard is a number you half-trust. Once the reading settles, press the pad's play control and the click sounds at that tempo — two bars against the recording tell you whether it sits on the pulse or fights it. For a fuller check, take the count to the [tap tempo metronome](/metronome/), where the meter and subdivisions are open: hear the bar accents against the track, and if the click drifts ahead of or behind after a few bars, come back and re-tap in the middle of the song, where the pulse is clearest.",
+      "body": "A number you have not heard is a number you half-trust. Once the reading settles, press the pad's play control and the click sounds at that tempo — two bars against the recording tell you whether it sits on the pulse or fights it. For a fuller check, take the count to the [tap tempo metronome](/metronome/), where the meter and subdivisions are open: hear the bar accents against the track, and if the click drifts ahead of or behind after a few bars, come back and re-tap in the middle of the song, where the pulse is clearest. If the tempo is headed for an effect instead of a click, the [BPM to milliseconds delay calculator](/bpm-to-ms-delay-calculator/) converts the same number into note-length delay times in ms.",
       "items": [
         {
           "title": "Two bars are enough",

@@ -1,0 +1,204 @@
+{
+  "title": "BPM to Milliseconds Delay Calculator — Delay Times in ms",
+  "description": "Turn any BPM into delay and reverb times in milliseconds: whole, half, quarter, dotted eighth, eighth and triplet eighth notes, with the formula ms = 60000 / BPM explained.",
+  "h1": "BPM to Milliseconds Delay Calculator",
+  "dateModified": "2026-12-29",
+  "homeHint": "Know your BPM? The delay-time calculator turns it into note-length milliseconds for pedals, DAWs and synths.",
+  "heroText": "Type a BPM and this bpm to milliseconds delay calculator shows the delay time of every note value in ms — the numbers you dial into a delay pedal, a reverb's pre-delay or an LFO rate so echoes and modulation land in time with the track. The maths is one formula, ms = 60000 / BPM, shown beside every result so you can verify it by hand; the field below starts at 120 BPM and takes any whole number, and the table beneath the tool updates as you type.",
+  "ctas": [
+    {
+      "label": "Calculate delay times",
+      "href": "#tool",
+      "primary": true
+    },
+    {
+      "label": "Check a track's BPM first",
+      "href": "/bpm-counter/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-bpm-to-ms",
+      "title": "What a BPM to milliseconds calculator does",
+      "body": "A delay pedal, a reverb's pre-delay and many synth LFOs measure time in milliseconds, while music is planned in beats per minute — and a ping-pong echo that sits a whole second behind a 120 BPM track was timed by ear, not by maths. A BPM to milliseconds delay calculator closes that gap: you supply the tempo in BPM (a required input — nothing is derived until you enter one), and it converts each note value into the exact delay time in ms that keeps the echo locked to the beat. Tempo-synced delays do this internally on every pedal that has a sync button; doing it by hand takes one division, and it works anywhere — a pedal without sync, a DAW delay line, a modular LFO rate.",
+      "items": [
+        {
+          "title": "BPM in, milliseconds out",
+          "body": "BPM is beats per minute; divide 60,000 (the milliseconds in one minute) by the BPM and you have the length of one beat in ms."
+        },
+        {
+          "title": "Required input first",
+          "body": "No BPM, no result: the table stays empty until you type a tempo, so an unknown tempo can never be dressed up as a derived delay time."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "title": "The formula: ms = 60000 / BPM",
+      "body": "One minute holds 60 seconds, and one second holds 1,000 milliseconds, so one minute is 60,000 ms. If the track runs at B beats every one of those minutes, one beat lasts 60000 / B milliseconds — that is the quarter-note delay time. Every other note value scales from it: a half note is twice a quarter, an eighth is half, a dotted eighth is three-quarters (a quarter plus half of an eighth, the classic rhythmic delay), and a triplet eighth is a quarter divided by three. At 120 BPM the quarter note works out to 60000 / 120 = 500 ms — the reference example this calculator's defaults display — and at 100 BPM the same formula gives 600 ms, which is how the maths checks out by hand.",
+      "items": [
+        {
+          "title": "Primary source: the definition of BPM",
+          "body": "BPM is defined as beats per minute and a minute is 60,000 ms, so ms = 60000 / BPM follows directly from the units — no empiricism, no lookup table."
+        },
+        {
+          "title": "Checked example",
+          "body": "60000 / 120 BPM = 500 ms per quarter note; 60000 / 100 BPM = 600 ms — two independent divisions of the same formula agree."
+        }
+      ]
+    },
+    {
+      "id": "delay-time-table",
+      "title": "Note value delay times at 120 BPM",
+      "body": "The table below shows every note value the calculator converts, in milliseconds, at the default tempo of 120 BPM. Type your own BPM into the tool and the table recomputes from the same formula; the triplet eighth is shown rounded to one decimal, since a third of a beat rarely lands on a whole millisecond.",
+      "table": {
+        "caption": "Delay times in ms at 120 BPM (formula: ms = 60000 / BPM, scaled per note value)",
+        "columns": [
+          "Note value",
+          "Beats (quarter notes)",
+          "Formula",
+          "Delay time at 120 BPM"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Whole note",
+              "4",
+              "4 × 60000 / BPM",
+              "2000 ms"
+            ]
+          },
+          {
+            "cells": [
+              "Half note",
+              "2",
+              "2 × 60000 / BPM",
+              "1000 ms"
+            ]
+          },
+          {
+            "cells": [
+              "Quarter note",
+              "1",
+              "60000 / BPM",
+              "500 ms"
+            ]
+          },
+          {
+            "cells": [
+              "Dotted eighth note",
+              "0.75",
+              "0.75 × 60000 / BPM",
+              "375 ms"
+            ]
+          },
+          {
+            "cells": [
+              "Eighth note",
+              "0.5",
+              "0.5 × 60000 / BPM",
+              "250 ms"
+            ]
+          },
+          {
+            "cells": [
+              "Triplet eighth note",
+              "1/3",
+              "(60000 / BPM) / 3",
+              "166.7 ms"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use the calculator",
+      "body": "Enter your song's BPM in the tool's field — whole numbers work best, and the same 20–300 range every DAW and pedal accepts is what this field takes. The results table renders beneath the tool: read the note value you want the echo to play (quarter for a straight beat echo, dotted eighth for the rhythmic U2-style push, eighth for a tighter slap), dial that many milliseconds into your delay or LFO, and the effect now sits on the grid. If you do not know the tempo yet, do not guess it: tap it out first on the [BPM counter](/bpm-counter/), then bring the number here — an estimated BPM produces a delay that drifts audibly out of time within a few bars.",
+      "items": [
+        {
+          "title": "Measure, then convert",
+          "body": "Tap the tempo on the BPM counter, type the reading into this calculator — one number, carried in your head, connects the two."
+        },
+        {
+          "title": "Keyboard works everywhere",
+          "body": "The BPM field is a plain input: type, tab to results, and the table beneath the tool replaces its previous contents each time you change the tempo."
+        }
+      ]
+    },
+    {
+      "id": "where-delay-times-belong",
+      "title": "Where these milliseconds go",
+      "body": "The quarter-note delay is the plainest choice and the one most pedals default to; the dotted eighth is the signature rhythmic delay, pushing the echo across the beat; the eighth sits between them for a faster, tighter repeat; and the triplet eighth locks a shuffle or swung feel. Reverb pre-delay uses the same numbers — set it to a quarter or eighth-note value and the vocal's first reflection stays clear of the words. Modulation follows too: an LFO rate expressed in Hz is just 1000 divided by the ms value, so a quarter-note tremolo at 120 BPM runs at 1000 / 500 = 2 Hz. To hear any of these values as a click rather than an effect, set the [tap tempo metronome](/metronome/) to your BPM and count along — and when you want to know whether the tempo itself fits a style, the [BPM by genre](/bpm-reference/) reference maps the typical ranges.",
+      "items": [
+        {
+          "title": "Dotted eighth: the rhythmic default",
+          "body": "375 ms at 120 BPM — the delay everyone means when they say 'set it in time'."
+        },
+        {
+          "title": "LFO rates convert the same way",
+          "body": "Hz = 1000 / ms, so the quarter-note value at 120 BPM becomes a 2 Hz modulation rate."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "BPM to milliseconds questions"
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the formula for converting BPM to milliseconds?",
+      "answer": "ms = 60000 / BPM for a quarter note, because one minute holds 60,000 milliseconds. At 120 BPM that is 60000 / 120 = 500 ms per quarter note; scale by the note value — an eighth is half of it (250 ms), a dotted eighth is three-quarters (375 ms)."
+    },
+    {
+      "question": "What delay time is 120 BPM?",
+      "answer": "At 120 BPM the quarter note is 500 ms, the dotted eighth is 375 ms, the eighth is 250 ms and the triplet eighth is about 166.7 ms — all in milliseconds, straight from ms = 60000 / BPM scaled per note value."
+    },
+    {
+      "question": "Why is the dotted eighth delay so popular?",
+      "answer": "Because the echo lands three-quarters of a beat after the note, it plays across the beat rather than on it — a rhythmically pushing repeat that keeps the track moving. It is the classic 'in-time' delay setting, and this calculator gives you its ms value for any BPM."
+    },
+    {
+      "question": "I don't know my track's BPM — what do I enter?",
+      "answer": "Nothing yet: this calculator derives delay times only from a BPM you supply, so an empty or unknown tempo shows no results. Tap the track first on the site's BPM counter, then type the settled reading here."
+    },
+    {
+      "question": "Is this BPM to milliseconds calculator free?",
+      "answer": "Yes. Like every tool on this site it runs entirely in your browser — type a BPM, read the milliseconds, no sign-up and no upload. To hear the tempo before you set delays, the tap tempo metronome plays it back at the same number."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "BPM to Milliseconds Delay Calculator",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Tap Tempo",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "BPM to Milliseconds Delay Calculator",
+            "item": "https://site.example/bpm-to-ms-delay-calculator/"
+          }
+        ]
+      }
+    ]
+  }
+}
