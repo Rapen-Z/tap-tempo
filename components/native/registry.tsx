@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import HowToFindBpmPage from "./HowToFindBpmPage";
 import BpmCounterPage from "./BpmCounterPage";
 import BpmReferencePage from "./BpmReferencePage";
+import { DelayCalculatorPage } from "./DelayCalculator";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import DisclaimerPage from "./DisclaimerPage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/bpm-counter/": BpmCounterPage,
   "/bpm-reference/": BpmReferencePage,
+  "/bpm-to-ms-delay-calculator/": DelayCalculatorPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/disclaimer/": DisclaimerPage,
