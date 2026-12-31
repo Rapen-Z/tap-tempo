@@ -316,6 +316,17 @@
       "navLabel": "BPM by Genre",
       "lastModified": "2026-12-15",
       "canonical": "/bpm-reference/"
+    },
+    {
+      "path": "/bpm-to-ms-delay-calculator/",
+      "contentKey": "bpm-to-ms-delay-calculator",
+      "role": "guide",
+      "title": "BPM to Milliseconds Delay Calculator — Delay Times in ms",
+      "description": "Turn any BPM into delay and reverb times in milliseconds: whole, half, quarter, dotted eighth, eighth and triplet eighth notes, with the formula ms = 60000 / BPM explained.",
+      "index": true,
+      "navLabel": "Delay-Time Calculator",
+      "lastModified": "2026-12-29",
+      "canonical": "/bpm-to-ms-delay-calculator/"
     }
   ],
   "nav": [
