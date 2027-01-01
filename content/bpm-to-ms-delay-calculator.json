@@ -114,7 +114,7 @@
     {
       "id": "how-to-use",
       "title": "How to use the calculator",
-      "body": "Enter your song's BPM in the tool's field — whole numbers work best, and the same 20–300 range every DAW and pedal accepts is what this field takes. The results table renders beneath the tool: read the note value you want the echo to play (quarter for a straight beat echo, dotted eighth for the rhythmic U2-style push, eighth for a tighter slap), dial that many milliseconds into your delay or LFO, and the effect now sits on the grid. If you do not know the tempo yet, do not guess it: tap it out first on the [BPM counter](/bpm-counter/), then bring the number here — an estimated BPM produces a delay that drifts audibly out of time within a few bars.",
+      "body": "Enter your song's BPM in the tool's field — whole numbers work best, and the same 20–300 range every DAW and pedal accepts is what this field takes. The results table renders beneath the tool: read the note value you want the echo to play (quarter for a straight beat echo, dotted eighth for the rhythmic U2-style push, eighth for a tighter slap), dial that many milliseconds into your delay or LFO, and the effect now sits on the grid. If you do not know the tempo yet, do not guess it: tap it out first on the [BPM counter](/bpm-counter/), then bring the number here — an estimated BPM produces a delay that drifts audibly out of time within a few bars. The [tap tempo](/) tapper is the fastest way to take that reading: a few steady taps and the BPM is on screen.",
       "items": [
         {
           "title": "Measure, then convert",
