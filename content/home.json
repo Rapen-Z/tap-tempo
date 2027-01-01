@@ -66,7 +66,7 @@
     {
       "id": "reading-bpm",
       "title": "Reading the number",
-      "body": "BPM stands for beats per minute: how many steady beats the song counts out in one minute. A ballad near 70 and a drum-and-bass record near 174 are both 60-second songs — the number simply says how fast the underlying pulse runs.",
+      "body": "BPM stands for beats per minute: how many steady beats the song counts out in one minute. A ballad near 70 and a drum-and-bass record near 174 are both 60-second songs — the number simply says how fast the underlying pulse runs. When that number is headed for a delay pedal or a DAW, the [bpm to milliseconds](/bpm-to-ms-delay-calculator/) calculator converts it into the note-length timings you need.",
       "items": [
         {
           "title": "Why DJs quote it",
