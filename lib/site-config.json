@@ -327,6 +327,17 @@
       "navLabel": "Delay-Time Calculator",
       "lastModified": "2026-12-29",
       "canonical": "/bpm-to-ms-delay-calculator/"
+    },
+    {
+      "path": "/what-is-tap-tempo/",
+      "contentKey": "what-is-tap-tempo",
+      "role": "guide",
+      "title": "What Is Tap Tempo? Measure BPM by Tapping the Beat",
+      "description": "What tap tempo means and how tapping measures BPM: why the first tap only starts the clock, how tap intervals average into a reading, and a checked ms = 60000 / BPM example.",
+      "index": true,
+      "navLabel": "What Is Tap Tempo",
+      "lastModified": "2027-01-02",
+      "canonical": "/what-is-tap-tempo/"
     }
   ],
   "nav": [
