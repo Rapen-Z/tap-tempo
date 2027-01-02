@@ -1,0 +1,191 @@
+{
+  "title": "What Is Tap Tempo? Measure BPM by Tapping the Beat",
+  "description": "What tap tempo means and how tapping measures BPM: why the first tap only starts the clock, how tap intervals average into a reading, and a checked ms = 60000 / BPM example.",
+  "h1": "What Is Tap Tempo?",
+  "dateModified": "2027-01-02",
+  "homeHint": "New to tap tempo? The [tap tempo](/) tapper on the homepage measures a song's BPM from a few steady taps — free, no sign-up.",
+  "heroText": "Tap tempo is the plain-English name for measuring a song's tempo by hand: you tap a key or a pad in time with the beat, and software converts the intervals between your taps into beats per minute. The [tap tempo](/) tool on this site's homepage does exactly that — a few steady taps and the BPM is on screen, filtered against stray taps and checkable on a built-in metronome. This guide explains what the term means, how the tapping maths actually works, how to use it well, and where the number goes next — including turning BPM into delay times with the site's bpm to milliseconds calculator.",
+  "ctas": [
+    {
+      "label": "Measure a BPM by tapping",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Convert BPM to milliseconds",
+      "href": "/bpm-to-ms-delay-calculator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-means",
+      "title": "What \"tap tempo\" means",
+      "body": "A tap tempo is any tool that derives a tempo from a person tapping. The word names the method, not a machine: pedals with a tap switch, DAWs with a tap button and browser tools all do the same job. You supply the beat — one press per pulse you hear — and the tool supplies the arithmetic, turning the spacing of your presses into a number in beats per minute. The name is also shorthand for this site: TapTempo (taptempo.me) is a free online tap tempo tool, so if you arrived searching for the term, the homepage tapper is the fastest way to put the idea to work. Nothing is uploaded and no account is needed; every tap is timed on your own device.",
+      "items": [
+        {
+          "title": "The method, in one sentence",
+          "body": "Tap once per beat; the tool measures how far apart your taps are and reports how many of those beats would fit in a minute."
+        },
+        {
+          "title": "Where you meet it",
+          "body": "Delay pedals with a tap switch, DAW tempo fields, DJs beatmatching by ear, and anyone practising who wants a number instead of a guess."
+        }
+      ]
+    },
+    {
+      "id": "how-tapping-works",
+      "title": "How tapping measures BPM: the intervals behind the number",
+      "body": "The mechanism is one division. Each tap is recorded against the device clock, so N taps produce N − 1 intervals between them — the first tap only starts the timing and is not itself a measurement. The tool converts the typical interval into a tempo: an interval of t seconds between taps means the beat lasts t seconds, and beats per minute = 60 / t. Equivalently, one beat in milliseconds is ms = 60000 / BPM — the same formula the delay-time guide uses. Because a single pair of taps is hostage to human reaction time, real tap tempo tools average over several intervals — this site's tapper keeps a rolling median of the recent intervals, which drops one early or late tap instead of letting it drag the reading. That is also why a readout needs a minimum number of taps before it means anything: with the first tap only starting the clock, a reading settles from around the fourth tap onward.",
+      "items": [
+        {
+          "title": "Effective beats counted",
+          "body": "N taps give N − 1 measured intervals: tap ten times and nine intervals inform the reading. The first press starts the clock; it is not a beat being counted."
+        },
+        {
+          "title": "Why a median, not a plain average",
+          "body": "An average pulls the result toward every mistake; a median of recent intervals discards outliers, so one fumbled tap barely moves the number."
+        },
+        {
+          "title": "What the result reports",
+          "body": "The tool reports the pulse you tapped. A song felt at 92 BPM can be tapped at 184 or 46 — half time and double time are both honest readings of the same music, so pick the level you want to work in and stay consistent."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use tap tempo well",
+      "body": "Open the [tap tempo](/) tapper, play the track from a steady section — a verse or chorus, not a free-time intro — and tap once per beat the kick or snare plays, on a keyboard key, the pad, or a thumb on a phone. Keep the taps even rather than fast: the tool measures spacing, and steadiness is the whole skill. Ignore the readout for the first few taps; it settles as the interval count grows, and it keeps refining with every tap after that. If the number jumps around, the cause is almost always in the taps — you drifted onto the offbeat or lost the beat in a quiet bar — so reset and restart on a strong beat instead of tapping your way back. Once the reading holds, send it to the built-in metronome: if the click locks with the song for a whole chorus, the number is done. For a second, independent method, count the beats in 15 seconds and multiply by 4; if both roads agree, trust the number.",
+      "steps": [
+        {
+          "title": "Start from a steady section",
+          "body": "Play the verse or chorus, where the beat is unambiguous."
+        },
+        {
+          "title": "Tap the main pulse",
+          "body": "One press per beat on the kick or snare — not per hi-hat or note."
+        },
+        {
+          "title": "Read once it settles",
+          "body": "From about the fourth tap the readout stabilises; keep tapping until it holds."
+        },
+        {
+          "title": "Confirm on the metronome",
+          "body": "Play the reading back as a click and check it locks with the record."
+        }
+      ]
+    },
+    {
+      "id": "what-next",
+      "title": "From a tapped BPM to delay times in milliseconds",
+      "body": "A tapped number is most useful once it drives something. The most common next step is timing effects: delay pedals and reverbs speak milliseconds, and the conversion is the same one-division formula the tapper runs in reverse — ms = 60000 / BPM for a quarter note. At 120 BPM the quarter note works out to 60000 / 120 = 500 ms, and at 100 BPM the same formula gives 600 ms; the [bpm to milliseconds](/bpm-to-ms-delay-calculator/) delay calculator runs that conversion for every note value — half, dotted eighth, eighth, triplet — and shows the formula beside each result so you can verify it by hand. Note the direction of the arithmetic: the tapped BPM is the required input, and no delay time can be derived until a tempo has been entered, so an unsettled reading should never be dialled into a pedal. Other destinations: practise against the [metronome](/metronome/), or check where the number sits stylistically in the [BPM by genre](/bpm-reference/) ranges.",
+      "items": [
+        {
+          "title": "Checked example",
+          "body": "60000 / 120 BPM = 500 ms per quarter note; 60000 / 100 BPM = 600 ms — two independent divisions of the same formula agree."
+        },
+        {
+          "title": "Input first, result second",
+          "body": "The calculator renders nothing until you type a BPM, so a guessed tempo can never masquerade as a derived delay time."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Tap tempo questions"
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does tap tempo actually do?",
+      "answer": "It converts the intervals between your taps into beats per minute. You tap once per beat of the song, the tool times each interval against the device clock, and reports how many of those beats fit in a minute — a measurement taken from you, not from the audio file."
+    },
+    {
+      "question": "How many taps do I need before the number is trustworthy?",
+      "answer": "Four even taps are the minimum — the first tap only starts the clock, so three intervals carry an initial reading — and about ten steady taps give a number you can rely on. If it is still jumping at ten, reset and restart on a strong beat rather than averaging a wobble."
+    },
+    {
+      "question": "Why does my tap tempo read double or half what I expected?",
+      "answer": "You tapped a different level of the rhythm. A 92 BPM track can be felt at 184 or 46, and both are correct readings of the same music — the tool reports the pulse you tapped. Choose the level that matches what you will do with the number and stay consistent."
+    },
+    {
+      "question": "Is tapping less accurate than software that analyses the audio?",
+      "answer": "For one song at the pulse you would actually play to, a steady hand and a median filter land within a BPM or two of the true grid, and they measure the beat a human hears — which onset-detection software can miss on swung or half-time material. Automatic detection wins for batch-tagging a whole library."
+    },
+    {
+      "question": "Is the tap tempo tool on this site free?",
+      "answer": "Yes. Like every tool on TapTempo it runs entirely in your browser — tap the pad, read the BPM, check it on the built-in metronome — with no ads, no sign-up and nothing leaving your device."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "What Is Tap Tempo?",
+        "description": "What tap tempo means and how tapping measures BPM: the interval maths behind the reading, how to tap well, and a checked ms = 60000 / BPM example."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Tap Tempo",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "What Is Tap Tempo?",
+            "item": "https://site.example/what-is-tap-tempo/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does tap tempo actually do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It converts the intervals between your taps into beats per minute. You tap once per beat of the song, the tool times each interval against the device clock, and reports how many of those beats fit in a minute — a measurement taken from you, not from the audio file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many taps do I need before the number is trustworthy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Four even taps are the minimum — the first tap only starts the clock, so three intervals carry an initial reading — and about ten steady taps give a number you can rely on. If it is still jumping at ten, reset and restart on a strong beat rather than averaging a wobble."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my tap tempo read double or half what I expected?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You tapped a different level of the rhythm. A 92 BPM track can be felt at 184 or 46, and both are correct readings of the same music — the tool reports the pulse you tapped. Choose the level that matches what you will do with the number and stay consistent."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is tapping less accurate than software that analyses the audio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For one song at the pulse you would actually play to, a steady hand and a median filter land within a BPM or two of the true grid, and they measure the beat a human hears — which onset-detection software can miss on swung or half-time material. Automatic detection wins for batch-tagging a whole library."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the tap tempo tool on this site free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Like every tool on TapTempo it runs entirely in your browser — tap the pad, read the BPM, check it on the built-in metronome — with no ads, no sign-up and nothing leaving your device."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
